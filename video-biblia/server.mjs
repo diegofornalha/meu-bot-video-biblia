@@ -8,7 +8,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { criarEstudio, Cortado } from './estudio/estudio.mjs';
 import { argsDoAgente } from './estudio/prompts.mjs';
-import { lerSerie } from './serie.mjs';
+import { lerSerie, urlDaCopia } from './serie.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), UI = path.join(AQUI, 'ui');
 const PORTA = Number(process.env.PORTA || 8883);
@@ -114,11 +114,21 @@ function ferramentas() {
 const estado = () => ({ versao: VERSAO, dados: DADOS, entregas: E.ENTREGAS, ferramentas: ferramentas(), opcoes: { REVISOES_MAX: opcao('REVISOES_MAX', 3) },
   projetos: E.todos().map(({ sessao, ...p }) => ({ ...p, log: (p.log || []).slice(-12), ocupado: E.ocupado(p.id), proximo: E.proximoPasso(p)?.tipo || null })) });
 
-// o andamento da série (pasta SERIE_DIR): relido no máximo a cada 10 s
-let serieCache = { em: 0, dir: null, valor: null };
-function serie() {
-  const dir = String(opcao('SERIE_DIR', '~/Desktop/vídeos'));
-  if (!serieCache.valor || serieCache.dir !== dir || Date.now() - serieCache.em > 10000) serieCache = { em: Date.now(), dir, valor: lerSerie(dir) };
+// o andamento da série: da pasta SERIE_DIR, se existe nesta máquina; senão, da cópia publicada no repositório
+// (serie/andamento.json, opção SERIE_URL ou a URL tirada do origem.json do módulo). Relido no máximo a cada 10 s (cópia: 60 s).
+let serieCache = { em: 0, chave: null, valor: null };
+const origemRepo = () => { try { return JSON.parse(fs.readFileSync(path.join(AQUI, '..', 'origem.json'), 'utf8')).url; } catch { return null; } };
+async function serie() {
+  const dir = String(opcao('SERIE_DIR', '~/Desktop/vídeos')), url = String(opcao('SERIE_URL', '') || urlDaCopia(origemRepo()) || ''), chave = `${dir}|${url}`;
+  const local = lerSerie(dir);
+  if (local.ok || !url) return local.ok ? local : { ...local, erro: `${local.erro}, e não sei a URL da cópia (opção SERIE_URL)` };
+  if (serieCache.valor && serieCache.chave === chave && Date.now() - serieCache.em < 60000) return serieCache.valor;
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } });
+    if (!r.ok) throw new Error(`a cópia respondeu ${r.status}`);
+    const j = await r.json(); if (!j || !Array.isArray(j.itens) || !j.resumo) throw new Error('a cópia não tem o formato esperado');
+    serieCache = { em: Date.now(), chave, valor: { ...j, ok: true, fonte: 'copia', url } };
+  } catch (e) { return { ok: false, dir: local.dir, erro: `${local.erro}, e não consegui ler a cópia em ${url} (${e.message})` }; }
   return serieCache.valor;
 }
 
@@ -167,7 +177,7 @@ export const servidor = http.createServer(async (req, res) => {
   try {
     if (rota === '/api/saude') return json(res, 200, { ok: true, versao: VERSAO });
     if (rota === '/api/estado') return json(res, 200, estado());
-    if (rota === '/api/serie') return json(res, 200, serie());
+    if (rota === '/api/serie') return json(res, 200, await serie());
     if (rota === '/api/projeto/novo' && req.method === 'POST') { const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
     const m = /^\/api\/projeto\/([\w-]+)(?:\/(audio|tempos|comecar|planos|outros-planos|aprovar|ajustar|continuar|refazer|parar))?$/.exec(rota);
     if (m && idOk(m[1])) {

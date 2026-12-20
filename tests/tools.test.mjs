@@ -53,9 +53,10 @@ test('comum: garanteLinks cria lib/ e vendor/ relativos numa cena nova', () => {
   } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
 
+// serie/ é a cópia gerada do andamento (dado, não código): o serie.mjs já tira dela os caminhos da máquina (tests/serie.test.mjs)
 test('nada preso a uma máquina ou a um dono: nenhum caminho de usuário nem nome de dono no código', () => {
   const ruins = [];
-  const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'historias', 'vendor', '.github'].includes(e.name) || e.isSymbolicLink() || e.name.startsWith('.tmp')) continue;
+  const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'historias', 'vendor', '.github', 'serie'].includes(e.name) || e.isSymbolicLink() || e.name.startsWith('.tmp')) continue;
     const p = path.join(d, e.name); if (e.isDirectory()) anda(p); else if (/\.(m?js|sh|json)$/.test(e.name)) { const t = fs.readFileSync(p, 'utf8');
       for (const pad of ['/Us' + 'ers/', 'meu-' + 'box', 'diego' + 'fornalha']) if (t.includes(pad)) ruins.push(`${path.relative(RAIZ, p)}: ${pad}`); } } };
   anda(RAIZ);

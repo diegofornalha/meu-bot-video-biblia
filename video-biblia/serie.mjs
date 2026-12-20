@@ -4,6 +4,7 @@
 // quando alguma história do motor tem um ESTADO-HANDOFF.md que cita o vN. O ESTADO-FILA.md da série vem junto, como texto.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const casa = p => String(p).replace(/^~(?=$|\/)/, os.homedir());
 const ler = (f, max = 20000) => { try { return fs.readFileSync(f, 'utf8').slice(0, max); } catch { return null; } };
@@ -52,4 +53,29 @@ export function lerSerie(dir, deps = {}) {
   const resumo = { total: itens.length, prontos: conta('pronto'), andamento: conta('andamento'), comVideo: conta('com-video'), fila: conta('fila'),
     ultimoPronto: ps.length ? ps[ps.length - 1].video : null, buracos };
   return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')) };
+}
+
+// ——— a cópia pública (serie/andamento.json no repositório): para ver o andamento numa máquina sem a pasta da série ———
+const HOME_RE = new RegExp(`${os.homedir().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=/|$)`, 'g');
+/** Tira caminhos e nomes da máquina de um texto (a cópia vai para um repositório público). */
+export function limpar(t) {
+  return String(t ?? '').replace(/\/(?:private\/)?tmp\/claude-\d+\/\S*/g, '<rascunho>').replace(HOME_RE, '~').replace(/\/Users\/[^/\s]+/g, '~').replace(/\/home\/[^/\s]+/g, '~');
+}
+/** O retrato da série para publicar: o mesmo de lerSerie, sem caminhos da máquina, com a hora. */
+export function exportar(dir, deps = {}) {
+  const s = lerSerie(dir, deps); if (!s.ok) return s;
+  return { ...s, dir: '~/Desktop/vídeos', fonte: 'copia', geradoEm: (deps.agora || new Date()).toISOString(),
+    itens: s.itens.map(i => ({ ...i, handoff: i.handoff === null ? null : limpar(i.handoff) })), fila: s.fila === null ? null : limpar(s.fila) };
+}
+/** A URL crua do serie/andamento.json no GitHub, a partir do endereço do repositório (o origem.json do módulo). */
+export function urlDaCopia(repoUrl) {
+  const m = /github\.com[/:]([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(String(repoUrl || ''));
+  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/main/serie/andamento.json` : null;
+}
+
+// pelo terminal: node video-biblia/serie.mjs exportar <pasta-da-série> <saída.json>
+if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]) && process.argv[2] === 'exportar') {
+  const r = exportar(process.argv[3]); if (!r.ok) { console.error(r.erro); process.exit(1); }
+  fs.mkdirSync(path.dirname(process.argv[4]), { recursive: true }); fs.writeFileSync(process.argv[4], JSON.stringify(r, null, 1) + '\n');
+  console.log(`${process.argv[4]}: ${r.resumo.prontos} prontos, ${r.resumo.andamento} em andamento, último ${r.resumo.ultimoPronto}`);
 }

@@ -93,7 +93,7 @@ async function atualizarSerie() {
     el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `))),
     andam.length ? el('div', {}, el('h3', {}, 'Em andamento'), andam.map(i => det(i.video, `${i.video} · ${i.historia}`, el('pre', { class: 'log' }, i.handoff)))) : null,
     s.fila ? det('fila', 'ESTADO-FILA.md (a passagem de quem continua)', el('pre', { class: 'log' }, s.fila)) : null,
-    el('p', { class: 'sutil' }, `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
+    el('p', { class: 'sutil' }, s.fonte === 'copia' ? `cópia publicada no repositório às ${new Date(s.geradoEm).toLocaleString('pt-BR')} (esta máquina não tem a pasta da série) · pronto = commit “vN:” no motor · atualiza a cada 30 s` : `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
 }
 atualizar(); setInterval(atualizar, 3000);
 atualizarSerie(); setInterval(atualizarSerie, 30000);

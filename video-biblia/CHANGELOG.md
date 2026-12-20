@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.3.0
+
+- O andamento da série também aparece numa máquina que não tem a pasta da série (como a compartilhada): o Estúdio lê a
+  cópia publicada no repositório (`serie/andamento.json`, atualizada a cada vídeo pronto) e diz a hora dela. A cópia
+  sai sem caminhos da máquina. Opção nova "Cópia do andamento (URL)" (SERIE_URL), vazia por padrão.
+
 ## 0.2.0
 
 - O Estúdio mostra no topo o andamento da série: quantos vídeos estão prontos (com commit no motor), em andamento

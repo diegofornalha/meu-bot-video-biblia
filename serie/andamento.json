@@ -1,0 +1,1842 @@
+{
+ "ok": true,
+ "dir": "~/Desktop/vídeos",
+ "itens": [
+  {
+   "audio": 1,
+   "video": "v5",
+   "slug": "criacao",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 2,
+   "video": "v6",
+   "slug": "adao-eva",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 3,
+   "video": "v7",
+   "slug": "noe-diluvio",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 4,
+   "video": "v8",
+   "slug": "jose-irmaos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 5,
+   "video": "v9",
+   "slug": "moises-exodo",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 6,
+   "video": "v10",
+   "slug": "dez-mandamentos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 7,
+   "video": "v11",
+   "slug": "jerico",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 8,
+   "video": "v12",
+   "slug": "gideao",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 9,
+   "video": "v13",
+   "slug": "davi-golias",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 10,
+   "video": "v14",
+   "slug": "salomao-sabedoria",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 11,
+   "video": "v15",
+   "slug": "elias",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 12,
+   "video": "v16",
+   "slug": "naama",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 13,
+   "video": "v17",
+   "slug": "fornalha-ardente",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 14,
+   "video": "v18",
+   "slug": "cova-leoes",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 15,
+   "video": "v19",
+   "slug": "jonas",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 16,
+   "video": "v20",
+   "slug": "nascimento-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 17,
+   "video": "v21",
+   "slug": "batismo-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 18,
+   "video": "v22",
+   "slug": "sermao-monte",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 19,
+   "video": "v23",
+   "slug": "acalmando-tempestade",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 20,
+   "video": "v24",
+   "slug": "andando-agua",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 21,
+   "video": "v25",
+   "slug": "bom-samaritano",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 22,
+   "video": "v26",
+   "slug": "lazaro",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 23,
+   "video": "v27",
+   "slug": "crucificacao-ressurreicao",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 24,
+   "video": "v28",
+   "slug": "pentecostes",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 25,
+   "video": "v29",
+   "slug": "conversao-paulo",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 26,
+   "video": "v30",
+   "slug": "abraao-e-isaque",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 27,
+   "video": "v31",
+   "slug": "traicao-judas",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 28,
+   "video": "v32",
+   "slug": "domingo-de-ramos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 29,
+   "video": "v33",
+   "slug": "a-ultima-ceia",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 30,
+   "video": "v34",
+   "slug": "jesus-getsemani",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 31,
+   "video": "v35",
+   "slug": "caminho-emaus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 32,
+   "video": "v36",
+   "slug": "pedro-nega-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 33,
+   "video": "v37",
+   "slug": "transfiguracao-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 34,
+   "video": "v38",
+   "slug": "prisao-de-pedro",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 35,
+   "video": "v39",
+   "slug": "jesus-aparece-aos-discipulos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 36,
+   "video": "v40",
+   "slug": "eunuco-etiopico-filipe",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 37,
+   "video": "v41",
+   "slug": "vocacao-samuel",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 38,
+   "video": "v42",
+   "slug": "pedro-e-cornelio",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 39,
+   "video": "v43",
+   "slug": "felipe-e-o-mago-simao",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 40,
+   "video": "v44",
+   "slug": "jesus-bom-pastor",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 41,
+   "video": "v45",
+   "slug": "pedro-pastor-das-ovelhas",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 42,
+   "video": "v46",
+   "slug": "conversao-zaqueu",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 43,
+   "video": "v47",
+   "slug": "conversao-saulo",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 44,
+   "video": "v48",
+   "slug": "atos-6-sete-diaconos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 45,
+   "video": "v49",
+   "slug": "1-pedro-2-pedras-vivas",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 46,
+   "video": "v50",
+   "slug": "joao-14-caminho-verdade-vida",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 47,
+   "video": "v51",
+   "slug": "mulher-pecadora-unge-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 48,
+   "video": "v52",
+   "slug": "multiplicacao-paes-peixes",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 49,
+   "video": "v53",
+   "slug": "ascensao-de-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 50,
+   "video": "v54",
+   "slug": "prisao-libertacao-paulo-silas",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 51,
+   "video": "v55",
+   "slug": "vocacao-primeiros-discipulos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 52,
+   "video": "v56",
+   "slug": "cura-cego-bartimeu",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 53,
+   "video": "v57",
+   "slug": "romanos-8-vida-no-espirito",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 54,
+   "video": "v58",
+   "slug": "joao-20-jesus-sopra-o-espirito",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 55,
+   "video": "v59",
+   "slug": "visao-pedro-jope",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 56,
+   "video": "v60",
+   "slug": "escolha-matias",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 57,
+   "video": "v61",
+   "slug": "proverbios-8-sabedoria",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 58,
+   "video": "v62",
+   "slug": "romanos-5-esperanca",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 59,
+   "video": "v63",
+   "slug": "joao-16-espirito-da-verdade",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 60,
+   "video": "v64",
+   "slug": "elias-profetas-baal",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 61,
+   "video": "v65",
+   "slug": "rute-e-noemi",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 62,
+   "video": "v66",
+   "slug": "genesis-14-melquisedeque",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 63,
+   "video": "v67",
+   "slug": "corintios-11-ceia-do-senhor",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 64,
+   "video": "v68",
+   "slug": "lucas-9-multiplicacao-dos-paes",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 65,
+   "video": "v69",
+   "slug": "torre-de-babel",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 66,
+   "video": "v70",
+   "slug": "chamada-de-eliseu",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 67,
+   "video": "v71",
+   "slug": "samuel-12-davi-arrependido",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 68,
+   "video": "v72",
+   "slug": "galatas-2-justificados",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 69,
+   "video": "v73",
+   "slug": "lucas-7-perdao-da-pecadora",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 70,
+   "video": "v74",
+   "slug": "vocacao-isaias",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 71,
+   "video": "v75",
+   "slug": "cura-paralitico-cafarnaum",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 72,
+   "video": "v76",
+   "slug": "zacarias-12-messias-transpassado",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 73,
+   "video": "v77",
+   "slug": "galatas-3-filhos-de-deus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 74,
+   "video": "v78",
+   "slug": "lucas-9-confissao-e-cruz",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 75,
+   "video": "v79",
+   "slug": "nascimento-joao-batista",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 76,
+   "video": "v80",
+   "slug": "vocacao-jeremias",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 77,
+   "video": "v81",
+   "slug": "reis-19-elias-e-eliseu",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 78,
+   "video": "v82",
+   "slug": "galatas-5-liberdade-espirito",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 79,
+   "video": "v83",
+   "slug": "lucas-9-seguir-jesus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 80,
+   "video": "v84",
+   "slug": "sacrificio-elias-monte-carmelo",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 81,
+   "video": "v85",
+   "slug": "jose-sonhos-farao",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 82,
+   "video": "v86",
+   "slug": "isaias-66-alegria-jerusalem",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 83,
+   "video": "v87",
+   "slug": "galatas-6-gloriar-na-cruz",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 84,
+   "video": "v88",
+   "slug": "lucas-10-envio-dos-disciplos",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 85,
+   "video": "v89",
+   "slug": "o-filho-prodigo",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 86,
+   "video": "v90",
+   "slug": "sonho-de-jacob",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 87,
+   "video": "v91",
+   "slug": "deuteronomio-lei-proxima",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 88,
+   "video": "v92",
+   "slug": "colossenses-cristo-imagem",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "contraluz depois do cartão (regra 198); regra 198 com a causa real",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 89,
+   "video": "v93",
+   "slug": "bom-rico-e-lazaro",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 90,
+   "video": "v94",
+   "slug": "josue-travessia-jordao",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Josué e a travessia do Jordão aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 91,
+   "video": "v95",
+   "slug": "genesis-abraao-acolhe",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 92,
+   "video": "v96",
+   "slug": "colossenses-servico-evangelho",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 93,
+   "video": "v97",
+   "slug": "marta-maria",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 94,
+   "video": "v98",
+   "slug": "livro-da-sabedoria-12-13-16-19",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 95,
+   "video": "v99",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-26-27",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 96,
+   "video": "v100",
+   "slug": "mateus-13-24-43",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 97,
+   "video": "v101",
+   "slug": "ester-salva-o-povo-de-deus",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 98,
+   "video": "v102",
+   "slug": "primeiro-livro-dos-reis-3-5-7-12",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 99,
+   "video": "v103",
+   "slug": "os-descendentes-de-jaco-no-egito",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 100,
+   "video": "v104",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-28-30",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 8,28-30 aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 101,
+   "video": "v105",
+   "slug": "mateus-13-44-52",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 102,
+   "video": "v106",
+   "slug": "jesus-centuriao-cafarnaum",
+   "mp4": true,
+   "estado": "com-video",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 103,
+   "video": "v107",
+   "slug": "o-jovem-rico",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "O jovem rico (Mateus 19) aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 104,
+   "video": "v108",
+   "slug": "livro-do-profeta-isaias-55-1-3",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Isaías 55,1-3 aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 105,
+   "video": "v109",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-35-37-39",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 8:35-39 aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 106,
+   "video": "v110",
+   "slug": "mateus-14-13-21",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "V8b mede a barba desenhada sem contar o contorno da mão; testes no limite de 3%",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 107,
+   "video": "v111",
+   "slug": "a-mulher-cananeia",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "A mulher cananeia (Mateus 15,21-28) aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 108,
+   "video": "v112",
+   "slug": "jesus-anda-sobre-as-aguas",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Jesus anda sobre as águas (Mt 14:22-33) aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 109,
+   "video": "v113",
+   "slug": "primeiro-livro-dos-reis-19-9a-11-13a",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "1Rs 19,9a.11-13a Elias e a brisa (112-elias-brisa)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 110,
+   "video": "v114",
+   "slug": "carta-de-sao-paulo-aos-romanos-9-1-5",
+   "mp4": true,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "113-romanos9",
+   "handoff": "# v114 (113-romanos9): estado na passagem de sessão (20/12, 20:10)\n\n## main.js e mp4\n- md5 do main.js atual: `ec0464145d1c4d7d0557349dd054ecd1` (20:09:54). Foi montado pelo `partes/montar.py` e a sintaxe confere (`node --check`).\n- O mp4 em `video/v114/110_carta-de-sao-paulo-aos-romanos-9-1-5_cartoon.mp4` (19:34:48) **NÃO corresponde** a esse main.js.\n  - Ele é da r6, md5 `3b21c3e27b4303300b7e0cb5bf6847e4`, a versão REPROVADA por causa da emenda neutra.\n- Nada foi rodado sobre o main.js atual: nem audit, nem testes, nem render.\n\n## Bloqueante da r6: emenda neutra no topo dos feixes (13 e 21)\n\n### Já feito no código (está no main.js atual, ainda sem verificação)\n- `partes/p_pos.js`:\n  - A luz do alto (`GLORIA_M`, textura `GLO_TX2`) passou a ficar **por baixo** dos feixes (`renderOrder` −1). Assim o feixe passa dourado por cima do azul-gelo, sem se misturar com ele.\n  - A luz do alto se **desenrola** de cima para baixo via `GLO_TX2.repeat/offset` (parâmetro `kg`). Antes ela deslizava. O topo fica dourado desde o primeiro quadro e a borda de baixo é sempre cor cheia.\n  - A textura dos feixes (`RAIO_TX2`) tem a ponta quase reta (o alfa cai só nos últimos 3%) e as bordas laterais com 5% de largura (eram 14%).\n- `partes/p_render.js`:\n  - No 13, a luz do alto entra em `ease(36.08, 36.4)` e os feixes em `ease(36.08, 36.62)`, ou seja, na palavra \"glória\". Antes ela aparecia 0,16 s cedo.\n  - No 21, os feixes entram em `ease(51.55, 52.1)` e a luz do alto em `ease(51.55, 51.87)`. Os dois"
+  },
+  {
+   "audio": 111,
+   "video": "v115",
+   "slug": "mateus-14-22-33",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mateus 14:22-33 (nova narração) aprovado",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 112,
+   "video": "v116",
+   "slug": "bom-pastor-ovelha-perdida",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "corrige margem da moldura (MOLD_IN 0,0445) em 115-bom-pastor",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 113,
+   "video": "v117",
+   "slug": "assuncao-de-maria",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Assunção de Maria (116-assuncao-maria)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 114,
+   "video": "v118",
+   "slug": "is-56-1-6-7",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Is 56,1.6-7 (117-isaias56)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 115,
+   "video": "v119",
+   "slug": "rom-11-13-15-29-32",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 11,13-15.29-32 (118-romanos11)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 116,
+   "video": "v120",
+   "slug": "mt-15-21-28",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mt 15,21-28 mulher cananeia (119-cananeia-mt15)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 117,
+   "video": "v121",
+   "slug": "jovem-samuel-ouve-deus",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Jovem Samuel ouve Deus (história 120-samuel-ouve)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 118,
+   "video": "v122",
+   "slug": "maria-e-marta-recebem-jesus",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 119,
+   "video": "v123",
+   "slug": "livro-do-profeta-isaias-22-19-23",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Isaías 22,19-23 — a chave de Eliacim (122-isaias22-chave)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 120,
+   "video": "v124",
+   "slug": "carta-de-sao-paulo-aos-romanos-11-33-36",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Rom 11,33-36 (123-romanos11-33)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 121,
+   "video": "v125",
+   "slug": "mateus-16-13-20",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mateus 16,13-20 — as chaves do Reino (124-mateus16-chaves)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 122,
+   "video": "v126",
+   "slug": "vocacao-de-moises",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "vocação de Moisés (sarça ardente)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 123,
+   "video": "v127",
+   "slug": "martirio-joao-batista",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Martírio de João Batista, Mc 6,17-29 (126-martirio-joao)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 124,
+   "video": "v128",
+   "slug": "livro-do-profeta-jeremias-20-7-9",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Jeremias 20,7-9 — fogo nos ossos (127-jeremias20-fogo)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 125,
+   "video": "v129",
+   "slug": "carta-de-sao-paulo-aos-romanos-12-1-2",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 12,1-2 — sacrifício vivo e renovação da mente (128-romanos12)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 126,
+   "video": "v130",
+   "slug": "mateus-16-21-27",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mateus 16,21-27 (história 129-mateus16-cruz)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 127,
+   "video": "v131",
+   "slug": "cura-dez-leprosos",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "cura dos dez leprosos",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 128,
+   "video": "v132",
+   "slug": "jesus-mulher-adultera",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Jo 8,1-11 mulher adúltera aprovado na rodada 5",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 129,
+   "video": "v133",
+   "slug": "profecia-de-ezequiel-33-7-9",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Ezequiel 33,7-9 o atalaia (história 132-ezequiel33-atalaia)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 130,
+   "video": "v134",
+   "slug": "carta-de-sao-paulo-aos-romanos-13-8-10",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 13,8-10 (história 133-romanos13-amor)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 131,
+   "video": "v135",
+   "slug": "mateus-18-15-20",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mateus 18,15-20 (correção fraterna) aprovado na rodada 3",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 132,
+   "video": "v136",
+   "slug": "filho-viuva-naim",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "o filho da viúva de Naim aprovado na rodada 3",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 133,
+   "video": "v137",
+   "slug": "chamado-de-mateus",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "chamado de Mateus aprovado na rodada 4",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 134,
+   "video": "v138",
+   "slug": "livro-do-eclesiastico-27-33-28-9",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Eclesiástico 27,33-28,9 (perdão) aprovado na rodada 4",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 135,
+   "video": "v139",
+   "slug": "carta-de-sao-paulo-aos-romanos-14-7-9",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Romanos 14,7-9 (história 138-romanos14-senhor)",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 136,
+   "video": "v140",
+   "slug": "mateus-18-21-35",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Mt 18,21-35 servo sem compaixão",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 137,
+   "video": "v141",
+   "slug": "a-fe-da-centuriao",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 138,
+   "video": "v142",
+   "slug": "o-rico-insensato",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "o rico insensato aprovado na rodada 5",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 139,
+   "video": "v143",
+   "slug": "livro-do-profeta-isaias-55-6-9",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Isaías 55,6-9 aprovado na rodada 4",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 140,
+   "video": "v144",
+   "slug": "carta-de-sao-paulo-aos-filipenses-1-20c-24-27a",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Filipenses 1,20c-24.27a aprovado na rodada 3",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 141,
+   "video": "v145",
+   "slug": "mateus-20-1-16a",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "trabalhadores da vinha (Mt 20) aprovado na rodada 5",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 142,
+   "video": "v146",
+   "slug": "conversao-natanael",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "conversão de Natanael aprovado na rodada 4",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 143,
+   "video": "v147",
+   "slug": "profecia-de-ezequiel-18-25-28",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Ezequiel 18,25-28 (o caminho) aprovado na rodada 2",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 144,
+   "video": "v148",
+   "slug": "carta-de-sao-paulo-aos-filipenses-2-1-11",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "Filipenses 2 (humildade de Cristo) aprovado na rodada 5",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 145,
+   "video": "v149",
+   "slug": "mateus-21-28-32",
+   "mp4": true,
+   "estado": "pronto",
+   "titulo": "os dois filhos (Mt 21) aprovado na rodada 2",
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 146,
+   "video": "v150",
+   "slug": "pesca-maravilhosa",
+   "mp4": true,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "149-pesca-maravilhosa",
+   "handoff": "# v150 — pesca maravilhosa (Lc 5,1-11) — estado para quem continuar\n\nVersão r1: main.js md5 221ce7010b72a0ad2b3dae0a80e20de7, mp4 b38d6f72fa190f842497a9bacef49c97 (video/v150).\nNúmeros do r1 batem: audit 0, testes 93 casos sem \"NÃO FALHOU\", decode limpo, med máx 19,7, dips [], ceu 0 faixas.\n\n## REPROVADO na rodada 1 — bloqueantes\n1. O X de madeira nos planos 23 e 24 (58,55–61,75 s) lê como cruz / letra X ao lado de Jesus (regras 68, 107, 179).\n   Tirar a peça; se for proa/popa dos dois barcos cruzando, mudar ângulo/posição. Reconferir bordas do 22 ao 25. Recorte: revisoes/r1/x_crop.png\n2. \"A multidão aperta tanto pra ouvir\" (03b, 8,66–10,45 s) não acontece: 2 pessoas paradas sorrindo. Pôr 5–6 figurantes\n   que avançam de verdade sobre Jesus (de lado na tela, câmera fixa) e Jesus recua até a beira; medir o avanço na tela. Tira: revisoes/r1/p03b.jpg\n\n## Não bloqueantes (melhorar se der)\n04 \"olha os barcos\" sem barco e sem giro de cabeça (regra 131); 24 só Pedro segue; 21b só palmas; Pedro/André trocam de lado no corte 10→11;\n11 lançamento fraco; 06b multidão de 3; testes pesFora/foraSuperficie são regra morta (_sobreAgua não usado).\n\nDepois de corrigir: re-render, refazer a bateria e nova revisão independente (rodada 2).\n"
+  },
+  {
+   "audio": 147,
+   "video": "v151",
+   "slug": "bom-ladrao-na-cruz",
+   "mp4": true,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "150-bom-ladrao",
+   "handoff": "# v151 — bom ladrão: estado na passagem (20/12, ~20h)\n\n- **main.js:** md5 `31859d1d3158248f9d16fef00b6390d9`. O mp4 `video/v151/147_bom-ladrao-na-cruz_cartoon.mp4` corresponde a ele.\n- **Rodada 1 do revisor: REPROVADO**, com 1 bloqueante. O texto completo está em `revisoes/rev_r1/`, e os logs do construtor em `revisoes/construtor_logs/`.\n\n## Bloqueante 1: a zombaria não se lê\n- No plano 05 (9,9–13,4 s) e no 16 (38,4–39,9 s), quem zomba fala com o rosto `perplexo`/`falaPerplexo` e a palma para cima. É o mesmo gesto de Jesus na promessa, e sem som lê como \"pergunta\" ou \"explica\".\n- **Correção:**\n  - Manter o rosto `sorrisoFalso` durante a fala, com o queixo erguido e a cabeça para trás. Usar uma fala com os mesmos olhos (regra 11), sem raiva.\n  - Trocar o gesto por um recurso já aprovado (regra 191) que não seja a palma de Jesus.\n  - Criar um caso no `testeQuebra` que falhe se quem zomba falar com um rosto fora da família do sorrisoFalso.\n  - Refazer o teste do estranho em quadro cheio.\n\n## Não bloqueantes\n- **Contraluz do bom:** cortar a parte acima da linha das orelhas, para não ficar sobre a cabeça (regra 13).\n- **Corte 14→15:** o salto de brilho é 29,4. Casar a luminância do jardim com a do morro para ter margem.\n- **\"Indignado\" no 06:** a expressão está fraca.\n- **Coluna do paraíso:** está fraca sobre o céu.\n"
+  },
+  {
+   "audio": 148,
+   "video": "v152",
+   "slug": "tentacao-jesus-deserto",
+   "mp4": true,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "151-tentacao-deserto",
+   "handoff": "# v152 — a tentação no deserto (história 151) · estado no handoff\n\n## Identidade\n- main.js md5 **87caf01c8560e399e9584f583a3069aa**. O md5 foi tirado antes e depois da cadeia inteira e deu igual (logs_v152/md5_cadeia.txt).\n- Vídeo: ~/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4. **Corresponde a esse md5**: o render saiu desse main.js, dentro da mesma cadeia.\n- Áudio: audio/batepapo/148_tentacao-jesus-deserto.mp3 (62,486 s). O DUR é 63.29.\n- Não houve commit.\n\n## Números crus (logs em logs_v152/)\n| Etapa | Resultado |\n|---|---|\n| audit.mjs no passo 1/30 (audit_oficial.txt) | **0** linhas ✗ · \"OK: nenhum nomeado cortado ou bloqueado\" · objeto-chave: 06 pedras 12%, 14 reinos 38% |\n| render.sh (render.txt) | 1899 quadros; vídeo 63,300 s; áudio 63,286 s; exit 0 |\n| decode `ffmpeg -v error -f null` (decode.txt) | exit 0, saída de 0 bytes |\n| testes.sh (t3.txt) | 116 casos, **0 \"NÃO FALHOU\"**; naoCinto6 = \"ok, não acusou\" (como deve) |\n| dips.mjs | `[]` |\n| ceu.mjs | céu medido em 1899/1899 quadros; faixas cinza 0; branco estourado junto ao céu 0 quadros; FRANJA NEUTRA 0/1899 quadros (maior 1104 px < 1500) |\n| med151.mjs | brilho máximo 157,0 (≤ 215); maior variação em 0,5 s 21,5 em 22,70 s (≤ 30). As \"faixas cinza\" do med são candidatas brutas (chão de areia/terra); o céu é conferido pelo ceu.mjs, que deu 0 |\n\n## Tabela de planos (CORTES = 0, 2.0, 3.84, 6.67, 8.6, 11.11, 14.16, 16.53, 21.18, 23.14, 25.5, 29.68, 34.4, 37.7, 40.56, 44.5, 47.52, 51.2, "
+  },
+  {
+   "audio": 149,
+   "video": "v153",
+   "slug": "jovem-tobias-anjo-rafael",
+   "mp4": false,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "152-tobias-rafael",
+   "handoff": "# v153 · Tobias e Rafael: estado na passagem para outra sessão (2026-12-20)\n\n- Áudio: `audio/batepapo/149_jovem-tobias-anjo-rafael.mp3` (86,34 s). DUR = 87.14.\n- Saída prevista: `video/v153/149_jovem-tobias-anjo-rafael_cartoon.mp4`. **Ainda não foi renderizado.**\n- main.js montado e com `node --check` OK. md5 `3708802a699fc4a1cded41ec76fc0d8c` (4402 linhas).\n  - Para remontar, a partir de `motor/`: `python3 historias/152-tobias-rafael/partes/montar.py`.\n- Não houve commit.\n\n## Planos\nEstão em `partes/p_render152.js`: 41 planos, de 01 a 40, mais o 20b. Os tempos do meio de cada plano estão em `logs153/tmeio.txt`.\n\n- **Feitos:** todos os planos estão escritos.\n- **Auditoria completa:** o último `audit_i30` completo é `logs153/aud5.txt`, com o resumo em `aud5_resumo.txt`. Deu **470 quadros com problema**; os anteriores foram 7728, 2227, 2081 e 1107.\n- **Depois do aud5:** mexi nos planos abaixo e conferi cada trecho com `partes/sonda.sh`. A última sonda está em `logs153/s1..s4.txt`.\n\n### Ainda com erro na última sonda\n\n| Plano | Erro | Correção prevista |\n|---|---|---|\n| 10 | Mão esquerda de Rafael SALTA 6,5% em 23,33. A descida está em `ease(22.85,23.45)`. | Alongar para cerca de (22.8, 23.8) e acertar o `desde` do `_maoPeito`. |\n| 12 | Com d 7.4 os dois saem cortados. Com d 8.2 dava JUMP CUT 11→12 em Rafael (tamanho 13%, deslocamento 1%). | Trocar a ordem: Rafael na frente (x) e Tobias atrás (x−0.85). Câmera com al MX−0.45, d 8.0. |\n| 17 | O peixe sai cortado à esquerda (al z 0"
+  },
+  {
+   "audio": 150,
+   "video": "v154",
+   "slug": "chamado-de-abraao",
+   "mp4": false,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "153-chamado-abraao",
+   "handoff": "# ESTADO-HANDOFF: v154 (153-chamado-abraao, Gn 12,1-9)\n\nA sessão parou num ponto seguro, a pedido do coordenador. Não houve commit.\n\n## Estado do main.js\n- md5: `57dd4ffcc2e7a1ddc458d4a45e6c4cfa`. Montado por `partes/montar.py`, com 3537 linhas e `node --check` OK.\n- As fontes são as partes em `partes/`: p_*153.js, p_audit153.js, p_teste153.js, p_teste153_proprios.js, gerar_teste153.py e testes.sh. Para remontar, rode `python3 partes/montar.py`.\n- Áudio: `audio/batepapo/150_chamado-de-abraao.mp3` (60,48 s). A saída prevista é `video/v154/150_chamado-de-abraao_cartoon.mp4`. Ainda NÃO foi renderizado.\n\n## Planos (todos os 23 estão escritos em p_render153.js)\n| # | Tempo (s) | O que se vê |\n|---|---|---|\n| 01 | 0–2,44 | Close de Abrão em Harã |\n| 02 | 2,44–5,86 | A família e os bens |\n| 03 | 5,86–7,94 | A luz entra pela borda e Abrão faz 'surprised' |\n| 04 | 7,94–10,23 | \"sai\": olha para o lado |\n| 05 | 10,23–12,43 | A luz vai até a terra longe (TERRA05) |\n| 06 | 12,43–14,87 | Bênção: luzBorda e a palma direita |\n| 07 | 14,87–18,06 | \"pera\": perplexo |\n| 08 | 18,06–21,93 | A partida |\n| 09 | 21,93–23,01 | Saindo de Harã |\n| 10 | 23,01–23,92 | A estrada |\n| 10b | 23,92–26,14 | Os servos com os sacos |\n| 11 | 26,14–28,12 | Caravana |\n| 12 | 28,12–31,08 | Siquém, carvalho |\n| 13 | 31,08–33,22 | Os cananeus |\n| 13v | 33,22–36,53 | Abrão vê os cananeus |\n| 14 | 36,53–38,51 | Luz pela borda esquerda |\n| 15 | 38,51–41,27 | \"dou\": a luz corre pelo chão até os pés |\n| 16 | 41,27–44,19 | "
+  },
+  {
+   "audio": 151,
+   "video": "v155",
+   "slug": "paulo-e-timoteo",
+   "mp4": true,
+   "estado": "andamento",
+   "titulo": null,
+   "historia": "154-paulo-timoteo",
+   "handoff": "# v155 — Paulo e Timóteo (história 154): ESTADO PARA A PRÓXIMA SESSÃO\n\nNada foi commitado.\n\n## main.js atual\n- **md5: `ac153324b8e2d9e72ffee62dd8bd9a05`** (gerado por `python3 partes/montar.py`, 4155 linhas)\n- Áudio: `audio/batepapo/151_paulo-e-timoteo.mp3` (69,846 s), DUR = 70.65\n- Vídeo deste md5, já renderizado: `video/v155/151_paulo-e-timoteo_cartoon.mp4`\n  - render.sh com a trava terminou com rc=0\n  - 2120 quadros; vídeo 70,667 s; áudio 70,646 s\n\n## Cadeia sobre o md5 ac153324\n\n| Etapa | Situação |\n|---|---|\n| montar.py | OK |\n| audit.mjs (passo 1/30) | **0 erros**: \"OK: nenhum nomeado cortado ou bloqueado; planos conferidos\" (`logs/auditoria_final_ac153324.txt`) |\n| render.sh | OK (`logs/render_ac153324.txt`) |\n| decode | **FALTA** neste md5. No md5 anterior, 62040b62…, `ffmpeg -f null` deu rc 0, 2120 quadros 1080×1920 a 30 fps |\n| testes.sh | **FALTA** a rodada oficial (`sh partes/testes.sh`, ~45 min sequencial, 133 casos) |\n| med155.mjs, dips.mjs, ceu.mjs | **FALTA** neste md5 |\n| folha de contato e teste do estranho | **FALTA** refazer (`sh partes/fotos.sh <S>/v155/fX …`) |\n\n**Rodada anterior de testes.sh: INVÁLIDA.** Ela deu 133 casos e 0 \"NÃO FALHOU\", mas o main.js foi remontado no meio dela (`logs/testes_rodada1_INVALIDA.txt`).\n\n**Medições do vídeo anterior** (md5 62040b62):\n- Variação de brilho máxima em 0,5 s: 20,3 a 50,07 s (≤ 30).\n- dips: nenhum.\n- ceu.mjs: 0 faixas cinza, mas **85 quadros de BRANCO ESTOURADO junto ao céu** entre 50,6 e 53,3 s (T23/T24).\n\n**Co"
+  },
+  {
+   "audio": 152,
+   "video": "v156",
+   "slug": "daniel-banquete-rei",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 153,
+   "video": "v157",
+   "slug": "fariseu-e-publicano",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 154,
+   "video": "v158",
+   "slug": "livro-do-exodo-22-20-26",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 155,
+   "video": "v159",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-1-5c-10",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 156,
+   "video": "v160",
+   "slug": "mateus-22-34-40",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 157,
+   "video": "v161",
+   "slug": "escolha-dos-doze-apostolos",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 158,
+   "video": "v162",
+   "slug": "cura-homem-mao-seca",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 159,
+   "video": "v163",
+   "slug": "encontro-jesus-zaqueu",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 160,
+   "video": "v164",
+   "slug": "ap-7-2-4-9-14",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 161,
+   "video": "v165",
+   "slug": "1jo-3-1-3",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 162,
+   "video": "v166",
+   "slug": "mt-5-1-12a",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 163,
+   "video": "v167",
+   "slug": "livro-da-sabedoria-6-12-16",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 164,
+   "video": "v168",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-4-13-18",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 165,
+   "video": "v169",
+   "slug": "mateus-25-1-13",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 166,
+   "video": "v170",
+   "slug": "viuva-de-sarepta-elias",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 167,
+   "video": "v171",
+   "slug": "fariseu-e-publicano-lucas-18",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 168,
+   "video": "v172",
+   "slug": "livro-dos-proverbios-31-10-13-19-20-30-31",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 169,
+   "video": "v173",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-5-1-6",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 170,
+   "video": "v174",
+   "slug": "mateus-25-14-30",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 171,
+   "video": "v175",
+   "slug": "dez-leprosos-lucas-17",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 172,
+   "video": "v176",
+   "slug": "bom-pastor-porta-ovelhas",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 173,
+   "video": "v177",
+   "slug": "profecia-de-ezequiel-34-11-12-15-17",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 174,
+   "video": "v178",
+   "slug": "mateus-25-31-46",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 175,
+   "video": "v179",
+   "slug": "zaqueu-encontra-jesus",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 176,
+   "video": "v180",
+   "slug": "anunciacao-anjo-maria",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 177,
+   "video": "v181",
+   "slug": "livro-do-profeta-isaias-63-16b-17-19b-64-2b-7",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 178,
+   "video": "v182",
+   "slug": "marcos-13-33-37",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 179,
+   "video": "v183",
+   "slug": "ezequiel-ossos-secos",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 180,
+   "video": "v184",
+   "slug": "joao-batista-prepara-o-caminho",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 181,
+   "video": "v185",
+   "slug": "joao-batista-batiza-jordao",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  },
+  {
+   "audio": 182,
+   "video": "v186",
+   "slug": "encontro-jesus-nicodemos",
+   "mp4": false,
+   "estado": "fila",
+   "titulo": null,
+   "historia": null,
+   "handoff": null
+  }
+ ],
+ "resumo": {
+  "total": 182,
+  "prontos": 43,
+  "andamento": 7,
+  "comVideo": 99,
+  "fila": 33,
+  "ultimoPronto": "v149",
+  "buracos": [
+   "v114",
+   "v122",
+   "v141"
+  ]
+ },
+ "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v122 e o v141 foram pausados de propósito, porque repetem tema. Eles vão para o fim da fila.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n",
+ "fonte": "copia",
+ "geradoEm": "2026-12-20T23:34:07.455Z"
+}
