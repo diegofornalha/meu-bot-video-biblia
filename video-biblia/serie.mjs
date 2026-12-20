@@ -18,6 +18,21 @@ export function prontosDoGit(motor) {
   return m;
 }
 
+/** As datas do motor: { inicio (1º commit), datas: Map vN → data do commit "vN:" mais recente }, em ISO. */
+export function historicoDoGit(motor) {
+  const r = spawnSync('git', ['-C', motor, 'log', '--format=%cI%x09%s', '-n', '5000'], { encoding: 'utf8', timeout: 8000 });
+  const datas = new Map(); let inicio = null; if (r.status !== 0) return { inicio, datas };
+  for (const l of r.stdout.split('\n')) { const [d, sub = ''] = l.split('\t'); if (!d) continue; inicio = d; const x = /^v(\d+):/.exec(sub); if (x && !datas.has(`v${x[1]}`)) datas.set(`v${x[1]}`, d); }
+  return { inicio, datas };
+}
+
+/** O ritmo: prontos nos últimos 7 dias, por dia, e a previsão para o que falta (em dias), a partir de "agora". */
+export function ritmo(datas, faltam, agora = new Date()) {
+  const semana = [...datas.values()].filter(d => agora - new Date(d) <= 7 * 864e5 && new Date(d) <= agora).length;
+  const porDia = Math.round((semana / 7) * 10) / 10;
+  return { ultimos7: semana, porDia, diasParaAcabar: porDia > 0 ? Math.ceil(faltam / porDia) : null };
+}
+
 /** As histórias com ESTADO-HANDOFF.md: Map vN → { historia, texto }. O vN é o primeiro "vNNN" do arquivo. */
 export function andamentos(motor) {
   const m = new Map(), hs = path.join(motor, 'historias');
@@ -36,12 +51,13 @@ export function andamentos(motor) {
 export function lerSerie(dir, deps = {}) {
   const D = casa(dir || '~/Desktop/vídeos'), audios = path.join(D, 'audio', 'batepapo'), motor = path.join(D, 'motor');
   if (!fs.existsSync(audios)) return { ok: false, dir: D, erro: `não achei ${audios} neste computador` };
-  const prontos = deps.prontos || prontosDoGit(motor), andam = deps.andam || andamentos(motor);
-  const itens = [];
+  const prontos = deps.prontos || prontosDoGit(motor), andam = deps.andam || andamentos(motor), hist = deps.historico || historicoDoGit(motor);
+  const itens = []; let maisVelho = null;
   for (const f of lista(audios).sort()) {
     const x = /^(\d{1,4})_(.+)\.mp3$/.exec(f); if (!x) continue;
     const n = Number(x[1]), v = `v${n + 4}`;
-    const mp4 = lista(path.join(D, 'video', v)).some(a => a.endsWith('.mp4'));
+    const mp4s = lista(path.join(D, 'video', v)).filter(a => a.endsWith('.mp4')), mp4 = mp4s.length > 0;
+    for (const a of mp4s) { try { const t = fs.statSync(path.join(D, 'video', v, a)).mtimeMs; if (maisVelho === null || t < maisVelho) maisVelho = t; } catch {} }
     const a = andam.get(v), titulo = prontos.get(v);
     const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 ? 'com-video' : 'fila';
     itens.push({ audio: n, video: v, slug: x[2], mp4, estado, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null });
@@ -52,6 +68,11 @@ export function lerSerie(dir, deps = {}) {
   const conta = e => itens.filter(i => i.estado === e).length;
   const resumo = { total: itens.length, prontos: conta('pronto'), andamento: conta('andamento'), comVideo: conta('com-video'), fila: conta('fila'),
     ultimoPronto: ps.length ? ps[ps.length - 1].video : null, buracos };
+  // feitos = prontos + feitos antes do registro; o início é o mais antigo entre o 1º commit do motor e o 1º mp4 da série
+  resumo.feitos = resumo.prontos + resumo.comVideo; resumo.porcento = resumo.total ? Math.round((resumo.feitos / resumo.total) * 1000) / 10 : 0;
+  const ini = [hist.inicio ? Date.parse(hist.inicio) : null, maisVelho].filter(x => x !== null && !Number.isNaN(x));
+  resumo.inicio = ini.length ? new Date(Math.min(...ini)).toISOString() : null;
+  resumo.ritmo = ritmo(hist.datas, resumo.andamento + resumo.fila, deps.agora || new Date());
   return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')) };
 }
 

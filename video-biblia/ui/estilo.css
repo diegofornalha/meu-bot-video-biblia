@@ -26,3 +26,6 @@ h3 { margin: 12px 0 4px; font-size: 15px; }
 .vid.pronto { background: var(--ok); color: var(--cartao); border-color: var(--ok); } .vid.andamento { background: var(--ouro); color: var(--sobre-ouro); border-color: var(--ouro); }
 .vid.com-video { background: var(--leve); color: var(--sobre-leve); } .vid.fila { border-style: dashed; border-color: var(--borda-campo); }
 .legenda .vid { min-width: 14px; }
+.progresso { margin: 8px 0 4px; font-size: 14px; } .progresso b { font-size: 20px; color: var(--ok); }
+.barra { display: block; width: 100%; height: 14px; border-radius: 7px; overflow: hidden; background: var(--leve); border: 1px solid var(--linha); margin: 4px 0 6px; }
+.barra .pronto { fill: var(--ok); } .barra .com-video { fill: var(--borda-campo); } .barra .andamento { fill: var(--ouro); }
