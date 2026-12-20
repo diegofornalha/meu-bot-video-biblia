@@ -1,0 +1,1134 @@
+{
+"timestamps": [
+{
+"word": "o",
+"start": 0.05,
+"end": 0.08
+},
+{
+"word": "dono",
+"start": 0.06,
+"end": 0.32
+},
+{
+"word": "da",
+"start": 0.32,
+"end": 0.45
+},
+{
+"word": "vinha",
+"start": 0.45,
+"end": 0.81
+},
+{
+"word": "tá",
+"start": 0.81,
+"end": 0.9
+},
+{
+"word": "de",
+"start": 0.9,
+"end": 1.03
+},
+{
+"word": "boa",
+"start": 1.03,
+"end": 1.23
+},
+{
+"word": "com",
+"start": 1.23,
+"end": 1.43
+},
+{
+"word": "o",
+"start": 1.43,
+"end": 1.49
+},
+{
+"word": "negócio",
+"start": 1.49,
+"end": 1.94
+},
+{
+"word": "dele,",
+"start": 1.94,
+"end": 2.103
+},
+{
+"word": "aí",
+"start": 2.39,
+"end": 2.48
+},
+{
+"word": "de",
+"start": 2.48,
+"end": 2.58
+},
+{
+"word": "madrugada",
+"start": 2.58,
+"end": 3.11
+},
+{
+"word": "ele",
+"start": 3.11,
+"end": 3.25
+},
+{
+"word": "resolve",
+"start": 3.25,
+"end": 3.63
+},
+{
+"word": "sair",
+"start": 3.63,
+"end": 3.88
+},
+{
+"word": "pra",
+"start": 3.88,
+"end": 4.0
+},
+{
+"word": "contratar",
+"start": 4.0,
+"end": 4.7
+},
+{
+"word": "gente",
+"start": 4.7,
+"end": 5.09
+},
+{
+"word": "e",
+"start": 5.09,
+"end": 5.16
+},
+{
+"word": "já",
+"start": 5.16,
+"end": 5.34
+},
+{
+"word": "fecha",
+"start": 5.34,
+"end": 5.69
+},
+{
+"word": "logo:",
+"start": 5.69,
+"end": 5.793
+},
+{
+"word": "“um",
+"start": 6.13,
+"end": 6.21
+},
+{
+"word": "denário",
+"start": 6.21,
+"end": 6.68
+},
+{
+"word": "pelo",
+"start": 6.68,
+"end": 6.95
+},
+{
+"word": "dia,",
+"start": 6.95,
+"end": 7.117
+},
+{
+"word": "fechado?”,",
+"start": 7.28,
+"end": 7.7
+},
+{
+"word": "e",
+"start": 8.026,
+"end": 8.08
+},
+{
+"word": "o",
+"start": 8.08,
+"end": 8.16
+},
+{
+"word": "pessoal:",
+"start": 8.16,
+"end": 8.633
+},
+{
+"word": "“fechado”",
+"start": 8.94,
+"end": 9.54
+},
+{
+"word": "e",
+"start": 9.71,
+"end": 9.78
+},
+{
+"word": "vai.",
+"start": 9.78,
+"end": 9.917
+},
+{
+"word": "ele",
+"start": 10.36,
+"end": 10.54
+},
+{
+"word": "volta",
+"start": 10.54,
+"end": 10.84
+},
+{
+"word": "lá",
+"start": 10.84,
+"end": 10.96
+},
+{
+"word": "pras",
+"start": 10.96,
+"end": 11.2
+},
+{
+"word": "nove,",
+"start": 11.2,
+"end": 11.44
+},
+{
+"word": "vê",
+"start": 11.56,
+"end": 11.7
+},
+{
+"word": "mais",
+"start": 11.7,
+"end": 11.92
+},
+{
+"word": "gente",
+"start": 11.92,
+"end": 12.22
+},
+{
+"word": "parada",
+"start": 12.22,
+"end": 12.7
+},
+{
+"word": "na",
+"start": 12.7,
+"end": 12.73
+},
+{
+"word": "praça",
+"start": 12.72,
+"end": 13.0
+},
+{
+"word": "e",
+"start": 13.0,
+"end": 13.06
+},
+{
+"word": "manda:",
+"start": 13.06,
+"end": 13.47
+},
+{
+"word": "“vai",
+"start": 13.814,
+"end": 13.92
+},
+{
+"word": "pra",
+"start": 13.92,
+"end": 14.08
+},
+{
+"word": "minha",
+"start": 14.08,
+"end": 14.35
+},
+{
+"word": "vinha",
+"start": 14.35,
+"end": 14.62
+},
+{
+"word": "também,",
+"start": 14.62,
+"end": 14.861
+},
+{
+"word": "depois",
+"start": 15.1,
+"end": 15.39
+},
+{
+"word": "eu",
+"start": 15.39,
+"end": 15.5
+},
+{
+"word": "pago",
+"start": 15.5,
+"end": 15.7
+},
+{
+"word": "o",
+"start": 15.7,
+"end": 15.75
+},
+{
+"word": "que",
+"start": 15.75,
+"end": 16.08
+},
+{
+"word": "for",
+"start": 16.08,
+"end": 16.12
+},
+{
+"word": "justo”,",
+"start": 16.12,
+"end": 16.35
+},
+{
+"word": "e",
+"start": 16.652,
+"end": 16.682
+},
+{
+"word": "eles",
+"start": 16.66,
+"end": 16.93
+},
+{
+"word": "vão",
+"start": 16.93,
+"end": 17.13
+},
+{
+"word": "sem",
+"start": 17.13,
+"end": 17.33
+},
+{
+"word": "nem",
+"start": 17.33,
+"end": 17.54
+},
+{
+"word": "discutir",
+"start": 17.54,
+"end": 18.06
+},
+{
+"word": "muito.",
+"start": 18.06,
+"end": 18.345
+},
+{
+"word": "ao",
+"start": 18.666,
+"end": 18.77
+},
+{
+"word": "meio-dia",
+"start": 18.77,
+"end": 19.04
+},
+{
+"word": "e",
+"start": 19.24,
+"end": 19.3
+},
+{
+"word": "às",
+"start": 19.3,
+"end": 19.45
+},
+{
+"word": "três",
+"start": 19.45,
+"end": 19.7
+},
+{
+"word": "ele",
+"start": 19.7,
+"end": 19.9
+},
+{
+"word": "repete",
+"start": 19.9,
+"end": 20.3
+},
+{
+"word": "a",
+"start": 20.3,
+"end": 20.36
+},
+{
+"word": "mesma",
+"start": 20.36,
+"end": 20.7
+},
+{
+"word": "coisa,",
+"start": 20.7,
+"end": 21.04
+},
+{
+"word": "tipo",
+"start": 21.17,
+"end": 21.44
+},
+{
+"word": "assim,",
+"start": 21.44,
+"end": 21.78
+},
+{
+"word": "só",
+"start": 21.91,
+"end": 22.03
+},
+{
+"word": "catando",
+"start": 22.03,
+"end": 22.51
+},
+{
+"word": "quem",
+"start": 22.51,
+"end": 22.78
+},
+{
+"word": "tá",
+"start": 22.78,
+"end": 22.91
+},
+{
+"word": "sobrando",
+"start": 22.91,
+"end": 23.6
+},
+{
+"word": "e",
+"start": 23.6,
+"end": 23.66
+},
+{
+"word": "colocando",
+"start": 23.66,
+"end": 24.1
+},
+{
+"word": "pra",
+"start": 24.1,
+"end": 24.25
+},
+{
+"word": "trabalhar.",
+"start": 24.25,
+"end": 24.664
+},
+{
+"word": "aí",
+"start": 24.938,
+"end": 25.01
+},
+{
+"word": "quase",
+"start": 25.01,
+"end": 25.34
+},
+{
+"word": "cinco",
+"start": 25.34,
+"end": 25.69
+},
+{
+"word": "da",
+"start": 25.69,
+"end": 25.8
+},
+{
+"word": "tarde",
+"start": 25.8,
+"end": 26.13
+},
+{
+"word": "ele",
+"start": 26.13,
+"end": 26.32
+},
+{
+"word": "encontra",
+"start": 26.32,
+"end": 26.83
+},
+{
+"word": "uns",
+"start": 26.83,
+"end": 27.22
+},
+{
+"word": "que",
+"start": 27.22,
+"end": 27.25
+},
+{
+"word": "ainda",
+"start": 27.24,
+"end": 27.55
+},
+{
+"word": "tão",
+"start": 27.55,
+"end": 27.74
+},
+{
+"word": "lá",
+"start": 27.74,
+"end": 27.87
+},
+{
+"word": "e",
+"start": 27.87,
+"end": 27.93
+},
+{
+"word": "solta:",
+"start": 27.93,
+"end": 28.25
+},
+{
+"word": "“como",
+"start": 28.58,
+"end": 28.76
+},
+{
+"word": "assim",
+"start": 28.76,
+"end": 29.05
+},
+{
+"word": "vocês",
+"start": 29.05,
+"end": 29.34
+},
+{
+"word": "tão",
+"start": 29.34,
+"end": 29.63
+},
+{
+"word": "aqui",
+"start": 29.63,
+"end": 29.87
+},
+{
+"word": "o",
+"start": 29.87,
+"end": 29.93
+},
+{
+"word": "dia",
+"start": 29.93,
+"end": 30.11
+},
+{
+"word": "todo?”,",
+"start": 30.11,
+"end": 30.327
+},
+{
+"word": "e",
+"start": 30.594,
+"end": 30.68
+},
+{
+"word": "eles:",
+"start": 30.68,
+"end": 31.167
+},
+{
+"word": "“ninguém",
+"start": 31.56,
+"end": 31.92
+},
+{
+"word": "contratou”,",
+"start": 31.92,
+"end": 32.206
+},
+{
+"word": "e",
+"start": 32.56,
+"end": 32.7
+},
+{
+"word": "ele:",
+"start": 32.7,
+"end": 32.896
+},
+{
+"word": "“então",
+"start": 33.56,
+"end": 33.88
+},
+{
+"word": "vai",
+"start": 33.88,
+"end": 34.07
+},
+{
+"word": "pra",
+"start": 34.07,
+"end": 34.26
+},
+{
+"word": "vinha",
+"start": 34.26,
+"end": 34.427
+},
+{
+"word": "também”.",
+"start": 34.57,
+"end": 34.95
+},
+{
+"word": "de",
+"start": 35.16,
+"end": 35.29
+},
+{
+"word": "noite",
+"start": 35.29,
+"end": 35.62
+},
+{
+"word": "ele",
+"start": 35.62,
+"end": 35.81
+},
+{
+"word": "vira",
+"start": 35.81,
+"end": 36.06
+},
+{
+"word": "pro",
+"start": 36.06,
+"end": 36.25
+},
+{
+"word": "administrador",
+"start": 36.25,
+"end": 37.09
+},
+{
+"word": "e",
+"start": 37.09,
+"end": 37.15
+},
+{
+"word": "fala",
+"start": 37.15,
+"end": 37.52
+},
+{
+"word": "pra",
+"start": 37.52,
+"end": 37.61
+},
+{
+"word": "pagar",
+"start": 37.61,
+"end": 37.94
+},
+{
+"word": "todo",
+"start": 37.94,
+"end": 38.2
+},
+{
+"word": "mundo",
+"start": 38.2,
+"end": 38.53
+},
+{
+"word": "começando",
+"start": 38.53,
+"end": 39.12
+},
+{
+"word": "pelos",
+"start": 39.12,
+"end": 39.45
+},
+{
+"word": "últimos,",
+"start": 39.45,
+"end": 39.909
+},
+{
+"word": "e",
+"start": 40.055,
+"end": 40.085
+},
+{
+"word": "do",
+"start": 40.07,
+"end": 40.21
+},
+{
+"word": "nada",
+"start": 40.21,
+"end": 40.49
+},
+{
+"word": "os",
+"start": 40.49,
+"end": 40.63
+},
+{
+"word": "das",
+"start": 40.63,
+"end": 40.81
+},
+{
+"word": "cinco",
+"start": 40.81,
+"end": 41.13
+},
+{
+"word": "recebem",
+"start": 41.13,
+"end": 41.62
+},
+{
+"word": "um",
+"start": 41.62,
+"end": 41.76
+},
+{
+"word": "denário",
+"start": 41.76,
+"end": 42.36
+},
+{
+"word": "inteiro.",
+"start": 42.36,
+"end": 42.75
+},
+{
+"word": "os",
+"start": 43.093,
+"end": 43.18
+},
+{
+"word": "primeiros",
+"start": 43.18,
+"end": 43.85
+},
+{
+"word": "ficam",
+"start": 43.85,
+"end": 44.15
+},
+{
+"word": "tipo:",
+"start": 44.15,
+"end": 44.277
+},
+{
+"word": "“pera,",
+"start": 44.6,
+"end": 44.836
+},
+{
+"word": "a",
+"start": 45.04,
+"end": 45.12
+},
+{
+"word": "gente",
+"start": 45.12,
+"end": 45.5
+},
+{
+"word": "aguentou",
+"start": 45.5,
+"end": 46.1
+},
+{
+"word": "o",
+"start": 46.1,
+"end": 46.17
+},
+{
+"word": "dia",
+"start": 46.17,
+"end": 46.41
+},
+{
+"word": "e",
+"start": 46.41,
+"end": 46.47
+},
+{
+"word": "o",
+"start": 46.47,
+"end": 46.54
+},
+{
+"word": "calor,",
+"start": 46.54,
+"end": 46.92
+},
+{
+"word": "e",
+"start": 47.07,
+"end": 47.14
+},
+{
+"word": "eles",
+"start": 47.14,
+"end": 47.42
+},
+{
+"word": "só",
+"start": 47.42,
+"end": 47.52
+},
+{
+"word": "uma",
+"start": 47.52,
+"end": 47.75
+},
+{
+"word": "hora”,",
+"start": 47.75,
+"end": 48.05
+},
+{
+"word": "e",
+"start": 48.376,
+"end": 48.406
+},
+{
+"word": "o",
+"start": 48.38,
+"end": 48.44
+},
+{
+"word": "dono",
+"start": 48.44,
+"end": 48.68
+},
+{
+"word": "corta:",
+"start": 48.68,
+"end": 49.236
+},
+{
+"word": "“não",
+"start": 49.68,
+"end": 49.82
+},
+{
+"word": "foi",
+"start": 49.82,
+"end": 49.96
+},
+{
+"word": "um",
+"start": 49.96,
+"end": 50.05
+},
+{
+"word": "denário",
+"start": 50.05,
+"end": 50.37
+},
+{
+"word": "que",
+"start": 50.37,
+"end": 50.51
+},
+{
+"word": "a",
+"start": 50.51,
+"end": 50.55
+},
+{
+"word": "gente",
+"start": 50.55,
+"end": 50.78
+},
+{
+"word": "combinou?",
+"start": 50.78,
+"end": 50.924
+},
+{
+"word": "pega",
+"start": 51.32,
+"end": 51.57
+},
+{
+"word": "o",
+"start": 51.57,
+"end": 51.63
+},
+{
+"word": "teu",
+"start": 51.63,
+"end": 51.83
+},
+{
+"word": "e",
+"start": 51.83,
+"end": 51.89
+},
+{
+"word": "vai;",
+"start": 51.89,
+"end": 52.1
+},
+{
+"word": "eu",
+"start": 52.374,
+"end": 52.43
+},
+{
+"word": "quero",
+"start": 52.43,
+"end": 52.7
+},
+{
+"word": "dar",
+"start": 52.7,
+"end": 52.86
+},
+{
+"word": "o",
+"start": 52.86,
+"end": 52.91
+},
+{
+"word": "mesmo",
+"start": 52.91,
+"end": 53.18
+},
+{
+"word": "pra",
+"start": 53.18,
+"end": 53.34
+},
+{
+"word": "eles,",
+"start": 53.34,
+"end": 53.56
+},
+{
+"word": "não",
+"start": 53.67,
+"end": 53.82
+},
+{
+"word": "posso",
+"start": 53.82,
+"end": 54.09
+},
+{
+"word": "fazer",
+"start": 54.09,
+"end": 54.37
+},
+{
+"word": "o",
+"start": 54.37,
+"end": 54.42
+},
+{
+"word": "que",
+"start": 54.42,
+"end": 54.68
+},
+{
+"word": "eu",
+"start": 54.68,
+"end": 54.71
+},
+{
+"word": "quero",
+"start": 54.71,
+"end": 54.96
+},
+{
+"word": "com",
+"start": 54.96,
+"end": 55.12
+},
+{
+"word": "o",
+"start": 55.12,
+"end": 55.17
+},
+{
+"word": "que",
+"start": 55.17,
+"end": 55.33
+},
+{
+"word": "é",
+"start": 55.33,
+"end": 55.43
+},
+{
+"word": "meu?”.",
+"start": 55.43,
+"end": 55.54
+},
+{
+"word": "e",
+"start": 55.89,
+"end": 55.92
+},
+{
+"word": "fica",
+"start": 55.9,
+"end": 56.12
+},
+{
+"word": "esse",
+"start": 56.12,
+"end": 56.35
+},
+{
+"word": "silêncio",
+"start": 56.35,
+"end": 56.8
+},
+{
+"word": "meio",
+"start": 56.8,
+"end": 57.03
+},
+{
+"word": "atravessado,",
+"start": 57.03,
+"end": 57.65
+},
+{
+"word": "porque",
+"start": 57.76,
+"end": 58.2
+},
+{
+"word": "no",
+"start": 58.2,
+"end": 58.23
+},
+{
+"word": "fim",
+"start": 58.23,
+"end": 58.38
+},
+{
+"word": "das",
+"start": 58.38,
+"end": 58.55
+},
+{
+"word": "contas",
+"start": 58.55,
+"end": 58.89
+},
+{
+"word": "o",
+"start": 58.89,
+"end": 58.95
+},
+{
+"word": "jeito",
+"start": 58.95,
+"end": 59.22
+},
+{
+"word": "dele",
+"start": 59.22,
+"end": 59.44
+},
+{
+"word": "de",
+"start": 59.44,
+"end": 59.64
+},
+{
+"word": "ser",
+"start": 59.64,
+"end": 59.84
+},
+{
+"word": "justo",
+"start": 59.84,
+"end": 60.32
+},
+{
+"word": "parece",
+"start": 60.32,
+"end": 60.68
+},
+{
+"word": "generosidade",
+"start": 60.68,
+"end": 61.4
+},
+{
+"word": "que",
+"start": 61.4,
+"end": 61.58
+},
+{
+"word": "desmonta",
+"start": 61.58,
+"end": 62.06
+},
+{
+"word": "a",
+"start": 62.06,
+"end": 62.12
+},
+{
+"word": "conta",
+"start": 62.12,
+"end": 62.41
+},
+{
+"word": "de",
+"start": 62.41,
+"end": 62.68
+},
+{
+"word": "todo",
+"start": 62.68,
+"end": 62.78
+},
+{
+"word": "mundo.",
+"start": 62.78,
+"end": 63.08
+}
+]
+}

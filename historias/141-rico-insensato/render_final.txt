@@ -1,0 +1,8 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/141-rico-insensato/out/video.mp4 1670 frames 83s
+video,55.700000,
+audio,55.670998
+→ ../video/v142/138_o-rico-insensato_cartoon.mp4
+exit 0
+decode exit 0
+516aa02c9906f0132e19865c0c0f8396
+md5 mp4 516aa02c9906f0132e19865c0c0f8396 · main.js e8cceb499284c4ad50be5b46b87aa6de
