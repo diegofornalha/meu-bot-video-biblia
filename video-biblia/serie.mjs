@@ -43,6 +43,54 @@ export function andamentos(motor) {
   return m;
 }
 
+// ——— o que já foi para o YouTube: serie/postados.json no motor ———
+//   { "vN": { "quando": ISO, "estado": "programado"|"publicado"|"removido", "historico": [{ "quando", "estado", "ate" }] } }
+// Quem posta (o chat da agenda) marca pelo terminal (veja o fim deste arquivo). Um vídeo removido do canal fica "removido"
+// até ser programado de novo; a postagem anterior vai para o histórico. Sem link do vídeo: o repositório é público e o
+// programado ainda é privado no canal.
+export const ESTADOS_YT = ['programado', 'publicado', 'removido'];
+export const HORARIOS = ['12:00', '19:00'];
+const arqPostados = motor => path.join(motor, 'serie', 'postados.json');
+const valido = x => x && !Number.isNaN(Date.parse(x.quando)) && ESTADOS_YT.includes(x.estado);
+export function lerPostados(motor) {
+  try { const j = JSON.parse(fs.readFileSync(arqPostados(motor), 'utf8')); return new Map(Object.entries(j).filter(([v, x]) => /^v\d+$/.test(v) && valido(x)).map(([v, x]) => [v, { ...x, historico: Array.isArray(x.historico) ? x.historico : [] }])); } catch { return new Map(); }
+}
+/** "AAAA-MM-DD HH:MM" (hora local desta máquina) ou ISO → ISO; null se não for data. */
+export function dataPostagem(t) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})$/.exec(String(t ?? '').trim());
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : new Date(String(t ?? ''));
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+/**
+ * Marca um vídeo no postados.json. estado: programado | publicado (com a data) | removido (a data é quando saiu do canal;
+ * sem data, agora) | desmarcar (apaga o registro, para engano). Trocar a data ou o estado guarda o anterior no histórico.
+ */
+export function marcarPostado(motor, v, quando, estado = 'programado', agora = new Date()) {
+  if (!/^v\d+$/.test(v || '')) throw new Error(`vídeo inválido: ${v} (use vNNN)`);
+  const todos = Object.fromEntries(lerPostados(motor));
+  if (estado === 'desmarcar') delete todos[v];
+  else {
+    if (!ESTADOS_YT.includes(estado)) throw new Error(`estado inválido: ${estado} (programado, publicado, removido ou desmarcar)`);
+    const iso = quando ? dataPostagem(quando) : estado === 'removido' ? agora.toISOString() : null;
+    if (!iso) throw new Error(`data inválida: ${quando} (use "AAAA-MM-DD HH:MM")`);
+    const ant = todos[v], historico = ant ? [...ant.historico] : [];
+    if (ant && (ant.quando !== iso || ant.estado !== estado)) historico.push({ quando: ant.quando, estado: ant.estado, ate: agora.toISOString() });
+    todos[v] = { quando: iso, estado, ...(historico.length ? { historico } : {}) };
+  }
+  const ord = Object.fromEntries(Object.entries(todos).sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1))).map(([k, x]) => [k, x.historico?.length ? x : { quando: x.quando, estado: x.estado }]));
+  fs.mkdirSync(path.dirname(arqPostados(motor)), { recursive: true }); fs.writeFileSync(arqPostados(motor), JSON.stringify(ord, null, 1) + '\n');
+  return todos[v] ?? null;
+}
+/** Os próximos n horários livres (12:00 e 19:00, hora local), depois de agora e sem repetir um horário já usado. */
+export function horariosLivres(postados, n = 1, agora = new Date()) {
+  const usados = new Set([...postados.values()].filter(x => x.estado !== 'removido').map(x => new Date(x.quando).getTime()));
+  const fora = []; const d = new Date(agora); d.setHours(0, 0, 0, 0);
+  for (let i = 0; fora.length < n && i < 3650; i++) {
+    for (const h of HORARIOS) { const [hh, mm] = h.split(':').map(Number), t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i, hh, mm); if (t > agora && !usados.has(t.getTime()) && fora.length < n) fora.push(t.toISOString()); }
+  }
+  return fora;
+}
+
 /**
  * Lê a série. Devolve { ok, dir, itens, resumo, fila } — ou { ok: false, dir, erro } se a pasta não existe.
  * @param {string} dir a pasta da série
@@ -51,6 +99,7 @@ export function andamentos(motor) {
 export function lerSerie(dir, deps = {}) {
   const D = casa(dir || '~/Desktop/vídeos'), audios = path.join(D, 'audio', 'batepapo'), motor = path.join(D, 'motor');
   if (!fs.existsSync(audios)) return { ok: false, dir: D, erro: `não achei ${audios} neste computador` };
+  const postados = deps.postados || lerPostados(motor), agoraYt = deps.agora || new Date();
   const prontos = deps.prontos || prontosDoGit(motor), andam = deps.andam || andamentos(motor), hist = deps.historico || historicoDoGit(motor);
   const itens = []; let maisVelho = null;
   for (const f of lista(audios).sort()) {
@@ -60,7 +109,8 @@ export function lerSerie(dir, deps = {}) {
     for (const a of mp4s) { try { const t = fs.statSync(path.join(D, 'video', v, a)).mtimeMs; if (maisVelho === null || t < maisVelho) maisVelho = t; } catch {} }
     const a = andam.get(v), titulo = prontos.get(v);
     const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 ? 'com-video' : 'fila';
-    itens.push({ audio: n, video: v, slug: x[2], mp4, estado, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null });
+    const p = postados.get(v), youtube = p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agoraYt ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
+    itens.push({ audio: n, video: v, slug: x[2], mp4, estado, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null, youtube });
   }
   // o maior pronto e os buracos abaixo dele (sem commit e sem mp4, ou em andamento); "com-video" são os feitos antes do registro por commit
   const ps = itens.filter(i => i.estado === 'pronto'), topo = ps.length ? itens.indexOf(ps[ps.length - 1]) : -1;
@@ -72,6 +122,12 @@ export function lerSerie(dir, deps = {}) {
   resumo.feitos = resumo.prontos + resumo.comVideo; resumo.porcento = resumo.total ? Math.round((resumo.feitos / resumo.total) * 1000) / 10 : 0;
   const ini = [hist.inicio ? Date.parse(hist.inicio) : null, maisVelho].filter(x => x !== null && !Number.isNaN(x));
   resumo.inicio = ini.length ? new Date(Math.min(...ini)).toISOString() : null;
+  // o YouTube: quantos já saíram, quantos esperam a data, o próximo a sair e o último dia já marcado
+  // (os removidos esperam data nova: entram antes dos vídeos novos, nos próximos horários livres)
+  const yt = itens.filter(i => i.youtube), no = e => yt.filter(i => i.youtube.estado === e), prog = no('programado').sort((a, b) => a.youtube.quando.localeCompare(b.youtube.quando));
+  const rem = no('removido').map(i => i.video), vivos = yt.filter(i => i.youtube.estado !== 'removido');
+  resumo.youtube = { total: no('publicado').length + prog.length, publicados: no('publicado').length, programados: prog.length, removidos: rem, proximo: prog.length ? { video: prog[0].video, quando: prog[0].youtube.quando } : null,
+    ate: vivos.length ? vivos.map(i => i.youtube.quando).sort().pop() : null, livres: horariosLivres(postados, Math.max(2, rem.length), agoraYt) };
   resumo.ritmo = ritmo(hist.datas, resumo.andamento + resumo.fila, deps.agora || new Date());
   return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')) };
 }
@@ -94,8 +150,28 @@ export function urlDaCopia(repoUrl) {
   return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/main/serie/andamento.json` : null;
 }
 
-// pelo terminal: node video-biblia/serie.mjs exportar <pasta-da-série> <saída.json>
-if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]) && process.argv[2] === 'exportar') {
+// pelo terminal:
+//   node video-biblia/serie.mjs exportar <pasta-da-série> <saída.json>
+//   node video-biblia/serie.mjs postado vN "AAAA-MM-DD HH:MM" [programado|publicado]   (no motor desta cópia)
+//   node video-biblia/serie.mjs postado vN removido ["AAAA-MM-DD HH:MM"]            (saiu do canal; espera data nova)
+//   node video-biblia/serie.mjs postado vN desmarcar                                (apaga o registro, para engano)
+//   node video-biblia/serie.mjs postados                                            (a lista, os removidos e os próximos horários livres)
+const naLinha = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
+const MOTOR_AQUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+if (naLinha && process.argv[2] === 'postado') {
+  try {
+    const [, , , v, a3, a4] = process.argv, [quando, estado] = ['removido', 'desmarcar'].includes(a3) ? [a4, a3] : [a3, a4 || 'programado'];
+    const r = marcarPostado(MOTOR_AQUI, v, quando, estado);
+    console.log(r ? `${v}: ${r.estado} em ${new Date(r.quando).toLocaleString('pt-BR')}${r.historico ? ` (antes: ${r.historico.map(h => `${h.estado} ${new Date(h.quando).toLocaleString('pt-BR')}`).join('; ')})` : ''}` : `${v}: desmarcado`);
+  } catch (e) { console.error(e.message); process.exit(2); }
+}
+if (naLinha && process.argv[2] === 'postados') {
+  const ps = lerPostados(MOTOR_AQUI), rem = [...ps].filter(([, x]) => x.estado === 'removido').map(([v]) => v);
+  for (const [v, x] of ps) console.log(`${v}\t${x.estado}\t${new Date(x.quando).toLocaleString('pt-BR')}${x.historico.length ? `\t(${x.historico.length} antes)` : ''}`);
+  console.log(`removidos esperando data nova: ${rem.join(', ') || 'nenhum'}`);
+  console.log(`próximos horários livres: ${horariosLivres(ps, Math.max(4, rem.length)).map(t => new Date(t).toLocaleString('pt-BR')).join(' · ')}`);
+}
+if (naLinha && process.argv[2] === 'exportar') {
   const r = exportar(process.argv[3]); if (!r.ok) { console.error(r.erro); process.exit(1); }
   fs.mkdirSync(path.dirname(process.argv[4]), { recursive: true }); fs.writeFileSync(process.argv[4], JSON.stringify(r, null, 1) + '\n');
   console.log(`${process.argv[4]}: ${r.resumo.prontos} prontos, ${r.resumo.andamento} em andamento, último ${r.resumo.ultimoPronto}`);
