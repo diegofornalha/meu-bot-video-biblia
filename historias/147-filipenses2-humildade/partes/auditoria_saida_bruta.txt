@@ -1,0 +1,82 @@
+01 escreve         0.00–1.83 (1.83 s)  [altura mín. 40%]
+   1º: paulo[-0.72,0.21] alt 43%
+   últ: paulo[-0.76,0.23] alt 47%
+02 unida           1.83–4.63 (2.80 s)  [altura mín. 25%]
+   1º: fiel[-0.93,-0.14] alt 35% moco[-0.30,0.40] alt 33%
+   últ: fiel[-0.96,-0.15] alt 36% moco[-0.32,0.40] alt 34%
+03 comunidade      4.63–7.00 (2.37 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+   últ: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+04 manda           7.00–8.33 (1.33 s)  [altura mín. 40%]
+   1º: paulo[-0.89,0.13] alt 54%
+   últ: paulo[-0.92,0.14] alt 56%
+05 encoraja        8.33–11.50 (3.17 s)  [altura mín. 40%]
+   1º: paulo[-0.59,0.18] alt 40%
+   últ: paulo[-0.64,0.19] alt 43%
+06 alegria         11.50–12.93 (1.43 s)  [altura mín. 40%]
+   1º: paulo[-0.82,0.20] alt 54%
+   últ: paulo[-0.86,0.20] alt 56%
+07 igual           12.93–15.57 (2.63 s)  [altura mín. 25%]
+   1º: crianca2[-0.86,-0.33] alt 27% lidia[-0.35,0.33] alt 36% crianca[0.34,0.86] alt 27%
+   últ: crianca2[-0.89,-0.35] alt 28% lidia[-0.35,0.35] alt 37% crianca[0.35,0.89] alt 28%
+08 pratica         15.57–18.87 (3.30 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+   últ: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+09 nao             18.87–21.83 (2.97 s)  [altura mín. 40%]
+   1º: paulo[-0.88,0.17] alt 56%
+   últ: paulo[-0.92,0.18] alt 58%
+10 humildade       21.83–24.30 (2.47 s)  [altura mín. 40%]
+   1º: fiel[-0.91,0.00] alt 47% vizinha[-0.00,0.93] alt 48%
+   últ: fiel[-0.94,0.00] alt 49% vizinha[-0.00,0.95] alt 50%
+11 cuida           24.30–26.37 (2.07 s)  [altura mín. 40%]
+   1º: vizinha[-0.92,-0.00] alt 48% moco[0.00,0.92] alt 48%
+   últ: vizinha[-0.96,-0.00] alt 50% moco[0.00,0.96] alt 50%
+12 puxa            26.37–27.77 (1.40 s)  [altura mín. 40%]
+   1º: paulo[-0.68,0.14] alt 43%
+   últ: paulo[-0.72,0.15] alt 46%
+13 esvazia         27.77–32.37 (4.60 s)  [altura mín. 40%]
+   1º: jesus[-0.84,0.01] alt 41%
+   últ: jesus[-0.63,0.24] alt 42%
+14a servo          32.37–33.23 (0.87 s)  [altura mín. 40%]
+   1º: jesus[-0.56,0.56] alt 59%
+   últ: jesus[-0.58,0.77] alt 60%
+14b lava-pés (insert) 33.23–34.23 (1.00 s)
+   1º: 
+   últ: 
+15 humilha         34.23–37.17 (2.93 s)  [altura mín. 40%]
+   1º: jesus[-0.92,0.00] alt 48% pobre[-0.00,0.95] alt 49%
+   últ: jesus[-0.96,0.00] alt 50% pobre[-0.00,0.97] alt 51%
+16 obediente       37.17–40.20 (3.03 s)  [altura mín. 40%]
+   1º: jesus[-0.55,0.55] alt 50%
+   últ: jesus[-0.57,0.57] alt 52%
+17 fundo           40.20–42.33 (2.13 s)  [altura mín. 30%]
+   1º: jesus[-0.40,0.40] alt 37%
+   últ: jesus[-0.41,0.41] alt 40%
+18 chave           42.33–43.83 (1.50 s)  [altura mín. 40%]
+   1º: paulo[-0.91,0.14] alt 55%
+   últ: paulo[-0.95,0.13] alt 57%
+19 exalta          43.83–47.07 (3.23 s)  [altura mín. 40%]
+   1º: jesus[-0.05,0.86] alt 47%
+   últ: jesus[-0.05,0.82] alt 43%
+20a joelho         47.07–48.37 (1.30 s)  [altura mín. 40%]
+   1º: lidia[-0.93,-0.00] alt 48% vizinha[0.00,0.92] alt 48%
+   últ: lidia[-0.94,-0.00] alt 49% vizinha[0.00,0.94] alt 49%
+20b dobrar (insert) 48.37–49.23 (0.87 s)
+   1º: 
+   últ: 
+21 confessa        49.23–51.07 (1.83 s)  [altura mín. 40%]
+   1º: fiel[-0.90,-0.08] alt 42% moco[0.08,0.92] alt 43%
+   últ: fiel[-0.93,-0.08] alt 43% moco[0.08,0.94] alt 44%
+22 senhor          51.07–52.83 (1.77 s)  [altura mín. 40%]
+   1º: jesus[-0.57,0.57] alt 52%
+   últ: jesus[-0.60,0.60] alt 53%
+23 quieta          52.83–55.67 (2.83 s)  [altura mín. 40%]
+   1º: paulo[-0.88,0.19] alt 57%
+   últ: paulo[-0.92,0.19] alt 59%
+24 viver           55.67–60.00 (4.33 s)  [altura mín. 25%]
+   1º: fiel[-0.96,-0.15] alt 36% moco[-0.32,0.40] alt 34%
+   últ: fiel[-0.93,-0.14] alt 35% moco[-0.30,0.40] alt 33%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 14b lava-pés (insert) a bacia com os pés 16%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

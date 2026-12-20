@@ -1,0 +1,2 @@
+quadros com céu medido 1800 de 1800 | azul: menor max−min 95.1 em 33.77 s faixa 30% lum 120 | dourado: menor max−min 46.9 em 9.63 s faixa 5% lum 35 | faixas cinza 0 | quadros com branco estourado junto ao céu (≥60 px) 0 | maior 0 
+FRANJA NEUTRA em resolução cheia (corridas ≥ 3 px junto ao céu): quadros que acusam (≥ 1500 px) 0 de 1800 | maior 182 px em 4.53 s, faixa [x0,y,largura] [151,1284,19]

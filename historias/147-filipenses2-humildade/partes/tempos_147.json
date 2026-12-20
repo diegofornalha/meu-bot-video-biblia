@@ -1,0 +1,924 @@
+{
+"timestamps": [
+{
+"word": "paulo",
+"start": 0.05,
+"end": 0.29
+},
+{
+"word": "tá",
+"start": 0.29,
+"end": 0.38
+},
+{
+"word": "escrevendo",
+"start": 0.38,
+"end": 0.92
+},
+{
+"word": "pros",
+"start": 0.92,
+"end": 1.22
+},
+{
+"word": "filipenses,",
+"start": 1.22,
+"end": 1.67
+},
+{
+"word": "tipo",
+"start": 1.91,
+"end": 2.06
+},
+{
+"word": "tentando",
+"start": 2.15,
+"end": 2.57
+},
+{
+"word": "segurar",
+"start": 2.57,
+"end": 2.93
+},
+{
+"word": "a",
+"start": 2.93,
+"end": 2.99
+},
+{
+"word": "galera",
+"start": 2.99,
+"end": 3.29
+},
+{
+"word": "unida",
+"start": 3.29,
+"end": 3.6
+},
+{
+"word": "e",
+"start": 3.6,
+"end": 3.65
+},
+{
+"word": "com",
+"start": 3.65,
+"end": 3.8
+},
+{
+"word": "o",
+"start": 3.8,
+"end": 3.85
+},
+{
+"word": "coração",
+"start": 3.85,
+"end": 4.24
+},
+{
+"word": "no",
+"start": 4.24,
+"end": 4.37
+},
+{
+"word": "lugar",
+"start": 4.37,
+"end": 4.73
+},
+{
+"word": "antes",
+"start": 4.73,
+"end": 5.05
+},
+{
+"word": "que",
+"start": 5.05,
+"end": 5.22
+},
+{
+"word": "o",
+"start": 5.22,
+"end": 5.26
+},
+{
+"word": "ego",
+"start": 5.26,
+"end": 5.46
+},
+{
+"word": "vire",
+"start": 5.46,
+"end": 5.7
+},
+{
+"word": "o",
+"start": 5.7,
+"end": 5.76
+},
+{
+"word": "chefe",
+"start": 5.76,
+"end": 6.14
+},
+{
+"word": "da",
+"start": 6.14,
+"end": 6.21
+},
+{
+"word": "comunidade.",
+"start": 6.21,
+"end": 6.85
+},
+{
+"word": "ele",
+"start": 7.176,
+"end": 7.38
+},
+{
+"word": "chega",
+"start": 7.38,
+"end": 7.79
+},
+{
+"word": "e",
+"start": 7.79,
+"end": 7.87
+},
+{
+"word": "manda:",
+"start": 7.87,
+"end": 8.154
+},
+{
+"word": "\"se",
+"start": 8.416,
+"end": 8.48
+},
+{
+"word": "tem",
+"start": 8.48,
+"end": 8.66
+},
+{
+"word": "mesmo",
+"start": 8.66,
+"end": 9.05
+},
+{
+"word": "encorajamento",
+"start": 9.05,
+"end": 9.76
+},
+{
+"word": "em",
+"start": 9.76,
+"end": 9.88
+},
+{
+"word": "cristo",
+"start": 9.88,
+"end": 10.25
+},
+{
+"word": "e",
+"start": 10.25,
+"end": 10.31
+},
+{
+"word": "comunhão",
+"start": 10.31,
+"end": 10.8
+},
+{
+"word": "do",
+"start": 10.8,
+"end": 10.92
+},
+{
+"word": "espírito,",
+"start": 10.92,
+"end": 11.4
+},
+{
+"word": "completa",
+"start": 11.558,
+"end": 12.1
+},
+{
+"word": "minha",
+"start": 12.1,
+"end": 12.43
+},
+{
+"word": "alegria:",
+"start": 12.43,
+"end": 12.758
+},
+{
+"word": "pensa",
+"start": 13.1,
+"end": 13.46
+},
+{
+"word": "igual,",
+"start": 13.46,
+"end": 13.796
+},
+{
+"word": "ama",
+"start": 13.96,
+"end": 14.18
+},
+{
+"word": "igual,",
+"start": 14.18,
+"end": 14.54
+},
+{
+"word": "fica",
+"start": 14.67,
+"end": 15.01
+},
+{
+"word": "unido\",",
+"start": 15.01,
+"end": 15.36
+},
+{
+"word": "e",
+"start": 15.71,
+"end": 15.75
+},
+{
+"word": "geral",
+"start": 15.75,
+"end": 16.17
+},
+{
+"word": "fica",
+"start": 16.17,
+"end": 16.36
+},
+{
+"word": "tipo:",
+"start": 16.36,
+"end": 16.66
+},
+{
+"word": "\"tá,",
+"start": 16.7,
+"end": 16.73
+},
+{
+"word": "mas",
+"start": 16.95,
+"end": 17.15
+},
+{
+"word": "como",
+"start": 17.15,
+"end": 17.59
+},
+{
+"word": "assim",
+"start": 17.59,
+"end": 17.76
+},
+{
+"word": "na",
+"start": 17.76,
+"end": 17.94
+},
+{
+"word": "prática?\"",
+"start": 17.94,
+"end": 18.36
+},
+{
+"word": "aí",
+"start": 18.987,
+"end": 19.1
+},
+{
+"word": "ele:",
+"start": 19.1,
+"end": 19.31
+},
+{
+"word": "\"não",
+"start": 19.45,
+"end": 19.493
+},
+{
+"word": "faz",
+"start": 19.71,
+"end": 19.8
+},
+{
+"word": "nada",
+"start": 19.8,
+"end": 20.18
+},
+{
+"word": "por",
+"start": 20.18,
+"end": 20.29
+},
+{
+"word": "ambição",
+"start": 20.29,
+"end": 20.86
+},
+{
+"word": "ou",
+"start": 20.86,
+"end": 20.92
+},
+{
+"word": "vaidade",
+"start": 20.92,
+"end": 21.42
+},
+{
+"word": "não;",
+"start": 21.42,
+"end": 21.63
+},
+{
+"word": "na",
+"start": 21.939,
+"end": 22.04
+},
+{
+"word": "humildade,",
+"start": 22.04,
+"end": 22.58
+},
+{
+"word": "considera",
+"start": 22.73,
+"end": 23.24
+},
+{
+"word": "o",
+"start": 23.24,
+"end": 23.3
+},
+{
+"word": "outro",
+"start": 23.3,
+"end": 23.59
+},
+{
+"word": "acima",
+"start": 23.59,
+"end": 23.9
+},
+{
+"word": "de",
+"start": 23.9,
+"end": 24.02
+},
+{
+"word": "você",
+"start": 24.02,
+"end": 24.26
+},
+{
+"word": "e",
+"start": 24.26,
+"end": 24.33
+},
+{
+"word": "cuida",
+"start": 24.33,
+"end": 24.62
+},
+{
+"word": "do",
+"start": 24.62,
+"end": 24.74
+},
+{
+"word": "interesse",
+"start": 24.74,
+"end": 25.28
+},
+{
+"word": "dos",
+"start": 25.28,
+"end": 25.46
+},
+{
+"word": "outros",
+"start": 25.46,
+"end": 25.82
+},
+{
+"word": "também\".",
+"start": 25.82,
+"end": 26.18
+},
+{
+"word": "e",
+"start": 26.489,
+"end": 26.519
+},
+{
+"word": "o",
+"start": 26.5,
+"end": 26.56
+},
+{
+"word": "mais",
+"start": 26.56,
+"end": 26.81
+},
+{
+"word": "doido",
+"start": 26.81,
+"end": 27.11
+},
+{
+"word": "é",
+"start": 27.11,
+"end": 27.17
+},
+{
+"word": "que",
+"start": 27.17,
+"end": 27.36
+},
+{
+"word": "ele",
+"start": 27.36,
+"end": 27.66
+},
+{
+"word": "puxa",
+"start": 27.66,
+"end": 27.79
+},
+{
+"word": "jesus",
+"start": 27.79,
+"end": 28.09
+},
+{
+"word": "como",
+"start": 28.09,
+"end": 28.35
+},
+{
+"word": "exemplo:",
+"start": 28.35,
+"end": 28.79
+},
+{
+"word": "\"ele",
+"start": 29.09,
+"end": 29.22
+},
+{
+"word": "sendo",
+"start": 29.34,
+"end": 29.65
+},
+{
+"word": "como",
+"start": 29.65,
+"end": 29.9
+},
+{
+"word": "Deus,",
+"start": 29.9,
+"end": 30.26
+},
+{
+"word": "não",
+"start": 30.27,
+"end": 30.45
+},
+{
+"word": "se",
+"start": 30.45,
+"end": 30.56
+},
+{
+"word": "agarra",
+"start": 30.56,
+"end": 30.94
+},
+{
+"word": "nisso;",
+"start": 30.94,
+"end": 31.23
+},
+{
+"word": "ele",
+"start": 31.507,
+"end": 31.7
+},
+{
+"word": "se",
+"start": 31.7,
+"end": 31.84
+},
+{
+"word": "esvazia,",
+"start": 31.84,
+"end": 32.33
+},
+{
+"word": "vira",
+"start": 32.47,
+"end": 32.76
+},
+{
+"word": "servo,",
+"start": 32.76,
+"end": 33.12
+},
+{
+"word": "fica",
+"start": 33.39,
+"end": 33.55
+},
+{
+"word": "humano\".",
+"start": 33.55,
+"end": 33.99
+},
+{
+"word": "e",
+"start": 34.327,
+"end": 34.39
+},
+{
+"word": "não",
+"start": 34.39,
+"end": 34.62
+},
+{
+"word": "para",
+"start": 34.62,
+"end": 34.92
+},
+{
+"word": "aí:",
+"start": 34.92,
+"end": 35.042
+},
+{
+"word": "\"ele",
+"start": 35.32,
+"end": 35.56
+},
+{
+"word": "se",
+"start": 35.56,
+"end": 35.81
+},
+{
+"word": "humilha",
+"start": 35.81,
+"end": 36.3
+},
+{
+"word": "de",
+"start": 36.3,
+"end": 36.54
+},
+{
+"word": "verdade,",
+"start": 36.54,
+"end": 37.0
+},
+{
+"word": "obediente",
+"start": 37.23,
+"end": 37.89
+},
+{
+"word": "até",
+"start": 37.89,
+"end": 38.13
+},
+{
+"word": "a",
+"start": 38.13,
+"end": 38.21
+},
+{
+"word": "morte...",
+"start": 38.21,
+"end": 38.24
+},
+{
+"word": "e",
+"start": 38.92,
+"end": 39.01
+},
+{
+"word": "morte",
+"start": 39.01,
+"end": 39.46
+},
+{
+"word": "de",
+"start": 39.46,
+"end": 39.64
+},
+{
+"word": "cruz\",",
+"start": 39.64,
+"end": 40.0
+},
+{
+"word": "tipo,",
+"start": 40.28,
+"end": 40.64
+},
+{
+"word": "o",
+"start": 40.82,
+"end": 40.91
+},
+{
+"word": "fundo",
+"start": 40.91,
+"end": 41.37
+},
+{
+"word": "do",
+"start": 41.37,
+"end": 41.55
+},
+{
+"word": "fundo.",
+"start": 41.55,
+"end": 41.955
+},
+{
+"word": "daí",
+"start": 42.337,
+"end": 42.53
+},
+{
+"word": "paulo",
+"start": 42.53,
+"end": 42.9
+},
+{
+"word": "vira",
+"start": 42.9,
+"end": 43.19
+},
+{
+"word": "a",
+"start": 43.19,
+"end": 43.3
+},
+{
+"word": "chave:",
+"start": 43.3,
+"end": 43.59
+},
+{
+"word": "\"por",
+"start": 43.893,
+"end": 44.1
+},
+{
+"word": "isso",
+"start": 44.1,
+"end": 44.39
+},
+{
+"word": "Deus",
+"start": 44.53,
+"end": 44.86
+},
+{
+"word": "exalta",
+"start": 44.86,
+"end": 45.25
+},
+{
+"word": "ele",
+"start": 45.25,
+"end": 45.46
+},
+{
+"word": "demais",
+"start": 45.46,
+"end": 45.94
+},
+{
+"word": "e",
+"start": 45.94,
+"end": 45.98
+},
+{
+"word": "dá",
+"start": 45.98,
+"end": 46.14
+},
+{
+"word": "um",
+"start": 46.14,
+"end": 46.29
+},
+{
+"word": "nome",
+"start": 46.29,
+"end": 46.55
+},
+{
+"word": "acima",
+"start": 46.55,
+"end": 46.91
+},
+{
+"word": "de",
+"start": 46.91,
+"end": 46.955
+},
+{
+"word": "todo",
+"start": 47.09,
+"end": 47.34
+},
+{
+"word": "nome,",
+"start": 47.34,
+"end": 47.63
+},
+{
+"word": "pra",
+"start": 47.88,
+"end": 48.05
+},
+{
+"word": "todo",
+"start": 48.05,
+"end": 48.27
+},
+{
+"word": "joelho",
+"start": 48.32,
+"end": 48.68
+},
+{
+"word": "dobrar",
+"start": 48.68,
+"end": 49.17
+},
+{
+"word": "e",
+"start": 49.17,
+"end": 49.24
+},
+{
+"word": "toda",
+"start": 49.24,
+"end": 49.56
+},
+{
+"word": "língua",
+"start": 49.66,
+"end": 50.12
+},
+{
+"word": "confessar",
+"start": 50.12,
+"end": 50.85
+},
+{
+"word": "que",
+"start": 50.85,
+"end": 51.09
+},
+{
+"word": "jesus",
+"start": 51.09,
+"end": 51.49
+},
+{
+"word": "cristo",
+"start": 51.49,
+"end": 51.97
+},
+{
+"word": "é",
+"start": 51.97,
+"end": 52.05
+},
+{
+"word": "o",
+"start": 52.05,
+"end": 52.13
+},
+{
+"word": "senhor\".",
+"start": 52.13,
+"end": 52.381
+},
+{
+"word": "no",
+"start": 52.92,
+"end": 53.05
+},
+{
+"word": "fim",
+"start": 53.05,
+"end": 53.25
+},
+{
+"word": "fica",
+"start": 53.25,
+"end": 53.52
+},
+{
+"word": "aquela",
+"start": 53.52,
+"end": 53.93
+},
+{
+"word": "sensação",
+"start": 53.93,
+"end": 54.46
+},
+{
+"word": "quieta",
+"start": 54.46,
+"end": 54.87
+},
+{
+"word": "de",
+"start": 54.87,
+"end": 55.0
+},
+{
+"word": "que",
+"start": 55.0,
+"end": 55.2
+},
+{
+"word": "unidade",
+"start": 55.2,
+"end": 55.67
+},
+{
+"word": "e",
+"start": 55.67,
+"end": 55.73
+},
+{
+"word": "humildade",
+"start": 55.73,
+"end": 56.33
+},
+{
+"word": "não",
+"start": 56.33,
+"end": 56.53
+},
+{
+"word": "é",
+"start": 56.53,
+"end": 56.59
+},
+{
+"word": "discurso",
+"start": 56.59,
+"end": 57.12
+},
+{
+"word": "bonito,",
+"start": 57.12,
+"end": 57.68
+},
+{
+"word": "é",
+"start": 58.01,
+"end": 58.04
+},
+{
+"word": "jeito",
+"start": 58.02,
+"end": 58.33
+},
+{
+"word": "de",
+"start": 58.33,
+"end": 58.45
+},
+{
+"word": "viver.",
+"start": 58.45,
+"end": 58.77
+}
+]
+}
