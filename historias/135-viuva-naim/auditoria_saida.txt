@@ -1,0 +1,66 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 viuva           0.00–3.57 (3.57 s)  [altura mín. 30%]
+   1º: viuva[0.07,0.77] alt 38% am2[-0.76,0.10] alt 45%
+   últ: viuva[0.13,0.84] alt 38% am2[-0.67,0.18] alt 45%
+02 cortejo         3.57–7.03 (3.47 s)  [altura mín. 25%]
+   1º: viuva[-0.13,0.38] alt 26% am2[-0.79,-0.20] alt 30%
+   últ: viuva[-0.07,0.44] alt 26% am2[-0.72,-0.13] alt 30%
+03 chegando        7.03–10.57 (3.53 s)  [altura mín. 25%]
+   1º: jesus[-0.81,-0.24] alt 30% pedro[-0.22,0.31] alt 28% d3[0.36,0.94] alt 30%
+   últ: jesus[-0.89,-0.32] alt 30% pedro[-0.37,0.16] alt 28% d3[0.19,0.76] alt 30%
+04 frente          10.57–12.37 (1.80 s)  [altura mín. 40%]
+   1º: jesus[-0.77,0.77] alt 82%
+   últ: jesus[-0.81,0.81] alt 86%
+05 chorando        12.37–14.47 (2.10 s)  [altura mín. 25%]
+   1º: viuva[0.22,0.76] alt 27% am2[-0.32,0.28] alt 31% a1[-0.78,-0.26] alt 26%
+   últ: viuva[0.28,0.81] alt 27% am2[-0.26,0.35] alt 31% a1[-0.73,-0.21] alt 26%
+06 nao chora       14.47–17.90 (3.43 s)  [altura mín. 30%]
+   1º: jesus[0.21,0.89] alt 34% viuva[-0.89,-0.21] alt 34%
+   últ: jesus[0.21,0.89] alt 34% viuva[-0.89,-0.21] alt 34%
+07 pera            17.90–20.70 (2.80 s)  [altura mín. 30%]
+   1º: viuva[0.10,0.81] alt 37% am2[-0.71,0.14] alt 45%
+   últ: viuva[0.10,0.82] alt 38% am2[-0.73,0.14] alt 46%
+08 encosta         20.70–24.20 (3.50 s)  [altura mín. 30%]
+   1º: jesus[-0.72,-0.02] alt 37% homem[-0.04,0.82] alt 45%
+   últ: jesus[-0.67,0.03] alt 37% homem[0.02,0.88] alt 45%
+09 levanta         24.20–28.87 (4.67 s)  [altura mín. 40%]
+   1º: jesus[-0.59,0.59] alt 57%
+   últ: jesus[-0.61,0.61] alt 58%
+10 senta           28.87–33.10 (4.23 s)  [altura mín. 30%]
+   1º: jesus[0.20,0.88] alt 32% viuva[-0.88,-0.20] alt 32%
+   últ: jesus[0.20,0.88] alt 32% viuva[-0.88,-0.20] alt 32%
+11 entrega         33.10–36.10 (3.00 s)  [altura mín. 25%]
+   1º: jesus[0.22,0.89] alt 35% jovem[-0.30,0.30] alt 31% viuva[-0.89,-0.22] alt 35%
+   últ: jesus[0.22,0.91] alt 36% jovem[-0.30,0.30] alt 32% viuva[-0.91,-0.22] alt 36%
+12 multidao        36.10–38.70 (2.60 s)  [altura mín. 25%]
+   1º: pedro[-0.94,-0.43] alt 26% d3[-0.49,0.03] alt 27%
+   últ: pedro[-0.96,-0.44] alt 26% d3[-0.50,0.03] alt 28%
+13 profeta         38.70–41.27 (2.57 s)  [altura mín. 30%]
+   1º: a1[0.15,0.86] alt 36% velho[-0.92,-0.16] alt 39%
+   últ: a1[0.16,0.87] alt 37% velho[-0.93,-0.17] alt 40%
+14 visitou         41.27–43.20 (1.93 s)  [altura mín. 30%]
+   1º: pedro[-0.81,0.02] alt 43% d3[-0.02,0.89] alt 47%
+   últ: pedro[-0.82,0.02] alt 44% d3[-0.02,0.91] alt 48%
+15 noticia         43.20–46.77 (3.57 s)  [altura mín. 25%]
+   1º: am1[-0.47,0.28] alt 39% a3[0.18,0.86] alt 36%
+   últ: am1[-0.91,-0.16] alt 39% a3[-0.22,0.46] alt 36%
+16 vista           46.77–49.83 (3.07 s)  [altura mín. 35%]
+   1º: viuva[-0.84,0.08] alt 48% jovem[-0.03,0.78] alt 42%
+   últ: viuva[-0.86,0.08] alt 49% jovem[-0.03,0.80] alt 43%
+17 rua             49.83–53.37 (3.53 s)  [altura mín. 25%]
+   1º: viuva[-0.83,-0.27] alt 29% jovem[-0.34,0.15] alt 26% jesus[0.09,0.64] alt 29%
+   últ: viuva[-0.83,-0.27] alt 29% jovem[-0.34,0.15] alt 26% jesus[0.41,0.90] alt 25%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
