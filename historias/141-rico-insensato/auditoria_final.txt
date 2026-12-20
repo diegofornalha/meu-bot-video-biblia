@@ -1,0 +1,67 @@
+01 ensina          0.00–4.43 (4.43 s)  [altura mín. 20%]
+   1º: jesus[-0.81,-0.23] alt 23%
+   últ: jesus[-0.83,-0.23] alt 24%
+02 corta           4.43–7.53 (3.10 s)  [altura mín. 25%]
+   1º: jesus[-0.87,-0.03] alt 35% homem[-0.05,0.63] alt 31%
+   últ: jesus[-0.91,-0.02] alt 37% homem[-0.06,0.65] alt 32%
+03 irmao           7.53–11.13 (3.60 s)  [altura mín. 35%]
+   1º: homem[-0.93,-0.08] alt 38% irmao[0.08,0.91] alt 37%
+   últ: homem[-0.96,-0.08] alt 39% irmao[0.08,0.93] alt 38%
+04 juiz            11.13–15.33 (4.20 s)  [altura mín. 40%]
+   1º: jesus[-0.80,0.80] alt 67%
+   últ: jesus[-0.84,0.84] alt 70%
+05 vira            15.33–18.10 (2.77 s)  [altura mín. 25%]
+   1º: jesus[-0.97,-0.17] alt 30%
+   últ: jesus[-1.00,-0.15] alt 31%
+06 cuidado         18.10–22.07 (3.97 s)  [altura mín. 40%]
+   1º: jesus[-0.88,0.88] alt 75%
+   últ: jesus[-0.91,0.91] alt 77%
+07 historia        22.07–24.37 (2.30 s)  [altura mín. 20%]
+   1º: jesus[-0.78,-0.20] alt 23%
+   últ: jesus[-0.80,-0.21] alt 24%
+08 colhe           24.37–26.10 (1.73 s)  [altura mín. 40%]
+   1º: rico[-0.90,-0.01] alt 47%
+   últ: rico[-0.94,-0.01] alt 49%
+09 naocabe         26.10–28.40 (2.30 s)  [altura mín. 40%]
+   1º: rico[-0.77,0.21] alt 52%
+   últ: rico[-0.80,0.20] alt 53%
+10 derrubo         28.40–29.70 (1.30 s)  [altura mín. 30%]
+   1º: rico[0.22,0.92] alt 32%
+   últ: rico[-0.19,0.76] alt 37%
+10b tomba          29.70–30.77 (1.07 s)  [altura mín. 25%]
+   1º: rico[0.20,0.87] alt 30%
+   últ: rico[0.34,0.89] alt 29%
+11 maiores         30.77–32.27 (1.50 s)  [altura mín. 30%]
+   1º: rico[-0.74,-0.06] alt 31%
+   últ: rico[-0.78,-0.07] alt 32%
+12 anos            32.27–37.00 (4.73 s)  [altura mín. 35%]
+   1º: rico[-0.90,-0.13] alt 40%
+   últ: rico[-0.94,-0.13] alt 42%
+13 mesa            37.00–41.60 (4.60 s)  [altura mín. 40%]
+   1º: rico[0.17,0.96] alt 41%
+   últ: rico[0.18,0.98] alt 42%
+14 deus            41.60–43.67 (2.07 s)  [altura mín. 25%]
+   1º: rico[0.09,0.57] alt 26%
+   últ: rico[0.09,0.59] alt 26%
+15 insensato       43.67–46.17 (2.50 s)  [altura mín. 30%]
+   1º: rico[-0.31,0.31] alt 32%
+   últ: rico[-0.31,0.31] alt 33%
+16 praquem         46.17–48.57 (2.40 s)
+   1º: 
+   últ: 
+17 silencio        48.57–51.03 (2.47 s)  [altura mín. 22%]
+   1º: rico[-0.69,-0.14] alt 29%
+   últ: rico[-0.74,-0.15] alt 31%
+18 juntar          51.03–52.27 (1.23 s)  [altura mín. 40%]
+   1º: jesus[-0.63,0.63] alt 64%
+   últ: jesus[-0.64,0.64] alt 66%
+19 seguranca       52.27–53.87 (1.60 s)  [altura mín. 30%]
+   1º: jesus[-0.46,0.46] alt 48%
+   últ: jesus[-0.48,0.48] alt 50%
+20 noite           53.87–55.70 (1.83 s)  [altura mín. 20%]
+   1º: jesus[-0.81,-0.23] alt 23%
+   últ: jesus[-0.84,-0.24] alt 24%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 08 colhe o feixe colhido 31% | 12 anos os sacos no celeiro 23% | 16 praquem os sacos no celeiro 25%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
