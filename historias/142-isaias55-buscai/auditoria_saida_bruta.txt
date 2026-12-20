@@ -1,0 +1,65 @@
+main.js md5 2c6d7b32e5ea228e8223610312a14fc4 — node audit.mjs (1/30) — dom 20 dez 2026 10:43:59 -03
+01 perto           0.00–4.97 (4.97 s)  [altura mín. 25%]
+   1º: cort1[-0.89,-0.28] alt 26% pv2[0.27,0.88] alt 26%
+   últ: cort1[-0.90,-0.29] alt 26% pv2[0.27,0.89] alt 26%
+03 chega           4.97–6.47 (1.50 s)  [altura mín. 30%]
+   1º: isaias[0.15,0.87] alt 37%
+   últ: isaias[-0.61,0.13] alt 38%
+04 busca           6.47–9.03 (2.57 s)  [altura mín. 40%]
+   1º: isaias[-0.67,0.67] alt 70%
+   últ: isaias[-0.71,0.71] alt 76%
+05 chama           9.03–10.77 (1.73 s)  [altura mín. 25%]
+   1º: homem[-0.88,0.03] alt 39%
+   últ: homem[-0.89,0.03] alt 39%
+06 puxao           10.77–12.37 (1.60 s)  [altura mín. 40%]
+   1º: homem[-0.68,0.68] alt 72%
+   últ: homem[-0.73,0.73] alt 77%
+07 torto           12.37–13.83 (1.47 s)  [altura mín. 25%]
+   1º: homem[-0.81,-0.08] alt 32%
+   últ: homem[0.00,0.70] alt 30%
+08 volta           13.83–16.30 (2.47 s)  [altura mín. 30%]
+   1º: homem[0.03,0.76] alt 38%
+   últ: homem[-0.78,-0.04] alt 38%
+09 povo fica       16.30–17.60 (1.30 s)  [altura mín. 25%]
+   1º: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+   últ: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+10 pera            17.60–19.80 (2.20 s)  [altura mín. 40%]
+   1º: pv2[-0.70,0.70] alt 74%
+   últ: pv2[-0.75,0.75] alt 79%
+11 compaixao       19.80–22.57 (2.77 s)  [altura mín. 40%]
+   1º: isaias[-0.75,0.75] alt 79%
+   últ: isaias[-0.78,0.78] alt 83%
+12 perdoo          22.57–25.30 (2.73 s)  [altura mín. 25%]
+   1º: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+   últ: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+13 corta           25.30–27.20 (1.90 s)  [altura mín. 30%]
+   1º: isaias[-0.42,0.42] alt 44%
+   últ: isaias[-0.44,0.44] alt 46%
+14 pensar          27.20–29.37 (2.17 s)  [altura mín. 40%]
+   1º: isaias[-0.77,0.77] alt 81%
+   últ: isaias[-0.81,0.81] alt 85%
+15 caminho         29.37–31.37 (2.00 s)  [altura mín. 25%]
+   1º: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+   últ: cort1[-0.32,0.28] alt 26% pv2[0.24,0.85] alt 26%
+16 logica          31.37–34.77 (3.40 s)  [altura mín. 40%]
+   1º: isaias[-0.81,0.81] alt 85%
+   últ: isaias[-0.85,0.85] alt 90%
+17 comparacao      34.77–37.63 (2.87 s)  [altura mín. 30%]
+   1º: isaias[-0.42,0.42] alt 44%
+   últ: isaias[-0.44,0.44] alt 46%
+18 ceu             37.63–39.67 (2.03 s)  [altura mín. 25%]
+   1º: isaias[-0.24,0.57] alt 42%
+   últ: isaias[-0.25,0.58] alt 43%
+19 altos           39.67–43.17 (3.50 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.77,0.77] alt 81%
+20 voltar          43.17–47.20 (4.03 s)  [altura mín. 30%]
+   1º: homem[0.01,0.69] alt 35%
+   últ: homem[-0.82,-0.14] alt 34%
+21 fim             47.20–49.77 (2.57 s)  [altura mín. 25%]
+   1º: homem[0.20,0.91] alt 33%
+   últ: homem[-0.23,0.47] alt 33%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+EXIT 0

@@ -1,0 +1,6 @@
+render — main.js md5 2c6d7b32e5ea228e8223610312a14fc4 — dom 20 dez 2026 10:50:18 -03
+done /Users/meu-box/Desktop/vídeos/motor/historias/142-isaias55-buscai/out/video.mp4 1492 frames 96s
+video,49.766667,
+audio,49.740000
+→ /Users/meu-box/Desktop/vídeos/video/v143/139_livro-do-profeta-isaias-55-6-9_cartoon.mp4
+EXIT 0
