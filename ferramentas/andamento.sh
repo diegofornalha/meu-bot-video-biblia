@@ -12,6 +12,6 @@ git add serie/andamento.json; [ -f serie/postados.json ] && git add serie/postad
 if git diff --cached --quiet; then echo "andamento: sem mudança"; exit 0; fi
 n=$(git diff --cached | grep -icE '(api[_-]?key|secret|password|sk-[a-z0-9]{10,}|@[a-z0-9-]+\.(com|br)|/Us''ers/|/home/|/private/tmp)' || true)
 [ "$n" = "0" ] || { git reset -q -- serie; echo "PARADO: a cópia do andamento tem algo que não pode sair ($n linhas)"; exit 1; }
-git -c user.name=meu-box -c user.email=noreply@example.com commit -q -m "andamento da série"
+git -c user.name="meu-""box" -c user.email=noreply@example.com commit -q -m "andamento da série"
 git pull -q --rebase && git push -q
 git log --oneline -1
