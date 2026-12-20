@@ -1,0 +1,72 @@
+01 escreve         0.00–3.87 (3.87 s)  [altura mín. 40%]
+   1º: paulo[-0.72,0.21] alt 43%
+   últ: paulo[-0.76,0.23] alt 47%
+02 decidido        3.87–6.03 (2.17 s)  [altura mín. 40%]
+   1º: paulo[-0.91,0.14] alt 55%
+   últ: paulo[-0.95,0.13] alt 57%
+03 solta           6.03–8.47 (2.43 s)  [altura mín. 40%]
+   1º: paulo[-0.89,-0.05] alt 44%
+   últ: paulo[-0.94,-0.05] alt 47%
+04 engrandecido    8.47–10.77 (2.30 s)  [altura mín. 40%]
+   1º: paulo[-0.59,0.18] alt 40%
+   últ: paulo[-0.64,0.19] alt 43%
+05 manda           10.77–12.13 (1.37 s)  [altura mín. 40%]
+   1º: paulo[-0.89,0.13] alt 54%
+   últ: paulo[-0.92,0.14] alt 56%
+06 viver           12.13–15.43 (3.30 s)  [altura mín. 40%]
+   1º: paulo[-0.65,0.15] alt 42%
+   últ: paulo[-0.69,0.16] alt 45%
+07 trava           15.43–18.20 (2.77 s)  [altura mín. 40%]
+   1º: paulo[-0.82,0.25] alt 56%
+   últ: paulo[-0.86,0.26] alt 58%
+08 pera            18.20–20.07 (1.87 s)  [altura mín. 40%]
+   1º: paulo[-0.68,0.14] alt 43%
+   últ: paulo[-0.72,0.15] alt 46%
+09 fruto           20.07–22.40 (2.33 s)  [altura mín. 25%]
+   1º: crianca2[-0.82,-0.30] alt 27% lidia[-0.36,0.31] alt 35% crianca[0.33,0.83] alt 25%
+   últ: crianca2[-0.86,-0.32] alt 27% lidia[-0.36,0.33] alt 36% crianca[0.34,0.86] alt 26%
+10 escolho         22.40–25.27 (2.87 s)  [altura mín. 40%]
+   1º: paulo[-0.76,0.26] alt 53%
+   últ: paulo[-0.83,0.27] alt 58%
+11 lados           25.27–27.07 (1.80 s)  [altura mín. 40%]
+   1º: paulo[-0.65,0.15] alt 42%
+   últ: paulo[-0.69,0.16] alt 45%
+12 partir          27.07–29.97 (2.90 s)  [altura mín. 40%]
+   1º: paulo[-0.83,0.25] alt 57%
+   últ: paulo[-0.88,0.26] alt 60%
+13 ficar           29.97–31.27 (1.30 s)  [altura mín. 40%]
+   1º: paulo[-0.69,0.10] alt 42%
+   últ: paulo[-0.73,0.11] alt 44%
+14 voces           31.27–32.97 (1.70 s)  [altura mín. 25%]
+   1º: crianca2[-0.89,-0.34] alt 25% lidia[-0.33,0.40] alt 36% crianca[0.30,0.88] alt 27%
+   últ: crianca2[-0.92,-0.35] alt 26% lidia[-0.34,0.41] alt 37% crianca[0.32,0.91] alt 28%
+15 afinando        32.97–35.20 (2.23 s)  [altura mín. 40%]
+   1º: paulo[-0.68,0.20] alt 40%
+   últ: paulo[-0.74,0.22] alt 44%
+16 decide          35.20–37.67 (2.47 s)  [altura mín. 40%]
+   1º: paulo[-0.90,0.18] alt 57%
+   últ: paulo[-0.94,0.18] alt 59%
+17 alegria         37.67–40.47 (2.80 s)  [altura mín. 25%]
+   1º: crianca2[-0.86,-0.33] alt 27% lidia[-0.35,0.33] alt 36% crianca[0.34,0.86] alt 27%
+   últ: crianca2[-0.89,-0.35] alt 28% lidia[-0.35,0.35] alt 37% crianca[0.35,0.89] alt 28%
+18 escreve         40.47–42.70 (2.23 s)  [altura mín. 40%]
+   1º: paulo[-0.71,0.23] alt 43%
+   últ: paulo[-0.76,0.24] alt 47%
+19 digno           42.70–46.63 (3.93 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+   últ: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+20 firmes          46.63–49.77 (3.13 s)  [altura mín. 25%]
+   1º: fiel[-0.93,-0.14] alt 35% moco[-0.30,0.40] alt 33%
+   últ: fiel[-0.96,-0.15] alt 36% moco[-0.32,0.40] alt 34%
+21 longe           49.77–51.53 (1.77 s)  [altura mín. 30%]
+   1º: paulo[-0.53,0.15] alt 36%
+   últ: paulo[-0.55,0.16] alt 37%
+22 amor            51.53–54.33 (2.80 s)  [altura mín. 40%]
+   1º: paulo[-0.88,0.19] alt 57%
+   últ: paulo[-0.92,0.19] alt 59%
+23 proposito       54.33–57.03 (2.70 s)  [altura mín. 40%]
+   1º: paulo[-0.71,0.13] alt 44%
+   últ: paulo[-0.76,0.13] alt 47%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
