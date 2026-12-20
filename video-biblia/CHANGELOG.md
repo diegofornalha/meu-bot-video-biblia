@@ -3,6 +3,14 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.5.0
+
+- O andamento mostra o que já foi para o YouTube: quantos postados no total (publicados e programados), o próximo a
+  sair e até quando vai a agenda; cada quadradinho ganha um traço (publicado, programado ou removido) e a data no
+  título. Quem posta marca em `serie/postados.json` pelo terminal (`node video-biblia/serie.mjs postado vN "AAAA-MM-DD HH:MM"`).
+- Vídeo removido do canal fica "removido" até ser programado de novo: o painel lista os removidos com os próximos
+  horários livres (12:00 e 19:00), e a postagem anterior fica no histórico do vídeo.
+
 ## 0.4.0
 
 - O andamento da série ganhou uma barra de porcentagem (prontos, feitos antes do registro e em andamento, sobre o

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo } from '../video-biblia/serie.mjs';
+import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo, marcarPostado, lerPostados, horariosLivres, dataPostagem } from '../video-biblia/serie.mjs';
 
 function serieFalsa() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'serie-')), a = path.join(d, 'audio', 'batepapo'), motor = path.join(d, 'motor');
@@ -27,7 +27,8 @@ test('lerSerie: estados, resumo, último pronto e buracos', () => {
   assert.deepEqual(s.itens.map(i => [i.audio, i.video, i.estado]), [[10, 'v14', 'com-video'], [11, 'v15', 'pronto'], [12, 'v16', 'andamento'], [13, 'v17', 'pronto'], [14, 'v18', 'com-video']]);
   assert.equal(s.itens[2].historia, '012-davi'); assert.match(s.itens[2].handoff, /reprovado/);
   assert.deepEqual(s.resumo, { total: 5, prontos: 2, andamento: 1, comVideo: 2, fila: 0, ultimoPronto: 'v17', buracos: ['v16'],
-    feitos: 4, porcento: 80, inicio: '2026-01-01T00:00:00.000Z', ritmo: { ultimos7: 1, porDia: 0.1, diasParaAcabar: 10 } });
+    feitos: 4, porcento: 80, inicio: '2026-01-01T00:00:00.000Z', ritmo: { ultimos7: 1, porDia: 0.1, diasParaAcabar: 10 },
+    youtube: { total: 0, publicados: 0, programados: 0, removidos: [], proximo: null, ate: null, livres: horariosLivres(new Map(), 2, agora) } });
   fs.utimesSync(path.join(d, 'video', 'v14', 'x.mp4'), new Date('2025-12-01T00:00:00Z'), new Date('2025-12-01T00:00:00Z'));
   assert.equal(lerSerie(d, { prontos: new Map(), historico, agora }).resumo.inicio, '2025-12-01T00:00:00.000Z', 'o mp4 mais antigo vem antes do 1º commit');
   assert.equal(s.fila, '# fila');
@@ -68,4 +69,26 @@ test('ritmo: sem pronto na semana não há previsão', () => {
   assert.deepEqual(ritmo(new Map(), 5, new Date('2026-01-10T00:00:00Z')), { ultimos7: 0, porDia: 0, diasParaAcabar: null });
   const ds = new Map(Array.from({ length: 14 }, (_, i) => [`v${i}`, new Date(Date.parse('2026-01-09T00:00:00Z') - i * 0.5 * 864e5).toISOString()]));
   assert.deepEqual(ritmo(ds, 20, new Date('2026-01-10T00:00:00Z')), { ultimos7: 13, porDia: 1.9, diasParaAcabar: 11 });
+});
+
+test('postados: programar, publicar sozinho na data, remover e programar de novo (com histórico)', () => {
+  const { d, motor } = serieFalsa(), agora = new Date(2026, 0, 10, 15, 0);
+  marcarPostado(motor, 'v15', '2026-01-08 12:00', 'programado', agora);   // já passou: conta como publicado
+  marcarPostado(motor, 'v17', '2026-01-11 12:00', 'programado', agora);
+  marcarPostado(motor, 'v14', '2026-01-09 19:00', 'publicado', agora);
+  let r = lerSerie(d, { prontos: new Map([['v15', 'Um'], ['v17', 'Três']]), agora }).resumo.youtube;
+  assert.equal(r.total, 3); assert.equal(r.publicados, 2); assert.equal(r.programados, 1); assert.deepEqual(r.proximo, { video: 'v17', quando: dataPostagem('2026-01-11 12:00') });
+  assert.deepEqual(r.livres, [new Date(2026, 0, 10, 19, 0).toISOString(), new Date(2026, 0, 11, 19, 0).toISOString()], 'o 11 às 12:00 já está ocupado');
+  marcarPostado(motor, 'v15', null, 'removido', agora);
+  r = lerSerie(d, { prontos: new Map(), agora }).resumo.youtube;
+  assert.deepEqual(r.removidos, ['v15']); assert.equal(r.total, 2);
+  marcarPostado(motor, 'v15', '2026-01-10 19:00', 'programado', agora);
+  const v15 = lerPostados(motor).get('v15');
+  assert.equal(v15.estado, 'programado'); assert.deepEqual(v15.historico.map(h => h.estado), ['programado', 'removido']);
+  const it = lerSerie(d, { prontos: new Map(), agora }).itens.find(i => i.video === 'v15');
+  assert.equal(it.youtube.vezes, 2); assert.deepEqual(lerSerie(d, { prontos: new Map(), agora }).resumo.youtube.removidos, []);
+  marcarPostado(motor, 'v14', null, 'desmarcar', agora); assert.equal(lerPostados(motor).has('v14'), false);
+  assert.throws(() => marcarPostado(motor, 'x1', '2026-01-01 12:00'), /vídeo inválido/);
+  assert.throws(() => marcarPostado(motor, 'v1', 'amanhã'), /data inválida/);
+  assert.throws(() => marcarPostado(motor, 'v1', '2026-01-01 12:00', 'apagado'), /estado inválido/);
 });

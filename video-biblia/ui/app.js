@@ -75,6 +75,7 @@ $('#criar').addEventListener('click', async () => {
 
 // ——— o andamento da série (só leitura; a cada 30 s) ———
 const ESTADOS = { pronto: 'pronto', andamento: 'em andamento', 'com-video': 'feito antes do registro', fila: 'na fila' };
+const quando = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 let serieAssin = '';
 async function atualizarSerie() {
   let s; try { s = await api('/api/serie'); } catch (err) { $('#serie').replaceChildren(el('h2', {}, 'Andamento da série'), el('p', { class: 'erro' }, err.message)); return; }
@@ -84,7 +85,7 @@ async function atualizarSerie() {
   const r = s.resumo, aberto = $('#serie details[open]') ? new Set([...document.querySelectorAll('#serie details[open]')].map(d => d.dataset.k)) : new Set();
   const det = (k, resumo, ...corpo) => { const d = el('details', { open: aberto.has(k) }, el('summary', {}, resumo), ...corpo); d.dataset.k = k; return d; };
   const num = (n, rot, cls) => el('div', { class: `num ${cls}` }, el('b', {}, n), el('span', {}, rot));
-  const grade = el('div', { class: 'grade' }, s.itens.map(i => el('span', { class: `vid ${i.estado}`, title: `${i.video} · áudio ${i.audio} ${i.slug} · ${ESTADOS[i.estado]}${i.titulo ? ` · ${i.titulo}` : ''}${i.historia ? ` · ${i.historia}` : ''}` }, i.video.slice(1))));
+  const grade = el('div', { class: 'grade' }, s.itens.map(i => el('span', { class: `vid ${i.estado}${i.youtube ? ` yt-${i.youtube.estado}` : ''}`, title: `${i.video} · áudio ${i.audio} ${i.slug} · ${ESTADOS[i.estado]}${i.titulo ? ` · ${i.titulo}` : ''}${i.historia ? ` · ${i.historia}` : ''}${i.youtube ? ` · YouTube: ${i.youtube.estado} ${quando(i.youtube.quando)}${i.youtube.historico.length ? ` (antes: ${i.youtube.historico.map(h => `${h.estado} ${quando(h.quando)}`).join('; ')})` : ''}` : ''}` }, i.video.slice(1))));
   const andam = s.itens.filter(i => i.estado === 'andamento');
   // a barra: um SVG com um retângulo por estado (largura por atributo; a cor vem da classe no estilo.css)
   const NS = 'http://www.w3.org/2000/svg', barra = document.createElementNS(NS, 'svg'); let x = 0;
@@ -95,9 +96,13 @@ async function atualizarSerie() {
     el('div', { class: 'nums' }, num(r.prontos, 'prontos', 'pronto'), num(r.andamento, 'em andamento', 'andamento'), num(r.comVideo, 'feitos antes do registro', 'com-video'), num(r.fila, 'na fila', 'fila'), num(r.total, 'áudios', '')),
     el('div', { class: 'progresso' }, el('b', {}, `${String(r.porcento ?? 0).replace('.', ',')}%`), ` · ${r.feitos ?? 0} de ${r.total} vídeos feitos`), barra,
     el('p', { class: 'sutil' }, r.inicio ? el('span', { class: 'decorrido' }, '') : null, prev),
+    r.youtube ? el('p', {}, el('b', {}, `No YouTube: ${r.youtube.total} postados`), ` de ${r.feitos} feitos (${r.youtube.publicados} já publicados, ${r.youtube.programados} programados)`,
+      r.youtube.proximo ? ` · o próximo a sair é o ${r.youtube.proximo.video}, em ${quando(r.youtube.proximo.quando)}` : '', r.youtube.ate ? ` · agenda até ${quando(r.youtube.ate)}` : '',
+      r.youtube.publicados + r.youtube.programados + r.youtube.removidos.length === 0 ? el('span', { class: 'sutil' }, ' (o chat da agenda ainda não marcou nenhum)') : null) : null,
+    r.youtube?.removidos.length ? el('p', { class: 'erro' }, `Removidos do canal, esperando data nova: ${r.youtube.removidos.join(', ')}. Próximos horários livres: ${r.youtube.livres.slice(0, r.youtube.removidos.length).map(quando).join(' · ')}`) : null,
     el('p', {}, el('b', {}, `Último pronto: ${r.ultimoPronto || '—'}`), r.buracos.length ? ` · ainda faltam abaixo dele: ${r.buracos.join(', ')}` : ' · sem buracos abaixo dele'),
     grade,
-    el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `))),
+    el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `)), el('span', {}, el('span', { class: 'vid yt-publicado' }, ' '), ' publicado no YouTube  '), el('span', {}, el('span', { class: 'vid yt-programado' }, ' '), ' programado no YouTube  '), el('span', {}, el('span', { class: 'vid yt-removido' }, ' '), ' removido (programar de novo)')),
     andam.length ? el('div', {}, el('h3', {}, 'Em andamento'), andam.map(i => det(i.video, `${i.video} · ${i.historia}`, el('pre', { class: 'log' }, i.handoff)))) : null,
     s.fila ? det('fila', 'ESTADO-FILA.md (a passagem de quem continua)', el('pre', { class: 'log' }, s.fila)) : null,
     el('p', { class: 'sutil' }, s.fonte === 'copia' ? `cópia publicada no repositório às ${new Date(s.geradoEm).toLocaleString('pt-BR')} (esta máquina não tem a pasta da série) · pronto = commit “vN:” no motor · atualiza a cada 30 s` : `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
