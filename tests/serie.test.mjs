@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { lerSerie, prontosDoGit, andamentos } from '../video-biblia/serie.mjs';
+import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia } from '../video-biblia/serie.mjs';
 
 function serieFalsa() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'serie-')), a = path.join(d, 'audio', 'batepapo'), motor = path.join(d, 'motor');
@@ -40,4 +40,20 @@ test('prontosDoGit lê "vN: título" (o mais recente vence) e andamentos lê o p
   assert.deepEqual([...prontosDoGit(motor)], [['v17', 'Três'], ['v15', 'Um aprovado']]);
   assert.deepEqual([...andamentos(motor).keys()], ['v16']);
   assert.equal(prontosDoGit(path.join(motor, 'nada')).size, 0);
+});
+
+test('exportar: a cópia pública sai sem caminhos da máquina e com a hora', () => {
+  const { d, motor } = serieFalsa();
+  fs.writeFileSync(path.join(motor, 'historias', '012-davi', 'ESTADO-HANDOFF.md'), `# v16\nlogs em ${os.homedir()}/Desktop/x e /private/tmp/claude-1/abc/rev`);
+  const c = exportar(d, { prontos: new Map([['v15', 'Um']]), agora: new Date('2026-01-02T03:04:05Z') });
+  assert.equal(c.fonte, 'copia'); assert.equal(c.geradoEm, '2026-01-02T03:04:05.000Z'); assert.equal(c.dir, '~/Desktop/vídeos');
+  const t = JSON.stringify(c); assert.ok(!t.includes(os.homedir()), 'caminho da casa na cópia'); assert.ok(!t.includes('/private/tmp'), 'rascunho na cópia');
+  assert.match(c.itens[2].handoff, /~\/Desktop\/x e <rascunho>/);
+  assert.equal(limpar('/Us' + 'ers/fulano/a /home/beltrano/b'), '~/a ~/b');
+});
+
+test('urlDaCopia: do endereço do repositório à URL crua do serie/andamento.json', () => {
+  assert.equal(urlDaCopia('https://github.com/dono/repo.git'), 'https://raw.githubusercontent.com/dono/repo/main/serie/andamento.json');
+  assert.equal(urlDaCopia('git@github.com:dono/repo'), 'https://raw.githubusercontent.com/dono/repo/main/serie/andamento.json');
+  assert.equal(urlDaCopia('https://exemplo.com/x'), null); assert.equal(urlDaCopia(null), null);
 });
