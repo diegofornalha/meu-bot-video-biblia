@@ -18,3 +18,11 @@ pre.log { background: var(--campo); color: var(--tinta); border: 1px solid var(-
 table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; } td, th { border-bottom: 1px solid var(--linha); padding: 4px 6px; text-align: left; vertical-align: top; }
 img.folha { max-width: 100%; border: 1px solid var(--linha); border-radius: 6px; margin: 6px 0; } video { max-height: 560px; border-radius: 8px; background: var(--palco); }
 ul.problemas { margin: 4px 0 8px 18px; font-size: 13px; } details { margin: 6px 0; } summary { cursor: pointer; color: var(--sutil); font-size: 13px; }
+h3 { margin: 12px 0 4px; font-size: 15px; }
+.nums { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; } .num { border: 1px solid var(--linha); border-radius: 10px; padding: 6px 12px; min-width: 90px; }
+.num b { display: block; font-size: 22px; } .num span { font-size: 12px; color: var(--sutil); } .num.pronto b { color: var(--ok); } .num.andamento b { color: var(--titulo); }
+.grade { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
+.vid { display: inline-block; min-width: 30px; text-align: center; font-size: 11px; padding: 2px 3px; border-radius: 4px; border: 1px solid var(--linha); color: var(--sutil); }
+.vid.pronto { background: var(--ok); color: var(--cartao); border-color: var(--ok); } .vid.andamento { background: var(--ouro); color: var(--sobre-ouro); border-color: var(--ouro); }
+.vid.com-video { background: var(--leve); color: var(--sobre-leve); } .vid.fila { border-style: dashed; border-color: var(--borda-campo); }
+.legenda .vid { min-width: 14px; }

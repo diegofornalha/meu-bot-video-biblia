@@ -1,0 +1,43 @@
+// O andamento da série (video-biblia/serie.mjs) numa pasta falsa: áudios, vídeos, commits "vN:" e passagens (ESTADO-HANDOFF.md).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { lerSerie, prontosDoGit, andamentos } from '../video-biblia/serie.mjs';
+
+function serieFalsa() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'serie-')), a = path.join(d, 'audio', 'batepapo'), motor = path.join(d, 'motor');
+  fs.mkdirSync(a, { recursive: true }); fs.mkdirSync(path.join(motor, 'historias', '012-davi'), { recursive: true });
+  for (const n of [10, 11, 12, 13, 14]) fs.writeFileSync(path.join(a, `0${n}_hist${n}.mp3`), '');
+  fs.writeFileSync(path.join(a, 'nota.txt'), '');
+  for (const v of ['v14', 'v18']) { fs.mkdirSync(path.join(d, 'video', v), { recursive: true }); fs.writeFileSync(path.join(d, 'video', v, 'x.mp4'), ''); }
+  fs.writeFileSync(path.join(motor, 'historias', '012-davi', 'ESTADO-HANDOFF.md'), '# v16 — Davi\nreprovado na r1');
+  fs.writeFileSync(path.join(d, 'ESTADO-FILA.md'), '# fila');
+  return { d, motor };
+}
+
+test('lerSerie: estados, resumo, último pronto e buracos', () => {
+  const { d } = serieFalsa();
+  const s = lerSerie(d, { prontos: new Map([['v15', 'Um'], ['v17', 'Três']]) });
+  assert.equal(s.ok, true);
+  assert.deepEqual(s.itens.map(i => [i.audio, i.video, i.estado]), [[10, 'v14', 'com-video'], [11, 'v15', 'pronto'], [12, 'v16', 'andamento'], [13, 'v17', 'pronto'], [14, 'v18', 'com-video']]);
+  assert.equal(s.itens[2].historia, '012-davi'); assert.match(s.itens[2].handoff, /reprovado/);
+  assert.deepEqual(s.resumo, { total: 5, prontos: 2, andamento: 1, comVideo: 2, fila: 0, ultimoPronto: 'v17', buracos: ['v16'] });
+  assert.equal(s.fila, '# fila');
+});
+
+test('lerSerie sem a pasta: ok false com o motivo', () => {
+  const s = lerSerie(path.join(os.tmpdir(), 'nao-existe-serie-xyz'));
+  assert.equal(s.ok, false); assert.match(s.erro, /não achei/);
+});
+
+test('prontosDoGit lê "vN: título" (o mais recente vence) e andamentos lê o primeiro vNNN da passagem', () => {
+  const { motor } = serieFalsa(), g = (...a) => spawnSync('git', ['-C', motor, ...a], { encoding: 'utf8' });
+  if (g('init', '-q').status !== 0) return;
+  for (const msg of ['v15: antigo', 'outra coisa', 'v15: Um aprovado', 'v17: Três']) g('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', msg);
+  assert.deepEqual([...prontosDoGit(motor)], [['v17', 'Três'], ['v15', 'Um aprovado']]);
+  assert.deepEqual([...andamentos(motor).keys()], ['v16']);
+  assert.equal(prontosDoGit(path.join(motor, 'nada')).size, 0);
+});

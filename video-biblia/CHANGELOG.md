@@ -3,6 +3,13 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.2.0
+
+- O Estúdio mostra no topo o andamento da série: quantos vídeos estão prontos (com commit no motor), em andamento
+  (com passagem escrita numa história), feitos antes do registro e na fila; o último pronto e os buracos abaixo dele;
+  um quadradinho por vídeo; o estado de cada um em andamento; e o ESTADO-FILA.md. Só lê o disco, nada muda.
+- Opção nova "Pasta da série" (SERIE_DIR, padrão ~/Desktop/vídeos).
+
 ## 0.1.1
 
 - A página do Estúdio ganhou tema claro e escuro: ela segue o tema escolhido no app (antes era sempre escura, mesmo
