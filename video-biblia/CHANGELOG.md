@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.4.0
+
+- O andamento da série ganhou uma barra de porcentagem (prontos, feitos antes do registro e em andamento, sobre o
+  total de áudios), o tempo desde o início da série, contado ao vivo (o início é o mais antigo entre o 1º commit do
+  motor e o 1º MP4), e o ritmo da última semana com a previsão de quantos dias faltam.
+
 ## 0.3.0
 
 - O andamento da série também aparece numa máquina que não tem a pasta da série (como a compartilhada): o Estúdio lê a

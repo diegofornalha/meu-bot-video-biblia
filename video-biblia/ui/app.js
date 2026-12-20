@@ -86,14 +86,29 @@ async function atualizarSerie() {
   const num = (n, rot, cls) => el('div', { class: `num ${cls}` }, el('b', {}, n), el('span', {}, rot));
   const grade = el('div', { class: 'grade' }, s.itens.map(i => el('span', { class: `vid ${i.estado}`, title: `${i.video} · áudio ${i.audio} ${i.slug} · ${ESTADOS[i.estado]}${i.titulo ? ` · ${i.titulo}` : ''}${i.historia ? ` · ${i.historia}` : ''}` }, i.video.slice(1))));
   const andam = s.itens.filter(i => i.estado === 'andamento');
+  // a barra: um SVG com um retângulo por estado (largura por atributo; a cor vem da classe no estilo.css)
+  const NS = 'http://www.w3.org/2000/svg', barra = document.createElementNS(NS, 'svg'); let x = 0;
+  barra.setAttribute('class', 'barra'); barra.setAttribute('viewBox', '0 0 1000 10'); barra.setAttribute('preserveAspectRatio', 'none'); barra.setAttribute('role', 'img'); barra.setAttribute('aria-label', `${r.feitos} de ${r.total} feitos`);
+  for (const [k, n] of [['pronto', r.prontos], ['com-video', r.comVideo], ['andamento', r.andamento]]) { const w = r.total ? (n / r.total) * 1000 : 0, q = document.createElementNS(NS, 'rect'); q.setAttribute('class', `parte ${k}`); q.setAttribute('x', x); q.setAttribute('y', 0); q.setAttribute('width', w); q.setAttribute('height', 10); barra.append(q); x += w; }
+  const rt = r.ritmo || {}, prev = rt.diasParaAcabar ? ` · no ritmo de ${String(rt.porDia).replace('.', ',')} por dia (${rt.ultimos7} na última semana), faltam uns ${rt.diasParaAcabar} dias` : '';
   $('#serie').replaceChildren(h,
     el('div', { class: 'nums' }, num(r.prontos, 'prontos', 'pronto'), num(r.andamento, 'em andamento', 'andamento'), num(r.comVideo, 'feitos antes do registro', 'com-video'), num(r.fila, 'na fila', 'fila'), num(r.total, 'áudios', '')),
+    el('div', { class: 'progresso' }, el('b', {}, `${String(r.porcento ?? 0).replace('.', ',')}%`), ` · ${r.feitos ?? 0} de ${r.total} vídeos feitos`), barra,
+    el('p', { class: 'sutil' }, r.inicio ? el('span', { class: 'decorrido' }, '') : null, prev),
     el('p', {}, el('b', {}, `Último pronto: ${r.ultimoPronto || '—'}`), r.buracos.length ? ` · ainda faltam abaixo dele: ${r.buracos.join(', ')}` : ' · sem buracos abaixo dele'),
     grade,
     el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `))),
     andam.length ? el('div', {}, el('h3', {}, 'Em andamento'), andam.map(i => det(i.video, `${i.video} · ${i.historia}`, el('pre', { class: 'log' }, i.handoff)))) : null,
     s.fila ? det('fila', 'ESTADO-FILA.md (a passagem de quem continua)', el('pre', { class: 'log' }, s.fila)) : null,
     el('p', { class: 'sutil' }, s.fonte === 'copia' ? `cópia publicada no repositório às ${new Date(s.geradoEm).toLocaleString('pt-BR')} (esta máquina não tem a pasta da série) · pronto = commit “vN:” no motor · atualiza a cada 30 s` : `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
+  serieInicio = r.inicio || null; decorrido();
 }
 atualizar(); setInterval(atualizar, 3000);
-atualizarSerie(); setInterval(atualizarSerie, 30000);
+// o tempo desde o início, a cada segundo (sem depender da cópia)
+function decorrido() {
+  const e = document.querySelector('#serie .decorrido'); if (!e || !serieInicio) return;
+  let s = Math.max(0, Math.floor((Date.now() - Date.parse(serieInicio)) / 1000)); const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+  e.textContent = `${d} ${d === 1 ? 'dia' : 'dias'}, ${String(h).padStart(2, '0')}h${String(m).padStart(2, '0')}min${String(s).padStart(2, '0')}s desde o início (${new Date(serieInicio).toLocaleDateString('pt-BR')})`;
+}
+let serieInicio = null;
+atualizarSerie(); setInterval(atualizarSerie, 30000); setInterval(decorrido, 1000);
