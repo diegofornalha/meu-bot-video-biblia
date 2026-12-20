@@ -72,4 +72,28 @@ $('#criar').addEventListener('click', async () => {
     await api(`/api/projeto/${p.id}/comecar`, 'POST', {}); msg.textContent = ''; $('#titulo').value = ''; $('#nota').value = ''; $('#audio').value = ''; $('#tempos').value = '';
   } catch (e) { msg.textContent = e.message; } finally { b.disabled = false; atualizar(); }
 });
+
+// ——— o andamento da série (só leitura; a cada 30 s) ———
+const ESTADOS = { pronto: 'pronto', andamento: 'em andamento', 'com-video': 'feito antes do registro', fila: 'na fila' };
+let serieAssin = '';
+async function atualizarSerie() {
+  let s; try { s = await api('/api/serie'); } catch (err) { $('#serie').replaceChildren(el('h2', {}, 'Andamento da série'), el('p', { class: 'erro' }, err.message)); return; }
+  const a = JSON.stringify(s); if (a === serieAssin) return; serieAssin = a;
+  const h = el('h2', {}, 'Andamento da série');
+  if (!s.ok) return $('#serie').replaceChildren(h, el('p', { class: 'sutil' }, `${s.erro}. Mude a pasta em “Pasta da série” nas opções do módulo.`));
+  const r = s.resumo, aberto = $('#serie details[open]') ? new Set([...document.querySelectorAll('#serie details[open]')].map(d => d.dataset.k)) : new Set();
+  const det = (k, resumo, ...corpo) => { const d = el('details', { open: aberto.has(k) }, el('summary', {}, resumo), ...corpo); d.dataset.k = k; return d; };
+  const num = (n, rot, cls) => el('div', { class: `num ${cls}` }, el('b', {}, n), el('span', {}, rot));
+  const grade = el('div', { class: 'grade' }, s.itens.map(i => el('span', { class: `vid ${i.estado}`, title: `${i.video} · áudio ${i.audio} ${i.slug} · ${ESTADOS[i.estado]}${i.titulo ? ` · ${i.titulo}` : ''}${i.historia ? ` · ${i.historia}` : ''}` }, i.video.slice(1))));
+  const andam = s.itens.filter(i => i.estado === 'andamento');
+  $('#serie').replaceChildren(h,
+    el('div', { class: 'nums' }, num(r.prontos, 'prontos', 'pronto'), num(r.andamento, 'em andamento', 'andamento'), num(r.comVideo, 'feitos antes do registro', 'com-video'), num(r.fila, 'na fila', 'fila'), num(r.total, 'áudios', '')),
+    el('p', {}, el('b', {}, `Último pronto: ${r.ultimoPronto || '—'}`), r.buracos.length ? ` · ainda faltam abaixo dele: ${r.buracos.join(', ')}` : ' · sem buracos abaixo dele'),
+    grade,
+    el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `))),
+    andam.length ? el('div', {}, el('h3', {}, 'Em andamento'), andam.map(i => det(i.video, `${i.video} · ${i.historia}`, el('pre', { class: 'log' }, i.handoff)))) : null,
+    s.fila ? det('fila', 'ESTADO-FILA.md (a passagem de quem continua)', el('pre', { class: 'log' }, s.fila)) : null,
+    el('p', { class: 'sutil' }, `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
+}
 atualizar(); setInterval(atualizar, 3000);
+atualizarSerie(); setInterval(atualizarSerie, 30000);

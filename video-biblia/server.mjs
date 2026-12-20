@@ -8,6 +8,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { criarEstudio, Cortado } from './estudio/estudio.mjs';
 import { argsDoAgente } from './estudio/prompts.mjs';
+import { lerSerie } from './serie.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), UI = path.join(AQUI, 'ui');
 const PORTA = Number(process.env.PORTA || 8883);
@@ -113,6 +114,14 @@ function ferramentas() {
 const estado = () => ({ versao: VERSAO, dados: DADOS, entregas: E.ENTREGAS, ferramentas: ferramentas(), opcoes: { REVISOES_MAX: opcao('REVISOES_MAX', 3) },
   projetos: E.todos().map(({ sessao, ...p }) => ({ ...p, log: (p.log || []).slice(-12), ocupado: E.ocupado(p.id), proximo: E.proximoPasso(p)?.tipo || null })) });
 
+// o andamento da série (pasta SERIE_DIR): relido no máximo a cada 10 s
+let serieCache = { em: 0, dir: null, valor: null };
+function serie() {
+  const dir = String(opcao('SERIE_DIR', '~/Desktop/vídeos'));
+  if (!serieCache.valor || serieCache.dir !== dir || Date.now() - serieCache.em > 10000) serieCache = { em: Date.now(), dir, valor: lerSerie(dir) };
+  return serieCache.valor;
+}
+
 // ——— HTTP ———
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
@@ -158,6 +167,7 @@ export const servidor = http.createServer(async (req, res) => {
   try {
     if (rota === '/api/saude') return json(res, 200, { ok: true, versao: VERSAO });
     if (rota === '/api/estado') return json(res, 200, estado());
+    if (rota === '/api/serie') return json(res, 200, serie());
     if (rota === '/api/projeto/novo' && req.method === 'POST') { const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
     const m = /^\/api\/projeto\/([\w-]+)(?:\/(audio|tempos|comecar|planos|outros-planos|aprovar|ajustar|continuar|refazer|parar))?$/.exec(rota);
     if (m && idOk(m[1])) {
