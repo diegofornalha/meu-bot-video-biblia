@@ -1,0 +1,4 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/131-mulher-adultera/out/video.mp4 1699 frames 93s
+video,56.633333,
+audio,56.630998
+→ /Users/meu-box/Desktop/vídeos/video/v132/128_jesus-mulher-adultera_cartoon.mp4

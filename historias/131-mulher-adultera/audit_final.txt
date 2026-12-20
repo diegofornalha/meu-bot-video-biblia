@@ -1,0 +1,94 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 templo          0.00–2.30 (2.30 s)  [altura mín. 25%]
+   1º: jesus[-0.20,0.52] alt 38%
+   últ: jesus[-0.25,0.49] alt 39%
+02 ensina          2.30–3.87 (1.57 s)  [altura mín. 25%]
+   1º: jesus[-0.42,0.90] alt 50%
+   últ: jesus[-0.39,0.86] alt 35%
+02b povo           3.87–5.67 (1.80 s)  [altura mín. 25%]
+   1º: am1[0.36,0.92] alt 29% homem[-0.25,0.29] alt 28%
+   últ: am1[0.37,0.94] alt 30% homem[-0.26,0.29] alt 29% am2[-0.84,-0.23] alt 32%
+03 entram          5.67–8.40 (2.73 s)  [altura mín. 25%]
+   1º: mulher[-0.06,0.45] alt 27%
+   últ: mulher[-0.82,-0.30] alt 26% fa1[-0.25,0.31] alt 29%
+04 no meio         8.40–10.27 (1.87 s)  [altura mín. 25%]
+   1º: mulher[-0.99,-0.17] alt 34% fa1[0.03,0.89] alt 36%
+   últ: mulher[-0.98,-0.12] alt 35% fa1[0.03,0.89] alt 36%
+05 mestre          10.27–12.77 (2.50 s)  [altura mín. 40%]
+   1º: fa1[-0.74,0.74] alt 74%
+   últ: fa1[-0.77,0.77] alt 77%
+06 apedrejar       12.77–14.43 (1.67 s)  [altura mín. 40%]
+   1º: anc1[-0.74,0.74] alt 77%
+   últ: anc1[-0.78,0.78] alt 80%
+07a e ai           14.43–15.53 (1.10 s)  [altura mín. 40%]
+   1º: fa1[-0.52,0.91] alt 72%
+   últ: fa1[-0.54,0.93] alt 74%
+07b o que tu diz   15.53–16.37 (0.83 s)  [altura mín. 25%]
+   1º: jesus[-0.92,0.02] alt 28% mulher[-0.16,0.96] alt 40%
+   últ: jesus[-0.91,0.03] alt 28% mulher[-0.17,0.95] alt 40%
+08 armar           16.37–18.87 (2.50 s)  [altura mín. 25%]
+   1º: fa1[-0.84,-0.29] alt 28% fa2[-0.26,0.25] alt 27% anc1[0.29,0.83] alt 28%
+   últ: fa1[-0.86,-0.30] alt 29% fa2[-0.26,0.26] alt 27% anc1[0.30,0.84] alt 28%
+10 escreve         18.87–23.13 (4.27 s)  [altura mín. 40%]
+   1º: jesus[-0.78,0.78] alt 41%
+   últ: jesus[-0.87,0.94] alt 41%
+11 pera            23.13–24.80 (1.67 s)  [altura mín. 40%]
+   1º: mulher[-0.74,0.74] alt 76%
+   últ: mulher[-0.78,0.78] alt 80%
+12 insistem        24.80–26.47 (1.67 s)  [altura mín. 30%]
+   1º: fa1[-0.83,-0.07] alt 40% fa2[0.06,0.77] alt 37%
+   últ: fa1[-0.85,-0.06] alt 41% fa2[0.05,0.78] alt 38%
+13 levanta         26.47–27.97 (1.50 s)  [altura mín. 40%]
+   1º: jesus[-0.85,0.85] alt 43%
+   últ: jesus[-0.94,0.94] alt 62%
+14 sem pecado      27.97–29.47 (1.50 s)  [altura mín. 40%]
+   1º: jesus[-0.74,0.74] alt 77%
+   últ: jesus[-0.77,0.77] alt 80%
+15 primeira pedra  29.47–30.83 (1.37 s)  [altura mín. 25%]
+   1º: fa1[-0.82,-0.28] alt 28% anc1[0.29,0.81] alt 27%
+   últ: fa1[-0.84,-0.29] alt 28% anc1[0.29,0.82] alt 28%
+16 volta           30.83–33.57 (2.73 s)  [altura mín. 40%]
+   1º: jesus[-0.84,0.74] alt 56%
+   últ: jesus[-0.82,0.72] alt 41%
+17 climao          33.57–35.00 (1.43 s)  [altura mín. 25%]
+   1º: fa1[-0.81,-0.30] alt 27% anc1[0.26,0.78] alt 27%
+   últ: fa1[-0.82,-0.30] alt 27% anc1[0.27,0.80] alt 27%
+18 saindo          35.00–37.47 (2.47 s)  [altura mín. 25%]
+   1º: anc1[-0.38,0.19] alt 30% velho[0.20,0.74] alt 28%
+   últ: 
+19 sobrar          37.47–38.30 (0.83 s)  [altura mín. 30%]
+   1º: fa1[-0.81,0.05] alt 44%
+   últ: fa1[0.01,0.88] alt 44%
+20 no meio         38.30–40.60 (2.30 s)  [altura mín. 25%]
+   1º: jesus[-0.92,0.02] alt 28% mulher[-0.16,0.96] alt 40%
+   últ: jesus[-0.92,0.02] alt 28% mulher[-0.16,0.96] alt 40%
+21 olha            40.60–42.27 (1.67 s)  [altura mín. 40%]
+   1º: jesus[-0.85,0.85] alt 43%
+   últ: jesus[-0.94,0.94] alt 62%
+22 ninguem condenou 42.27–44.47 (2.20 s)  [altura mín. 30%]
+   1º: jesus[-0.79,-0.13] alt 34% mulher[0.25,0.93] alt 36%
+   últ: jesus[-0.90,-0.21] alt 36% mulher[0.26,0.95] alt 36%
+23 ninguem senhor  44.47–46.53 (2.07 s)  [altura mín. 40%]
+   1º: mulher[-0.74,0.74] alt 77%
+   últ: mulher[-0.77,0.77] alt 80%
+24 nao te condeno  46.53–49.37 (2.83 s)  [altura mín. 40%]
+   1º: jesus[-0.81,0.62] alt 74%
+   últ: jesus[-0.84,0.64] alt 77%
+25 nao peca        49.37–51.27 (1.90 s)  [altura mín. 30%]
+   1º: jesus[-0.87,-0.20] alt 35% mulher[0.25,0.92] alt 35%
+   últ: jesus[-0.89,-0.21] alt 35% mulher[0.25,0.94] alt 36%
+26 recomeco        51.27–56.63 (5.37 s)  [altura mín. 25%]
+   1º: jesus[-0.98,-0.21] alt 27% mulher[0.19,1.00] alt 28%
+   últ: jesus[-0.98,-0.21] alt 27% mulher[0.19,1.00] alt 28%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 06 apedrejar pedra 11%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

@@ -1,0 +1,1 @@
+quadros com céu medido 1600 de 1699 | azul: menor max−min 112.1 em 1.90 s faixa 15% lum 104 | dourado: menor max−min 46.7 em 44.33 s faixa 20% lum 140 | faixas cinza 0

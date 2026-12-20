@@ -1,0 +1,1 @@
+ffmpeg -v error -i "$V" -f null -  7,27s user 0,36s system 71% cpu 10,624 total
