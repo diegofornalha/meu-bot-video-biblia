@@ -1,0 +1,3 @@
+# node partes/dips.mjs (revisão 3)
+v138 1827 []
+exit 0

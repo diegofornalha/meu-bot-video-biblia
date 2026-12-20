@@ -1,0 +1,70 @@
+# node audit.mjs historias/137-eclesiastico28-perdao (passo padrão 1/30) — revisão 3 — sáb 19 dez 2026 03:10:48 -03 — MD5 (historias/137-eclesiastico28-perdao/main.js) = 3e1644881cf46387f09bab17740fab52
+01 sabio           0.00–4.63 (4.63 s)  [altura mín. 40%]
+   1º: sabio[-0.61,0.20] alt 42%
+   últ: sabio[-0.70,0.22] alt 47%
+02 manda           4.63–6.47 (1.83 s)  [altura mín. 40%]
+   1º: sabio[-0.84,0.25] alt 58%
+   últ: sabio[-0.88,0.26] alt 60%
+03 rancor          6.47–9.23 (2.77 s)  [altura mín. 25%]
+   1º: homem[-0.87,-0.15] alt 37% vizinho[0.30,0.94] alt 33%
+   últ: homem[-0.90,-0.15] alt 39% vizinho[0.30,0.96] alt 34%
+04 conta           9.23–12.23 (3.00 s)  [altura mín. 40%]
+   1º: homem[-0.63,0.63] alt 67%
+   últ: homem[-0.67,0.67] alt 70%
+05 cutuca          12.23–14.17 (1.93 s)  [altura mín. 40%]
+   1º: sabio[-0.90,0.18] alt 57%
+   últ: sabio[-0.94,0.19] alt 60%
+06 tenta           14.17–18.67 (4.50 s)  [altura mín. 40%]
+   1º: homem[-0.59,0.59] alt 62%
+   últ: homem[-0.63,0.63] alt 67%
+07 silencio        18.67–22.00 (3.33 s)  [altura mín. 40%]
+   1º: sabio[-0.73,0.12] alt 45%
+   últ: sabio[-0.76,0.12] alt 46%
+08 fim             22.00–26.40 (4.40 s)  [altura mín. 40%]
+   1º: sabio[-0.43,0.43] alt 46%
+   últ: sabio[-0.47,0.47] alt 49%
+09 mandamentos     26.40–29.10 (2.70 s)  [altura mín. 40%]
+   1º: sabio[-0.64,0.64] alt 65%
+   últ: sabio[-0.67,0.67] alt 68%
+10 anota           29.10–31.50 (2.40 s)  [altura mín. 25%]
+   1º: homem[-0.95,-0.27] alt 36% vizinho[0.24,0.87] alt 33%
+   últ: homem[-0.98,-0.27] alt 37% vizinho[0.24,0.88] alt 33%
+11 vira            31.50–33.50 (2.00 s)  [altura mín. 40%]
+   1º: sabio[-0.73,0.73] alt 77%
+   últ: sabio[-0.76,0.76] alt 80%
+12 contenda        33.50–36.40 (2.90 s)  [altura mín. 25%]
+   1º: homem[-0.87,-0.34] alt 27% sabio[-0.25,0.25] alt 27% vizinho[0.34,0.87] alt 27%
+   últ: homem[-0.90,-0.35] alt 28% sabio[-0.26,0.26] alt 28% vizinho[0.36,0.90] alt 28%
+13 alerta          36.40–38.47 (2.07 s)  [altura mín. 40%]
+   1º: sabio[-0.71,0.71] alt 75%
+   últ: sabio[-0.74,0.74] alt 78%
+14 cochicho        38.47–40.80 (2.33 s)  [altura mín. 40%]
+   1º: vizinho[-0.83,0.06] alt 47% falador[-0.06,0.84] alt 47%
+   últ: vizinho[-0.86,0.07] alt 49% falador[-0.06,0.86] alt 49%
+15 separa          40.80–41.87 (1.07 s)  [altura mín. 25%]
+   1º: homem[-0.52,0.02] alt 28% vizinho[-0.02,0.52] alt 28%
+   últ: homem[-0.88,-0.34] alt 28% vizinho[0.34,0.88] alt 28%
+16 casa            41.87–43.07 (1.20 s)  [altura mín. 40%]
+   1º: vizinho[-0.84,0.11] alt 50%
+   últ: vizinho[-0.86,0.11] alt 51%
+17 palavra         43.07–46.03 (2.97 s)  [altura mín. 40%]
+   1º: homem[-0.69,0.69] alt 73%
+   últ: homem[-0.73,0.73] alt 77%
+18 tranca          46.03–49.63 (3.60 s)  [altura mín. 30%]
+   1º: sabio[0.30,0.90] alt 32%
+   últ: sabio[0.31,0.92] alt 32%
+19 vigia           49.63–53.43 (3.80 s)  [altura mín. 40%]
+   1º: sabio[-0.88,0.31] alt 63%
+   últ: sabio[-0.93,0.32] alt 66%
+20 frente          53.43–55.43 (2.00 s)  [altura mín. 30%]
+   1º: homem[-0.69,0.02] alt 38% vizinho[-0.02,0.69] alt 38%
+   últ: homem[-0.71,0.02] alt 39% vizinho[-0.02,0.71] alt 39%
+21 perdoa          55.43–57.47 (2.03 s)  [altura mín. 40%]
+   1º: homem[-0.88,0.08] alt 51% vizinho[-0.08,0.85] alt 49%
+   últ: homem[-0.91,0.08] alt 52% vizinho[-0.08,0.88] alt 50%
+22 ora             57.47–60.90 (3.43 s)  [altura mín. 40%]
+   1º: homem[-0.63,0.63] alt 67%
+   últ: homem[-0.67,0.67] alt 71%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

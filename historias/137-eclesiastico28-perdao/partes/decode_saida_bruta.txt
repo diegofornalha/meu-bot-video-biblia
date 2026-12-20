@@ -1,0 +1,4 @@
+# ffmpeg -v error -i video -f null - (revisão 3)
+exit 0
+video,1080,1920,30/1,60.900000,
+audio,0/0,60.876009
