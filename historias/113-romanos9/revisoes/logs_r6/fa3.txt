@@ -1,0 +1,17 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+20 firme           50.90–51.17 (0.27 s)  ← PLANO CURTO  [altura mín. 40%]
+   1º: paulo[-0.95,0.55] alt 79%
+   últ: paulo[-0.95,0.55] alt 79%
+   ✗ PLANO CURTO
+21 bendito         51.17–56.03 (4.87 s)  [altura mín. 25%]
+   1º: d1[-0.78,-0.23] alt 29% cana[-0.24,0.26] alt 27% isaias[0.20,0.76] alt 30%
+   últ: d1[-0.81,-0.23] alt 31% cana[-0.26,0.27] alt 28% isaias[0.22,0.81] alt 31%
+22 amor            56.03–57.03 (1.00 s)  [altura mín. 40%]
+   1º: paulo[-0.82,0.82] alt 87%
+   últ: paulo[-0.83,0.83] alt 87%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 1

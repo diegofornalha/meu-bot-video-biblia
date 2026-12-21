@@ -1,0 +1,18 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+05 verdade         12.80–12.83 (0.03 s)  ← PLANO CURTO  [altura mín. 40%]
+   1º: paulo[-0.96,0.55] alt 80%
+   últ: paulo[-0.96,0.55] alt 80%
+   ✗ PLANO CURTO
+06 espirito        12.83–17.27 (4.43 s)  [altura mín. 30%]
+   1º: paulo[-0.39,0.62] alt 53%
+   últ: paulo[-0.42,0.67] alt 57%
+07 tristeza        17.27–22.40 (5.13 s)  [altura mín. 40%]
+   1º: paulo[-0.87,0.87] alt 92%
+   últ: paulo[-0.95,0.95] alt 100%
+08 separado        22.40–23.00 (0.60 s)  ← PLANO CURTO  [altura mín. 30%]
+   1º: paulo[0.04,0.74] alt 37%
+   últ: paulo[0.04,0.74] alt 37%
+   ✗ PARTIDA de paulo: 0% da largura (< 33%) | PLANO CURTO
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 3

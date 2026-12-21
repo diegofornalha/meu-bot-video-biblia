@@ -1,0 +1,7 @@
+05→06 antes 113.7 depois 110.6 Δ -3.1
+06→07 antes 123.3 depois 138.8 Δ 15.5
+07→08 antes 135.6 depois 130.7 Δ -4.9
+12→13 antes 145.0 depois 149.0 Δ 4.0
+13→14 antes 155.3 depois 126.8 Δ -28.5
+20→21 antes 113.5 depois 133.6 Δ 20.1
+21→22 antes 133.1 depois 116.1 Δ -16.9

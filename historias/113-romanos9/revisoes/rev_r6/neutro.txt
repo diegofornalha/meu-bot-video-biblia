@@ -1,0 +1,6 @@
+6.07 – 8.10 pior linha 24% da largura neutra a 28.9% da altura, cor 108,104,103
+27.90 – 31.37 pior linha 32% da largura neutra a 19.5% da altura, cor 99,96,99
+32.60 – 35.87 pior linha 23% da largura neutra a 10.4% da altura, cor 95,91,94
+36.17 – 37.67 pior linha 49% da largura neutra a 23.4% da altura, cor 149,147,143
+43.10 – 45.93 pior linha 41% da largura neutra a 27.6% da altura, cor 100,93,86
+51.80 – 55.27 pior linha 35% da largura neutra a 25.3% da altura, cor 153,151,144

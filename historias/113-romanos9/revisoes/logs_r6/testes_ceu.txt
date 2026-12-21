@@ -1,0 +1,3 @@
+ceuRampa24 => LINHA CINZA no céu 0.00 a 31.0% da altura 150,174,150 max−min 24.0
+ceuRampa25 => ok (não acusa: max−min 25)
+ceuCinzaLiso => CÉU CINZA 0.00 faixa 5% (neutros em 100% do céu medido)

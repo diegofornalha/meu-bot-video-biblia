@@ -1,0 +1,21 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+12 adocao          35.80–35.90 (0.10 s)  ← PLANO CURTO  [altura mín. 30%]
+   1º: anc2[-0.10,0.88] alt 50% servo[-0.81,0.06] alt 44%
+   últ: anc2[-0.10,0.88] alt 50% servo[-0.81,0.06] alt 44%
+   ✗ PLANO CURTO
+13 gloria          35.90–37.73 (1.83 s)  [altura mín. 25%]
+   1º: cana[-0.81,-0.21] alt 31% d5[-0.26,0.28] alt 29% am2[0.29,0.88] alt 31%
+   últ: cana[-0.84,-0.23] alt 32% d5[-0.27,0.29] alt 30% am2[0.30,0.90] alt 32%
+14 lei             37.73–37.83 (0.10 s)  ← PLANO CURTO  [altura mín. 30%]
+   1º: anc1[-0.16,0.67] alt 43% a1[-0.93,-0.10] alt 42%
+   últ: anc1[-0.16,0.67] alt 43% a1[-0.93,-0.10] alt 42%
+   ✗ PLANO CURTO
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 2
