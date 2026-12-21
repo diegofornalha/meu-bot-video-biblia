@@ -61,8 +61,9 @@ async function medirApp(maquina) {
   const mb = (x) => Math.round(Number(x) / 1048576);
   return { mb: mb(o[0]), apertoMb: /^\d+$/.test(o[1]) ? mb(o[1]) : 0, pressao: Number(o[2]) || 0, processos: Number(o[3]) || 0 };
 }
+// O processador ocioso é a média de 6 s: o render ocupa todos os núcleos em rajadas, e 1 s de amostra dava de 0% a 80%.
 async function medirMac() {
-  const [t, m] = await Promise.all([sai('top', ['-l', '2', '-n', '0', '-s', '1'], 15000), sai('memory_pressure', [], 15000)]);
+  const [t, m] = await Promise.all([sai('top', ['-l', '2', '-n', '0', '-s', '6'], 25000), sai('memory_pressure', [], 15000)]);
   const oc = [...t.matchAll(/([\d.]+)% idle/g)].pop();
   const li = /free percentage:\s*(\d+)%/.exec(m);
   return { cpuOcioso: oc ? Math.round(Number(oc[1])) : NaN, memLivre: li ? Number(li[1]) : NaN, carga: Number(os.loadavg()[0].toFixed(1)) };
