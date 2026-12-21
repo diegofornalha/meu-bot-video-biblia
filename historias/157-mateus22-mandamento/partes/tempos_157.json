@@ -1,0 +1,664 @@
+{
+"timestamps": [
+{
+"word": "jesus",
+"start": 0.03,
+"end": 0.5
+},
+{
+"word": "tá",
+"start": 0.5,
+"end": 0.76
+},
+{
+"word": "ali,",
+"start": 0.76,
+"end": 0.904
+},
+{
+"word": "de",
+"start": 1.18,
+"end": 1.35
+},
+{
+"word": "boa,",
+"start": 1.35,
+"end": 1.6
+},
+{
+"word": "e",
+"start": 1.83,
+"end": 1.86
+},
+{
+"word": "a",
+"start": 1.86,
+"end": 1.92
+},
+{
+"word": "galera",
+"start": 1.92,
+"end": 2.49
+},
+{
+"word": "acaba",
+"start": 2.49,
+"end": 2.69
+},
+{
+"word": "de",
+"start": 2.69,
+"end": 2.78
+},
+{
+"word": "ver",
+"start": 2.78,
+"end": 2.98
+},
+{
+"word": "ele",
+"start": 2.98,
+"end": 3.18
+},
+{
+"word": "fazer",
+"start": 3.18,
+"end": 3.51
+},
+{
+"word": "os",
+"start": 3.51,
+"end": 3.64
+},
+{
+"word": "saduceus",
+"start": 3.64,
+"end": 4.19
+},
+{
+"word": "ficarem",
+"start": 4.19,
+"end": 4.72
+},
+{
+"word": "sem",
+"start": 4.72,
+"end": 4.92
+},
+{
+"word": "resposta.",
+"start": 4.92,
+"end": 5.782
+},
+{
+"word": "os",
+"start": 5.982,
+"end": 6.1
+},
+{
+"word": "fariseus",
+"start": 6.1,
+"end": 6.68
+},
+{
+"word": "ouvem",
+"start": 6.68,
+"end": 7.04
+},
+{
+"word": "isso",
+"start": 7.04,
+"end": 7.33
+},
+{
+"word": "e",
+"start": 7.33,
+"end": 7.4
+},
+{
+"word": "do",
+"start": 7.54,
+"end": 7.79
+},
+{
+"word": "nada,",
+"start": 7.79,
+"end": 7.97
+},
+{
+"word": "se",
+"start": 8.11,
+"end": 8.25
+},
+{
+"word": "juntam",
+"start": 8.25,
+"end": 8.68
+},
+{
+"word": "em",
+"start": 8.68,
+"end": 8.82
+},
+{
+"word": "grupo,",
+"start": 8.82,
+"end": 9.19
+},
+{
+"word": "tipo",
+"start": 9.47,
+"end": 9.861
+},
+{
+"word": "“tá,",
+"start": 10.053,
+"end": 10.16
+},
+{
+"word": "agora",
+"start": 10.477,
+"end": 10.83
+},
+{
+"word": "é",
+"start": 10.83,
+"end": 10.86
+},
+{
+"word": "com",
+"start": 10.83,
+"end": 11.08
+},
+{
+"word": "a",
+"start": 11.08,
+"end": 11.16
+},
+{
+"word": "gente”,",
+"start": 11.16,
+"end": 11.472
+},
+{
+"word": "e",
+"start": 11.665,
+"end": 11.695
+},
+{
+"word": "mandam",
+"start": 11.69,
+"end": 12.14
+},
+{
+"word": "um",
+"start": 12.14,
+"end": 12.22
+},
+{
+"word": "doutor",
+"start": 12.22,
+"end": 12.71
+},
+{
+"word": "da",
+"start": 12.71,
+"end": 12.74
+},
+{
+"word": "Lei",
+"start": 12.73,
+"end": 12.93
+},
+{
+"word": "pra",
+"start": 12.93,
+"end": 13.19
+},
+{
+"word": "testar.",
+"start": 13.19,
+"end": 13.58
+},
+{
+"word": "ele",
+"start": 13.851,
+"end": 14.08
+},
+{
+"word": "chega",
+"start": 14.08,
+"end": 14.409
+},
+{
+"word": "todo",
+"start": 14.552,
+"end": 14.91
+},
+{
+"word": "certinho",
+"start": 14.91,
+"end": 15.46
+},
+{
+"word": "e",
+"start": 15.46,
+"end": 15.67
+},
+{
+"word": "pergunta:",
+"start": 15.67,
+"end": 16.065
+},
+{
+"word": "“mestre,",
+"start": 16.33,
+"end": 16.71
+},
+{
+"word": "qual",
+"start": 17.05,
+"end": 17.11
+},
+{
+"word": "é",
+"start": 17.11,
+"end": 17.18
+},
+{
+"word": "o",
+"start": 17.18,
+"end": 17.35
+},
+{
+"word": "maior",
+"start": 17.35,
+"end": 17.59
+},
+{
+"word": "mandamento",
+"start": 17.59,
+"end": 18.27
+},
+{
+"word": "da",
+"start": 18.27,
+"end": 18.4
+},
+{
+"word": "Lei?”",
+"start": 18.4,
+"end": 18.6
+},
+{
+"word": "e",
+"start": 18.997,
+"end": 19.06
+},
+{
+"word": "jesus",
+"start": 19.06,
+"end": 19.57
+},
+{
+"word": "nem",
+"start": 19.806,
+"end": 20.03
+},
+{
+"word": "titubeia:",
+"start": 20.03,
+"end": 20.79
+},
+{
+"word": "“amar",
+"start": 21.028,
+"end": 21.32
+},
+{
+"word": "a",
+"start": 21.32,
+"end": 21.5
+},
+{
+"word": "Deus",
+"start": 21.5,
+"end": 21.73
+},
+{
+"word": "com",
+"start": 21.73,
+"end": 22.07
+},
+{
+"word": "todo",
+"start": 22.07,
+"end": 22.3
+},
+{
+"word": "o",
+"start": 22.3,
+"end": 22.38
+},
+{
+"word": "coração,",
+"start": 22.38,
+"end": 22.99
+},
+{
+"word": "toda",
+"start": 23.257,
+"end": 23.49
+},
+{
+"word": "a",
+"start": 23.49,
+"end": 23.52
+},
+{
+"word": "alma",
+"start": 23.52,
+"end": 23.85
+},
+{
+"word": "e",
+"start": 23.85,
+"end": 23.93
+},
+{
+"word": "todo",
+"start": 24.087,
+"end": 24.236
+},
+{
+"word": "o",
+"start": 24.26,
+"end": 24.34
+},
+{
+"word": "entendimento.”",
+"start": 24.368,
+"end": 25.43
+},
+{
+"word": "aí",
+"start": 25.678,
+"end": 25.79
+},
+{
+"word": "ele",
+"start": 25.79,
+"end": 26.02
+},
+{
+"word": "emenda,",
+"start": 26.02,
+"end": 26.47
+},
+{
+"word": "bem",
+"start": 26.71,
+"end": 26.85
+},
+{
+"word": "direto:",
+"start": 26.85,
+"end": 27.395
+},
+{
+"word": "“e",
+"start": 27.6,
+"end": 27.64
+},
+{
+"word": "o",
+"start": 27.64,
+"end": 27.72
+},
+{
+"word": "segundo",
+"start": 27.72,
+"end": 28.31
+},
+{
+"word": "é",
+"start": 28.31,
+"end": 28.34
+},
+{
+"word": "parecido:",
+"start": 28.459,
+"end": 29.06
+},
+{
+"word": "amar",
+"start": 29.436,
+"end": 29.56
+},
+{
+"word": "o",
+"start": 29.56,
+"end": 29.64
+},
+{
+"word": "próximo",
+"start": 29.64,
+"end": 30.25
+},
+{
+"word": "como",
+"start": 30.25,
+"end": 30.57
+},
+{
+"word": "a",
+"start": 30.57,
+"end": 30.65
+},
+{
+"word": "si",
+"start": 30.65,
+"end": 30.82
+},
+{
+"word": "mesmo.”",
+"start": 30.82,
+"end": 31.24
+},
+{
+"word": "e",
+"start": 31.591,
+"end": 31.621
+},
+{
+"word": "ele",
+"start": 31.61,
+"end": 31.82
+},
+{
+"word": "fecha",
+"start": 31.82,
+"end": 32.14
+},
+{
+"word": "a",
+"start": 32.14,
+"end": 32.2
+},
+{
+"word": "conta:",
+"start": 32.2,
+"end": 32.626
+},
+{
+"word": "“é",
+"start": 32.795,
+"end": 32.825
+},
+{
+"word": "desses",
+"start": 32.82,
+"end": 33.28
+},
+{
+"word": "dois",
+"start": 33.28,
+"end": 33.58
+},
+{
+"word": "que",
+"start": 33.58,
+"end": 33.83
+},
+{
+"word": "dependem",
+"start": 33.83,
+"end": 34.59
+},
+{
+"word": "toda",
+"start": 34.59,
+"end": 34.7
+},
+{
+"word": "a",
+"start": 34.7,
+"end": 34.77
+},
+{
+"word": "Lei",
+"start": 34.77,
+"end": 34.99
+},
+{
+"word": "e",
+"start": 34.99,
+"end": 35.06
+},
+{
+"word": "os",
+"start": 35.06,
+"end": 35.25
+},
+{
+"word": "Profetas”,",
+"start": 35.25,
+"end": 35.81
+},
+{
+"word": "tipo",
+"start": 36.12,
+"end": 36.38
+},
+{
+"word": "assim,",
+"start": 36.38,
+"end": 36.685
+},
+{
+"word": "tudo",
+"start": 36.874,
+"end": 37.19
+},
+{
+"word": "se",
+"start": 37.19,
+"end": 37.25
+},
+{
+"word": "apoia",
+"start": 37.25,
+"end": 37.58
+},
+{
+"word": "nisso.",
+"start": 37.58,
+"end": 37.96
+},
+{
+"word": "e",
+"start": 38.207,
+"end": 38.26
+},
+{
+"word": "fica",
+"start": 38.26,
+"end": 38.55
+},
+{
+"word": "aquele",
+"start": 38.55,
+"end": 38.97
+},
+{
+"word": "silêncio",
+"start": 38.97,
+"end": 39.53
+},
+{
+"word": "com",
+"start": 39.53,
+"end": 39.74
+},
+{
+"word": "gosto",
+"start": 39.74,
+"end": 40.09
+},
+{
+"word": "de",
+"start": 40.09,
+"end": 40.23
+},
+{
+"word": "verdade",
+"start": 40.23,
+"end": 40.72
+},
+{
+"word": "simples,",
+"start": 40.72,
+"end": 41.21
+},
+{
+"word": "sabe,",
+"start": 41.35,
+"end": 41.623
+},
+{
+"word": "que",
+"start": 41.88,
+"end": 42.04
+},
+{
+"word": "pega",
+"start": 42.04,
+"end": 42.26
+},
+{
+"word": "a",
+"start": 42.26,
+"end": 42.38
+},
+{
+"word": "pessoa",
+"start": 42.38,
+"end": 42.64
+},
+{
+"word": "inteira",
+"start": 42.64,
+"end": 43.02
+},
+{
+"word": "por",
+"start": 43.02,
+"end": 43.18
+},
+{
+"word": "dentro.",
+"start": 43.18,
+"end": 43.5
+}
+]
+}
