@@ -3,6 +3,13 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.5
+
+- A página do Estúdio passa a mostrar só o **Andamento da série**. O formulário "Vídeo novo" e a lista de vídeos
+  avulsos saem da tela, porque a série é feita pela skill `gerar-videos-biblia` e os dois caminhos podiam repetir o
+  mesmo tema. Quem quiser fazer um vídeo avulso pela página liga "Mostrar o Vídeo novo" nas opções do módulo; nada foi
+  apagado e os vídeos avulsos que já existiam continuam guardados.
+
 ## 0.6.4
 
 - O "Andamento da série" ganhou o botão **Atualizar**, ao lado do título, que busca os dados na hora. Ao lado dele

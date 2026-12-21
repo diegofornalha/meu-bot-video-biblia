@@ -85,8 +85,13 @@ test('instalar → Estúdio só com token → testar → desinstalar, numa pasta
     assert.deepEqual(await (await fetch(`${base}/api/saude`, bearer)).json(), { ok: true, versao: m.versao });
     const est = await (await fetch(`${base}/api/estado`, bearer)).json();
     assert.equal(est.opcoes.REVISOES_MAX, 3, 'sem opções: o padrão');
-    fs.writeFileSync(path.join(dir, 'opcoes.json'), JSON.stringify({ REVISOES_MAX: 1 }));
-    assert.equal((await (await fetch(`${base}/api/estado`, bearer)).json()).opcoes.REVISOES_MAX, 1, 'opção salva vale sem reiniciar');
+    assert.equal(est.opcoes.VIDEO_NOVO, false, 'sem opções: o Vídeo novo fica desligado');
+    const cria = () => fetch(`${base}/api/projeto/novo`, { method: 'POST', headers: { ...bearer.headers, 'content-type': 'application/json' }, body: JSON.stringify({ titulo: 'Avulso de teste' }) });
+    const recusa = await cria(); assert.equal(recusa.status, 403, 'Vídeo novo desligado: o servidor recusa criar'); assert.match((await recusa.json()).erro, /Vídeo novo/);
+    fs.writeFileSync(path.join(dir, 'opcoes.json'), JSON.stringify({ REVISOES_MAX: 1, VIDEO_NOVO: true }));
+    const est2 = await (await fetch(`${base}/api/estado`, bearer)).json();
+    assert.equal(est2.opcoes.REVISOES_MAX, 1, 'opção salva vale sem reiniciar'); assert.equal(est2.opcoes.VIDEO_NOVO, true);
+    assert.equal((await cria()).status, 201, 'Vídeo novo ligado: cria');
     assert.ok(fs.existsSync(path.join(tmp, 'dados', 'REGRAS-CURTAS.md')), 'as regras do módulo ficam nos dados');
 
     const t = sh(m.testar);

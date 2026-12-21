@@ -111,7 +111,10 @@ function ferramentas() {
   if (!vistas || Date.now() - vistas.em > 30000) vistas = { em: Date.now(), ffmpeg: temComando('ffmpeg'), claude: temComando('claude'), lemo: fs.existsSync(path.join(LEMO, 'core/render/page.mjs')) && fs.existsSync(path.join(LEMO, 'node_modules/playwright-core')), voz: fs.existsSync(path.join(LEMO, '.venv/bin/python')) };
   return vistas;
 }
-const estado = () => ({ versao: VERSAO, dados: DADOS, entregas: E.ENTREGAS, ferramentas: ferramentas(), opcoes: { REVISOES_MAX: opcao('REVISOES_MAX', 3) },
+// "Mostrar o Vídeo novo" (opção VIDEO_NOVO, desligada por padrão): o fluxo de um vídeo avulso pela página. Desligada, a página
+// é só o andamento da série e o servidor recusa criar projeto (quem faz a série é a skill com o maestro; dois caminhos repetem tema).
+const videoNovo = () => { const v = opcao('VIDEO_NOVO', false); return v === true || /^(1|true|sim|s|on)$/i.test(String(v).trim()); };
+const estado = () => ({ versao: VERSAO, dados: DADOS, entregas: E.ENTREGAS, ferramentas: ferramentas(), opcoes: { REVISOES_MAX: opcao('REVISOES_MAX', 3), VIDEO_NOVO: videoNovo() },
   projetos: E.todos().map(({ sessao, ...p }) => ({ ...p, log: (p.log || []).slice(-12), ocupado: E.ocupado(p.id), proximo: E.proximoPasso(p)?.tipo || null })) });
 
 // o andamento da série: da pasta SERIE_DIR, se existe nesta máquina; senão, da cópia publicada no repositório
@@ -179,7 +182,7 @@ export const servidor = http.createServer(async (req, res) => {
     if (rota === '/api/saude') return json(res, 200, { ok: true, versao: VERSAO });
     if (rota === '/api/estado') return json(res, 200, estado());
     if (rota === '/api/serie') return json(res, 200, await serie(u.searchParams.get('agora') === '1'));
-    if (rota === '/api/projeto/novo' && req.method === 'POST') { const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
+    if (rota === '/api/projeto/novo' && req.method === 'POST') { if (!videoNovo()) return json(res, 403, { erro: 'O "Vídeo novo" está desligado nas opções do módulo (Mostrar o Vídeo novo).' }); const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
     const m = /^\/api\/projeto\/([\w-]+)(?:\/(audio|tempos|comecar|planos|outros-planos|aprovar|ajustar|continuar|refazer|parar))?$/.exec(rota);
     if (m && idOk(m[1])) {
       const id = m[1], b = req.method === 'POST' || (req.method === 'PUT' && m[2] === 'tempos') ? await corpo(req) : null;

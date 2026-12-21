@@ -58,7 +58,10 @@ function cartao(p) {
 let assinatura = '';
 async function atualizar() {
   let e; try { e = await api('/api/estado'); } catch (err) { $('#ferramentas').textContent = `sem conexão com o Estúdio (${err.message})`; return; }
-  const f = e.ferramentas; $('#ferramentas').textContent = `ffmpeg ${f.ffmpeg ? '✓' : '✗'} · Claude Code ${f.claude ? '✓' : '✗'} · lemo-opuscar ${f.lemo ? '✓' : '✗ (preparando ou faltando)'} · reconhecimento de fala ${f.voz ? '✓' : '✗ (envie o JSON de tempos)'} · revisões ${e.opcoes.REVISOES_MAX} · v${e.versao} · entregas em ${e.entregas}`;
+  // "Vídeo novo" desligado nas opções: a página é só o andamento da série (somem o formulário, os projetos e as ferramentas do Estúdio)
+  const novo = e.opcoes?.VIDEO_NOVO === true; $('#novo').hidden = !novo; $('#projetos').hidden = !novo;
+  const f = e.ferramentas; $('#ferramentas').textContent = novo ? `ffmpeg ${f.ffmpeg ? '✓' : '✗'} · Claude Code ${f.claude ? '✓' : '✗'} · lemo-opuscar ${f.lemo ? '✓' : '✗ (preparando ou faltando)'} · reconhecimento de fala ${f.voz ? '✓' : '✗ (envie o JSON de tempos)'} · revisões ${e.opcoes.REVISOES_MAX} · v${e.versao} · entregas em ${e.entregas}` : `v${e.versao}`;
+  if (!novo) { assinatura = ''; $('#projetos').replaceChildren(); return; }
   const s = JSON.stringify(e.projetos); if (s === assinatura && document.activeElement && document.activeElement.closest('#projetos')) return; assinatura = s;
   $('#projetos').replaceChildren(...e.projetos.map(cartao));
 }
