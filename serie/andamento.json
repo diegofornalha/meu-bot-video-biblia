@@ -12,7 +12,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-11T03:53:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 2,
@@ -24,7 +29,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-13T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 3,
@@ -36,7 +46,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-13T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 4,
@@ -48,7 +63,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-14T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 5,
@@ -60,7 +80,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-14T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 6,
@@ -72,7 +97,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-15T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 7,
@@ -84,7 +114,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-15T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 8,
@@ -96,7 +131,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-16T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 9,
@@ -108,7 +148,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-16T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 10,
@@ -120,7 +165,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-17T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 11,
@@ -180,7 +230,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-19T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 16,
@@ -192,7 +247,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-20T15:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 17,
@@ -204,7 +264,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-20T22:00:00.000Z",
+    "estado": "publicado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 18,
@@ -216,7 +281,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-21T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 19,
@@ -228,7 +298,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-21T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 20,
@@ -240,7 +315,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-22T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 21,
@@ -252,7 +332,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-22T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 22,
@@ -264,7 +349,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-23T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 23,
@@ -276,7 +366,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-23T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 24,
@@ -288,7 +383,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-24T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 25,
@@ -300,7 +400,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-24T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 26,
@@ -312,7 +417,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-25T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 27,
@@ -324,7 +434,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-25T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 28,
@@ -336,7 +451,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-26T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 29,
@@ -348,7 +468,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-26T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 30,
@@ -360,7 +485,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-27T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 31,
@@ -372,7 +502,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-27T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 32,
@@ -384,7 +519,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-28T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 33,
@@ -396,7 +536,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-28T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 34,
@@ -408,7 +553,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-29T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 35,
@@ -420,7 +570,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-29T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 36,
@@ -432,7 +587,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-30T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 37,
@@ -444,7 +604,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-30T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 38,
@@ -456,7 +621,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-31T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 39,
@@ -468,7 +638,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2026-12-31T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 40,
@@ -480,7 +655,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-01T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 41,
@@ -492,7 +672,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-01T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 42,
@@ -504,7 +689,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-02T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 43,
@@ -516,7 +706,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-02T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 44,
@@ -528,7 +723,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-03T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 45,
@@ -540,7 +740,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-04T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 46,
@@ -552,7 +757,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-03T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 47,
@@ -564,7 +774,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-04T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 48,
@@ -576,7 +791,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-05T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 49,
@@ -588,7 +808,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-05T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 50,
@@ -600,7 +825,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-06T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 51,
@@ -612,7 +842,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-06T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 52,
@@ -624,7 +859,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-07T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 53,
@@ -636,7 +876,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-07T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 54,
@@ -648,7 +893,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-08T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 55,
@@ -660,7 +910,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-08T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 56,
@@ -672,7 +927,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-09T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 57,
@@ -684,7 +944,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-09T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 58,
@@ -696,7 +961,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-10T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 59,
@@ -708,7 +978,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-10T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 60,
@@ -720,7 +995,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-11T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 61,
@@ -732,7 +1012,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-11T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 62,
@@ -744,7 +1029,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-12T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 63,
@@ -756,7 +1046,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-12T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 64,
@@ -768,7 +1063,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-18T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 65,
@@ -780,7 +1080,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-13T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 66,
@@ -792,7 +1097,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-13T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 67,
@@ -804,7 +1114,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-14T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 68,
@@ -816,7 +1131,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-14T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 69,
@@ -828,7 +1148,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-15T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 70,
@@ -840,7 +1165,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-15T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 71,
@@ -852,7 +1182,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-16T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 72,
@@ -864,7 +1199,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-16T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 73,
@@ -876,7 +1216,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-17T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 74,
@@ -888,7 +1233,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-17T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 75,
@@ -900,7 +1250,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-18T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 76,
@@ -912,7 +1267,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-19T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 77,
@@ -924,7 +1284,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-20T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 78,
@@ -936,7 +1301,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-19T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 79,
@@ -948,7 +1318,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-21T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 80,
@@ -960,7 +1335,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-20T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 81,
@@ -972,7 +1352,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-21T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 82,
@@ -984,7 +1369,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-22T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 83,
@@ -996,7 +1386,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-22T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 84,
@@ -1008,7 +1403,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-23T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 85,
@@ -1020,7 +1420,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-23T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 86,
@@ -1032,7 +1437,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-24T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 87,
@@ -1044,7 +1454,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-24T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 88,
@@ -1056,7 +1471,12 @@
    "titulo": "contraluz depois do cartão (regra 198); regra 198 com a causa real",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-25T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 89,
@@ -1068,7 +1488,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-25T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 90,
@@ -1080,7 +1505,12 @@
    "titulo": "Josué e a travessia do Jordão aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-26T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 91,
@@ -1092,7 +1522,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-26T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 92,
@@ -1104,7 +1539,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-27T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 93,
@@ -1116,7 +1556,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-27T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 94,
@@ -1128,7 +1573,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-28T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 95,
@@ -1140,7 +1590,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-28T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 96,
@@ -1152,7 +1607,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-29T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 97,
@@ -1164,7 +1624,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-29T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 98,
@@ -1188,7 +1653,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-30T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 100,
@@ -1200,7 +1670,12 @@
    "titulo": "Romanos 8,28-30 aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-30T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 101,
@@ -1212,7 +1687,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-31T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 102,
@@ -1224,7 +1704,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-01-31T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 103,
@@ -1236,7 +1721,12 @@
    "titulo": "O jovem rico (Mateus 19) aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-01T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 104,
@@ -1248,7 +1738,12 @@
    "titulo": "Isaías 55,1-3 aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-01T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 105,
@@ -1260,7 +1755,12 @@
    "titulo": "Romanos 8:35-39 aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-02T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 106,
@@ -1284,7 +1784,12 @@
    "titulo": "A mulher cananeia (Mateus 15,21-28) aprovado",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-02T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 108,
@@ -1308,7 +1813,12 @@
    "titulo": "1Rs 19,9a.11-13a Elias e a brisa (112-elias-brisa)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-03T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 110,
@@ -1350,7 +1860,12 @@
    "titulo": "corrige margem da moldura (MOLD_IN 0,0445) em 115-bom-pastor",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-03T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 113,
@@ -1362,7 +1877,12 @@
    "titulo": "Assunção de Maria (116-assuncao-maria)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-04T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 114,
@@ -1374,7 +1894,12 @@
    "titulo": "Is 56,1.6-7 (117-isaias56)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-04T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 115,
@@ -1386,7 +1911,12 @@
    "titulo": "Romanos 11,13-15.29-32 (118-romanos11)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-05T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 116,
@@ -1416,7 +1946,7 @@
    "audio": 118,
    "video": "v122",
    "slug": "maria-e-marta-recebem-jesus",
-   "mp4": false,
+   "mp4": true,
    "estado": "andamento",
    "producao": {
     "etapa": "construindo",
@@ -1440,7 +1970,12 @@
    "titulo": "Isaías 22,19-23 — a chave de Eliacim (122-isaias22-chave)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-05T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 120,
@@ -1452,7 +1987,12 @@
    "titulo": "Rom 11,33-36 (123-romanos11-33)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-06T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 121,
@@ -1476,7 +2016,12 @@
    "titulo": "vocação de Moisés (sarça ardente)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-07T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 123,
@@ -1488,7 +2033,12 @@
    "titulo": "Martírio de João Batista, Mc 6,17-29 (126-martirio-joao)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-08T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 124,
@@ -1500,7 +2050,12 @@
    "titulo": "Jeremias 20,7-9 — fogo nos ossos (127-jeremias20-fogo)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-08T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 125,
@@ -1512,7 +2067,12 @@
    "titulo": "Romanos 12,1-2 — sacrifício vivo e renovação da mente (128-romanos12)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-06T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 126,
@@ -1536,7 +2096,12 @@
    "titulo": "cura dos dez leprosos",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-07T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 128,
@@ -1548,7 +2113,12 @@
    "titulo": "Jo 8,1-11 mulher adúltera aprovado na rodada 5",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-12T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 129,
@@ -1560,7 +2130,12 @@
    "titulo": "Ezequiel 33,7-9 o atalaia (história 132-ezequiel33-atalaia)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-10T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 130,
@@ -1572,7 +2147,12 @@
    "titulo": "Romanos 13,8-10 (história 133-romanos13-amor)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-10T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 131,
@@ -1584,7 +2164,12 @@
    "titulo": "Mateus 18,15-20 (correção fraterna) aprovado na rodada 3",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-09T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 132,
@@ -1596,7 +2181,12 @@
    "titulo": "o filho da viúva de Naim aprovado na rodada 3",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-14T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 133,
@@ -1608,7 +2198,12 @@
    "titulo": "chamado de Mateus aprovado na rodada 4",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-09T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 134,
@@ -1632,7 +2227,12 @@
    "titulo": "Romanos 14,7-9 (história 138-romanos14-senhor)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-11T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 136,
@@ -1644,7 +2244,12 @@
    "titulo": "Mt 18,21-35 servo sem compaixão",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-11T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 137,
@@ -1668,7 +2273,12 @@
    "titulo": "o rico insensato aprovado na rodada 5",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-15T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 139,
@@ -1680,7 +2290,12 @@
    "titulo": "Isaías 55,6-9 aprovado na rodada 4",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-12T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 140,
@@ -1692,7 +2307,12 @@
    "titulo": "Filipenses 1,20c-24.27a aprovado na rodada 3",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-13T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 141,
@@ -1704,7 +2324,12 @@
    "titulo": "trabalhadores da vinha (Mt 20) aprovado na rodada 5",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-15T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 142,
@@ -1716,7 +2341,12 @@
    "titulo": "conversão de Natanael aprovado na rodada 4",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-13T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 143,
@@ -1728,7 +2358,12 @@
    "titulo": "Ezequiel 18,25-28 (o caminho) aprovado na rodada 2",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-14T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 144,
@@ -1740,7 +2375,12 @@
    "titulo": "Filipenses 2 (humildade de Cristo) aprovado na rodada 5",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-16T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 145,
@@ -1752,7 +2392,12 @@
    "titulo": "os dois filhos (Mt 21) aprovado na rodada 2",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-16T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 146,
@@ -2269,14 +2914,26 @@
    "historia": null,
    "handoff": null,
    "youtube": null
+  },
+  {
+   "audio": 186,
+   "video": "v190",
+   "slug": "jesus-doze-anos-templo",
+   "mp4": false,
+   "estado": "fila",
+   "producao": null,
+   "titulo": null,
+   "historia": null,
+   "handoff": null,
+   "youtube": null
   }
  ],
  "resumo": {
-  "total": 185,
+  "total": 186,
   "prontos": 43,
   "andamento": 8,
   "comVideo": 99,
-  "fila": 35,
+  "fila": 36,
   "ultimoPronto": "v149",
   "buracos": [
    "v114",
@@ -2284,18 +2941,21 @@
    "v141"
   ],
   "feitos": 142,
-  "porcento": 76.8,
+  "porcento": 76.3,
   "inicio": "2026-12-11T01:42:00.041Z",
   "youtube": {
-   "total": 0,
-   "publicados": 0,
-   "programados": 0,
+   "total": 129,
+   "publicados": 13,
+   "programados": 116,
    "removidos": [],
-   "proximo": null,
-   "ate": null,
+   "proximo": {
+    "video": "v22",
+    "quando": "2026-12-21T15:00:00.000Z"
+   },
+   "ate": "2027-02-16T22:00:00.000Z",
    "livres": [
-    "2026-12-21T15:00:00.000Z",
-    "2026-12-21T22:00:00.000Z"
+    "2027-02-17T15:00:00.000Z",
+    "2027-02-17T22:00:00.000Z"
    ]
   },
   "ritmo": {
@@ -2306,5 +2966,5 @@
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n",
  "fonte": "copia",
- "geradoEm": "2026-12-21T00:05:01.576Z"
+ "geradoEm": "2026-12-21T00:21:14.503Z"
 }

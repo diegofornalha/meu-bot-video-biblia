@@ -1,0 +1,518 @@
+{
+ "v5": {
+  "quando": "2026-12-11T03:53:00.000Z",
+  "estado": "publicado"
+ },
+ "v6": {
+  "quando": "2026-12-13T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v7": {
+  "quando": "2026-12-13T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v8": {
+  "quando": "2026-12-14T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v9": {
+  "quando": "2026-12-14T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v10": {
+  "quando": "2026-12-15T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v11": {
+  "quando": "2026-12-15T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v12": {
+  "quando": "2026-12-16T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v13": {
+  "quando": "2026-12-16T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v14": {
+  "quando": "2026-12-17T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v19": {
+  "quando": "2026-12-19T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v20": {
+  "quando": "2026-12-20T15:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v21": {
+  "quando": "2026-12-20T22:00:00.000Z",
+  "estado": "publicado"
+ },
+ "v22": {
+  "quando": "2026-12-21T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v23": {
+  "quando": "2026-12-21T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v24": {
+  "quando": "2026-12-22T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v25": {
+  "quando": "2026-12-22T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v26": {
+  "quando": "2026-12-23T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v27": {
+  "quando": "2026-12-23T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v28": {
+  "quando": "2026-12-24T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v29": {
+  "quando": "2026-12-24T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v30": {
+  "quando": "2026-12-25T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v31": {
+  "quando": "2026-12-25T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v32": {
+  "quando": "2026-12-26T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v33": {
+  "quando": "2026-12-26T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v34": {
+  "quando": "2026-12-27T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v35": {
+  "quando": "2026-12-27T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v36": {
+  "quando": "2026-12-28T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v37": {
+  "quando": "2026-12-28T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v38": {
+  "quando": "2026-12-29T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v39": {
+  "quando": "2026-12-29T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v40": {
+  "quando": "2026-12-30T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v41": {
+  "quando": "2026-12-30T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v42": {
+  "quando": "2026-12-31T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v43": {
+  "quando": "2026-12-31T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v44": {
+  "quando": "2027-01-01T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v45": {
+  "quando": "2027-01-01T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v46": {
+  "quando": "2027-01-02T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v47": {
+  "quando": "2027-01-02T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v48": {
+  "quando": "2027-01-03T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v49": {
+  "quando": "2027-01-04T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v50": {
+  "quando": "2027-01-03T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v51": {
+  "quando": "2027-01-04T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v52": {
+  "quando": "2027-01-05T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v53": {
+  "quando": "2027-01-05T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v54": {
+  "quando": "2027-01-06T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v55": {
+  "quando": "2027-01-06T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v56": {
+  "quando": "2027-01-07T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v57": {
+  "quando": "2027-01-07T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v58": {
+  "quando": "2027-01-08T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v59": {
+  "quando": "2027-01-08T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v60": {
+  "quando": "2027-01-09T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v61": {
+  "quando": "2027-01-09T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v62": {
+  "quando": "2027-01-10T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v63": {
+  "quando": "2027-01-10T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v64": {
+  "quando": "2027-01-11T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v65": {
+  "quando": "2027-01-11T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v66": {
+  "quando": "2027-01-12T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v67": {
+  "quando": "2027-01-12T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v68": {
+  "quando": "2027-01-18T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v69": {
+  "quando": "2027-01-13T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v70": {
+  "quando": "2027-01-13T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v71": {
+  "quando": "2027-01-14T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v72": {
+  "quando": "2027-01-14T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v73": {
+  "quando": "2027-01-15T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v74": {
+  "quando": "2027-01-15T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v75": {
+  "quando": "2027-01-16T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v76": {
+  "quando": "2027-01-16T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v77": {
+  "quando": "2027-01-17T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v78": {
+  "quando": "2027-01-17T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v79": {
+  "quando": "2027-01-18T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v80": {
+  "quando": "2027-01-19T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v81": {
+  "quando": "2027-01-20T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v82": {
+  "quando": "2027-01-19T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v83": {
+  "quando": "2027-01-21T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v84": {
+  "quando": "2027-01-20T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v85": {
+  "quando": "2027-01-21T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v86": {
+  "quando": "2027-01-22T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v87": {
+  "quando": "2027-01-22T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v88": {
+  "quando": "2027-01-23T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v89": {
+  "quando": "2027-01-23T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v90": {
+  "quando": "2027-01-24T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v91": {
+  "quando": "2027-01-24T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v92": {
+  "quando": "2027-01-25T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v93": {
+  "quando": "2027-01-25T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v94": {
+  "quando": "2027-01-26T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v95": {
+  "quando": "2027-01-26T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v96": {
+  "quando": "2027-01-27T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v97": {
+  "quando": "2027-01-27T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v98": {
+  "quando": "2027-01-28T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v99": {
+  "quando": "2027-01-28T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v100": {
+  "quando": "2027-01-29T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v101": {
+  "quando": "2027-01-29T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v103": {
+  "quando": "2027-01-30T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v104": {
+  "quando": "2027-01-30T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v105": {
+  "quando": "2027-01-31T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v106": {
+  "quando": "2027-01-31T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v107": {
+  "quando": "2027-02-01T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v108": {
+  "quando": "2027-02-01T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v109": {
+  "quando": "2027-02-02T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v111": {
+  "quando": "2027-02-02T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v113": {
+  "quando": "2027-02-03T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v116": {
+  "quando": "2027-02-03T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v117": {
+  "quando": "2027-02-04T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v118": {
+  "quando": "2027-02-04T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v119": {
+  "quando": "2027-02-05T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v123": {
+  "quando": "2027-02-05T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v124": {
+  "quando": "2027-02-06T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v126": {
+  "quando": "2027-02-07T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v127": {
+  "quando": "2027-02-08T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v128": {
+  "quando": "2027-02-08T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v129": {
+  "quando": "2027-02-06T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v131": {
+  "quando": "2027-02-07T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v132": {
+  "quando": "2027-02-12T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v133": {
+  "quando": "2027-02-10T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v134": {
+  "quando": "2027-02-10T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v135": {
+  "quando": "2027-02-09T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v136": {
+  "quando": "2027-02-14T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v137": {
+  "quando": "2027-02-09T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v139": {
+  "quando": "2027-02-11T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v140": {
+  "quando": "2027-02-11T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v142": {
+  "quando": "2027-02-15T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v143": {
+  "quando": "2027-02-12T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v144": {
+  "quando": "2027-02-13T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v145": {
+  "quando": "2027-02-15T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v146": {
+  "quando": "2027-02-13T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v147": {
+  "quando": "2027-02-14T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v148": {
+  "quando": "2027-02-16T15:00:00.000Z",
+  "estado": "programado"
+ },
+ "v149": {
+  "quando": "2027-02-16T22:00:00.000Z",
+  "estado": "programado"
+ }
+}
