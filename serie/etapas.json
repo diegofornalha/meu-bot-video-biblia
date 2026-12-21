@@ -26,8 +26,8 @@
  },
  "v154": {
   "etapa": "auditoria",
-  "nota": "4 erros de pose na auditoria; nunca renderizado",
-  "em": "2026-12-21T00:05:01.425Z"
+  "nota": "construtor: zerar 4 erros e renderizar",
+  "em": "2026-12-21T00:41:17.334Z"
  },
  "v155": {
   "etapa": "revisao",
