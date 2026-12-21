@@ -1,0 +1,67 @@
+01 na dele         0.00–2.00 (2.00 s)  [altura mín. 40%]
+   1º: jesus[-0.54,0.54] alt 57%
+   últ: jesus[-0.56,0.56] alt 59%
+02 leva            2.00–3.87 (1.87 s)  [altura mín. 25%]
+   1º: jesus[-0.89,-0.27] alt 32%
+   últ: jesus[0.07,0.68] alt 32%
+03 quarenta        3.87–6.70 (2.83 s)  [altura mín. 30%]
+   1º: jesus[-0.69,0.27] alt 51%
+   últ: jesus[-0.72,0.28] alt 53%
+04 fome            6.70–8.63 (1.93 s)  [altura mín. 40%]
+   1º: jesus[-0.69,0.69] alt 72%
+   últ: jesus[-0.72,0.72] alt 75%
+05 chega           8.63–11.13 (2.50 s)  [altura mín. 30%]
+   1º: jesus[0.13,0.92] alt 41%
+   últ: jesus[0.13,0.95] alt 42%
+06 pedras          11.13–14.17 (3.03 s)  [altura mín. 30%]
+   1º: jesus[-0.72,0.18] alt 48%
+   últ: jesus[-0.76,0.18] alt 49%
+07 responde        14.17–16.53 (2.37 s)  [altura mín. 40%]
+   1º: jesus[-0.70,0.70] alt 74%
+   últ: jesus[-0.73,0.73] alt 77%
+08 palavra         16.53–21.20 (4.67 s)  [altura mín. 30%]
+   1º: jesus[-0.33,0.33] alt 35%
+   últ: jesus[-0.35,0.35] alt 37%
+09 cidade          21.20–23.17 (1.97 s)  [altura mín. 30%]
+   1º: jesus[-0.42,0.42] alt 39%
+   últ: jesus[-0.43,0.43] alt 40%
+10 alto            23.17–25.50 (2.33 s)  [altura mín. 25%]
+   1º: jesus[-0.15,0.51] alt 33%
+   últ: jesus[-0.17,0.51] alt 34%
+11 joga            25.50–29.70 (4.20 s)  [altura mín. 25%]
+   1º: jesus[0.10,0.74] alt 28%
+   últ: jesus[0.11,0.79] alt 30%
+12 prova           29.70–34.40 (4.70 s)  [altura mín. 40%]
+   1º: jesus[-0.69,0.69] alt 70%
+   últ: jesus[-0.72,0.72] alt 73%
+13 monte           34.40–37.70 (3.30 s)  [altura mín. 25%]
+   1º: jesus[-0.87,-0.24] alt 33%
+   últ: jesus[0.25,0.90] alt 34%
+14 reinos          37.70–40.57 (2.87 s)  [altura mín. 25%]
+   1º: jesus[-0.57,0.15] alt 28%
+   últ: jesus[-0.58,0.15] alt 29%
+15 dou             40.57–44.50 (3.93 s)  [altura mín. 40%]
+   1º: jesus[-0.47,0.47] alt 44%
+   últ: jesus[-0.48,0.48] alt 45%
+16 sai             44.50–47.53 (3.03 s)  [altura mín. 40%]
+   1º: jesus[-0.64,0.64] alt 67%
+   últ: jesus[-0.67,0.67] alt 70%
+17 adora           47.53–51.23 (3.70 s)  [altura mín. 30%]
+   1º: jesus[-0.30,0.30] alt 32%
+   últ: jesus[-0.31,0.31] alt 32%
+18 embora          51.23–53.87 (2.63 s)  [altura mín. 30%]
+   1º: jesus[-0.79,-0.11] alt 33%
+   últ: jesus[-0.79,-0.11] alt 33%
+19 anjos           53.87–56.53 (2.67 s)  [altura mín. 25%]
+   1º: jesus[-0.42,0.24] alt 35%
+   últ: jesus[-0.43,0.25] alt 36% anjo1[0.30,0.85] alt 29% anjo2[-0.80,-0.27] alt 28%
+20 auge            56.53–60.23 (3.70 s)  [altura mín. 40%]
+   1º: jesus[-0.64,0.64] alt 67%
+   últ: jesus[-0.68,0.68] alt 71%
+21 milimetro       60.23–63.30 (3.07 s)  [altura mín. 40%]
+   1º: jesus[-0.83,0.83] alt 87%
+   últ: jesus[-0.87,0.87] alt 90%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 06 pedras as pedras 12% | 14 reinos os reinos 46%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

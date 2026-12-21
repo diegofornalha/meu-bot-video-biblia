@@ -1,0 +1,20 @@
+audit exit 0 ✗=0
+done /Users/meu-box/Desktop/vídeos/motor/historias/151-tentacao-deserto/out/video.mp4 1899 frames 66s
+video,63.300000,
+audio,63.286009
+→ /Users/meu-box/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4
+render exit 0
+decode exit 0 bytes        0
+testes linhas 133 NAO_FALHOU 0
+naoCinto6 (NÃO pode acusar) => ok, não acusou
+== dips
+v152 1899 []
+== ceu
+quadros com céu medido 1813 de 1899 | azul: menor max−min 49.5 em 54.00 s faixa 55% lum 197 | dourado: menor max−min 74.1 em 27.97 s faixa 5% lum 180 | faixas cinza 0 | quadros com branco estourado junto ao céu (≥60 px) 0 | maior 42 px em 54.57 s [29,181,255,252,234,251]
+FRANJA NEUTRA em resolução cheia (corridas ≥ 3 px junto ao céu): quadros que acusam (≥ 1500 px) 0 de 1899 | maior 1104 px em 35.13 s, faixa [x0,y,largura] [528,892,552]
+== med151
+n 1899 max 162.5 at 26.07
+var0.5s top 27.0@25.47 27.0@25.33 27.0@25.37 27.0@25.40 27.0@25.43 27.0@25.27 27.0@25.30 26.9@25.20 26.9@25.23 26.9@25.13
+ed378ec1e4995f7d41345bd7ce6d0b4b
+ed378ec1e4995f7d41345bd7ce6d0b4b
+CADEIA_FIM

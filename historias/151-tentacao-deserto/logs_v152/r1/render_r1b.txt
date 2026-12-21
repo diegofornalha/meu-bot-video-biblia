@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/151-tentacao-deserto/out/video.mp4 1899 frames 66s
+video,63.300000,
+audio,63.286009
+→ /Users/meu-box/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4
+render exit 0

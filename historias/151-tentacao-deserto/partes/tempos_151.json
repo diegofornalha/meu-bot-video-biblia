@@ -1,0 +1,1276 @@
+{
+"timestamps": [
+{
+"word": "jesus",
+"start": 0.05,
+"end": 0.34,
+"src": "w"
+},
+{
+"word": "tá",
+"start": 0.34,
+"end": 0.61,
+"src": "w"
+},
+{
+"word": "ali",
+"start": 0.61,
+"end": 0.81,
+"src": "w"
+},
+{
+"word": "na",
+"start": 0.81,
+"end": 0.94,
+"src": "w"
+},
+{
+"word": "dele",
+"start": 0.94,
+"end": 1.2,
+"src": "w"
+},
+{
+"word": "e",
+"start": 1.2,
+"end": 1.29,
+"src": "w"
+},
+{
+"word": "do",
+"start": 1.4,
+"end": 1.53,
+"src": "w"
+},
+{
+"word": "nada,",
+"start": 1.53,
+"end": 1.8,
+"src": "w"
+},
+{
+"word": "o",
+"start": 2.0,
+"end": 2.08,
+"src": "w"
+},
+{
+"word": "espírito",
+"start": 2.08,
+"end": 2.56,
+"src": "w"
+},
+{
+"word": "leva",
+"start": 2.56,
+"end": 2.83,
+"src": "w"
+},
+{
+"word": "ele",
+"start": 2.83,
+"end": 3.07,
+"src": "w"
+},
+{
+"word": "pro",
+"start": 3.07,
+"end": 3.27,
+"src": "w"
+},
+{
+"word": "deserto,",
+"start": 3.33,
+"end": 3.84,
+"src": "w"
+},
+{
+"word": "e",
+"start": 3.84,
+"end": 3.9,
+"src": "w"
+},
+{
+"word": "ele",
+"start": 3.9,
+"end": 4.13,
+"src": "w"
+},
+{
+"word": "fica",
+"start": 4.13,
+"end": 4.42,
+"src": "w"
+},
+{
+"word": "quarenta",
+"start": 4.42,
+"end": 4.86,
+"src": "w"
+},
+{
+"word": "dias",
+"start": 4.86,
+"end": 5.15,
+"src": "w"
+},
+{
+"word": "e",
+"start": 5.15,
+"end": 5.22,
+"src": "w"
+},
+{
+"word": "quarenta",
+"start": 5.22,
+"end": 5.66,
+"src": "w"
+},
+{
+"word": "noites",
+"start": 5.66,
+"end": 6.17,
+"src": "w"
+},
+{
+"word": "sem",
+"start": 6.17,
+"end": 6.35,
+"src": "w"
+},
+{
+"word": "comer",
+"start": 6.35,
+"end": 6.67,
+"src": "w"
+},
+{
+"word": "até",
+"start": 6.67,
+"end": 6.91,
+"src": "w"
+},
+{
+"word": "bater",
+"start": 6.91,
+"end": 7.27,
+"src": "w"
+},
+{
+"word": "aquela",
+"start": 7.27,
+"end": 7.71,
+"src": "w"
+},
+{
+"word": "fome",
+"start": 7.71,
+"end": 8.0,
+"src": "w"
+},
+{
+"word": "real.",
+"start": 8.0,
+"end": 8.29,
+"src": "w"
+},
+{
+"word": "ai",
+"start": 8.6,
+"end": 8.74,
+"src": "w"
+},
+{
+"word": "o",
+"start": 8.95,
+"end": 9.03,
+"src": "w"
+},
+{
+"word": "tentador",
+"start": 9.03,
+"end": 9.58,
+"src": "w"
+},
+{
+"word": "chega",
+"start": 9.58,
+"end": 9.93,
+"src": "w"
+},
+{
+"word": "bem",
+"start": 9.93,
+"end": 10.14,
+"src": "w"
+},
+{
+"word": "liso",
+"start": 10.14,
+"end": 10.42,
+"src": "w"
+},
+{
+"word": "e",
+"start": 10.42,
+"end": 10.49,
+"src": "w"
+},
+{
+"word": "manda:",
+"start": 10.49,
+"end": 11.11,
+"src": "w"
+},
+{
+"word": "\"se",
+"start": 11.11,
+"end": 11.14,
+"src": "w"
+},
+{
+"word": "tu",
+"start": 11.14,
+"end": 11.2,
+"src": "w"
+},
+{
+"word": "é",
+"start": 11.2,
+"end": 11.26,
+"src": "w"
+},
+{
+"word": "filho",
+"start": 11.26,
+"end": 11.6,
+"src": "w"
+},
+{
+"word": "de",
+"start": 11.6,
+"end": 11.63,
+"src": "j"
+},
+{
+"word": "deus,",
+"start": 11.72,
+"end": 12.0,
+"src": "w"
+},
+{
+"word": "transforma",
+"start": 12.24,
+"end": 12.58,
+"src": "j"
+},
+{
+"word": "essas",
+"start": 12.58,
+"end": 12.76,
+"src": "j"
+},
+{
+"word": "pedras",
+"start": 12.76,
+"end": 13.14,
+"src": "j"
+},
+{
+"word": "em",
+"start": 13.14,
+"end": 13.28,
+"src": "j"
+},
+{
+"word": "pão\",",
+"start": 13.28,
+"end": 13.56,
+"src": "j"
+},
+{
+"word": "e",
+"start": 14.16,
+"end": 14.21,
+"src": "w"
+},
+{
+"word": "jesus",
+"start": 14.21,
+"end": 14.24,
+"src": "j"
+},
+{
+"word": "só",
+"start": 14.24,
+"end": 14.38,
+"src": "j"
+},
+{
+"word": "responde",
+"start": 14.38,
+"end": 14.82,
+"src": "j"
+},
+{
+"word": "tipo",
+"start": 14.82,
+"end": 15.0,
+"src": "j"
+},
+{
+"word": "firme:",
+"start": 15.0,
+"end": 15.5,
+"src": "j"
+},
+{
+"word": "\"tá",
+"start": 15.74,
+"end": 15.86,
+"src": "j"
+},
+{
+"word": "escrito:",
+"start": 15.86,
+"end": 16.24,
+"src": "j"
+},
+{
+"word": "nem",
+"start": 16.6,
+"end": 16.82,
+"src": "j"
+},
+{
+"word": "só",
+"start": 16.82,
+"end": 17.06,
+"src": "j"
+},
+{
+"word": "de",
+"start": 17.06,
+"end": 17.2,
+"src": "j"
+},
+{
+"word": "pão",
+"start": 17.2,
+"end": 17.5,
+"src": "j"
+},
+{
+"word": "vive",
+"start": 17.5,
+"end": 17.66,
+"src": "j"
+},
+{
+"word": "a",
+"start": 17.66,
+"end": 17.8,
+"src": "j"
+},
+{
+"word": "pessoa,",
+"start": 17.8,
+"end": 18.16,
+"src": "j"
+},
+{
+"word": "mas",
+"start": 18.5,
+"end": 18.62,
+"src": "j"
+},
+{
+"word": "de",
+"start": 18.62,
+"end": 18.82,
+"src": "j"
+},
+{
+"word": "toda",
+"start": 18.82,
+"end": 19.0,
+"src": "j"
+},
+{
+"word": "palavra",
+"start": 19.18,
+"end": 19.54,
+"src": "j"
+},
+{
+"word": "que",
+"start": 19.54,
+"end": 19.74,
+"src": "j"
+},
+{
+"word": "sai",
+"start": 19.74,
+"end": 19.96,
+"src": "j"
+},
+{
+"word": "da",
+"start": 19.96,
+"end": 20.1,
+"src": "j"
+},
+{
+"word": "boca",
+"start": 20.1,
+"end": 20.3,
+"src": "j"
+},
+{
+"word": "de",
+"start": 20.3,
+"end": 20.48,
+"src": "j"
+},
+{
+"word": "deus\".",
+"start": 20.48,
+"end": 20.9,
+"src": "j"
+},
+{
+"word": "aí",
+"start": 21.18,
+"end": 21.34,
+"src": "j"
+},
+{
+"word": "ele",
+"start": 21.34,
+"end": 21.46,
+"src": "j"
+},
+{
+"word": "leva",
+"start": 21.46,
+"end": 21.66,
+"src": "j"
+},
+{
+"word": "jesus",
+"start": 21.66,
+"end": 21.96,
+"src": "j"
+},
+{
+"word": "pra",
+"start": 21.96,
+"end": 22.14,
+"src": "j"
+},
+{
+"word": "cidade",
+"start": 22.14,
+"end": 22.36,
+"src": "j"
+},
+{
+"word": "santa,",
+"start": 22.36,
+"end": 22.94,
+"src": "j"
+},
+{
+"word": "bota",
+"start": 23.14,
+"end": 23.32,
+"src": "j"
+},
+{
+"word": "lá",
+"start": 23.32,
+"end": 23.52,
+"src": "j"
+},
+{
+"word": "no",
+"start": 23.52,
+"end": 23.66,
+"src": "j"
+},
+{
+"word": "alto",
+"start": 23.66,
+"end": 23.88,
+"src": "j"
+},
+{
+"word": "do",
+"start": 23.88,
+"end": 24.06,
+"src": "j"
+},
+{
+"word": "templo",
+"start": 24.06,
+"end": 24.52,
+"src": "j"
+},
+{
+"word": "e",
+"start": 24.52,
+"end": 24.62,
+"src": "j"
+},
+{
+"word": "vem",
+"start": 24.62,
+"end": 24.72,
+"src": "j"
+},
+{
+"word": "com",
+"start": 24.72,
+"end": 24.9,
+"src": "j"
+},
+{
+"word": "outra:",
+"start": 24.9,
+"end": 25.2,
+"src": "j"
+},
+{
+"word": "\"se",
+"start": 25.5,
+"end": 25.68,
+"src": "j"
+},
+{
+"word": "tu",
+"start": 25.68,
+"end": 25.8,
+"src": "j"
+},
+{
+"word": "é",
+"start": 25.8,
+"end": 25.9,
+"src": "j"
+},
+{
+"word": "filho",
+"start": 25.9,
+"end": 26.02,
+"src": "j"
+},
+{
+"word": "de",
+"start": 26.02,
+"end": 26.2,
+"src": "j"
+},
+{
+"word": "deus,",
+"start": 26.2,
+"end": 26.64,
+"src": "j"
+},
+{
+"word": "se",
+"start": 26.78,
+"end": 26.94,
+"src": "j"
+},
+{
+"word": "joga,",
+"start": 26.94,
+"end": 27.4,
+"src": "j"
+},
+{
+"word": "porque",
+"start": 27.52,
+"end": 27.68,
+"src": "j"
+},
+{
+"word": "tá",
+"start": 27.68,
+"end": 27.82,
+"src": "j"
+},
+{
+"word": "escrito",
+"start": 27.82,
+"end": 28.12,
+"src": "j"
+},
+{
+"word": "que",
+"start": 28.12,
+"end": 28.32,
+"src": "j"
+},
+{
+"word": "os",
+"start": 28.32,
+"end": 28.5,
+"src": "j"
+},
+{
+"word": "anjos",
+"start": 28.5,
+"end": 28.72,
+"src": "j"
+},
+{
+"word": "te",
+"start": 28.72,
+"end": 28.9,
+"src": "j"
+},
+{
+"word": "seguram\",",
+"start": 28.9,
+"end": 29.42,
+"src": "j"
+},
+{
+"word": "e",
+"start": 29.68,
+"end": 29.8,
+"src": "j"
+},
+{
+"word": "jesus:",
+"start": 29.8,
+"end": 29.98,
+"src": "j"
+},
+{
+"word": "\"também",
+"start": 30.42,
+"end": 30.9,
+"src": "j"
+},
+{
+"word": "tá",
+"start": 30.9,
+"end": 31.0,
+"src": "j"
+},
+{
+"word": "escrito:",
+"start": 31.0,
+"end": 31.38,
+"src": "j"
+},
+{
+"word": "não",
+"start": 31.72,
+"end": 31.92,
+"src": "j"
+},
+{
+"word": "põe",
+"start": 31.92,
+"end": 32.3,
+"src": "j"
+},
+{
+"word": "o",
+"start": 32.3,
+"end": 32.38,
+"src": "j"
+},
+{
+"word": "senhor",
+"start": 32.38,
+"end": 32.58,
+"src": "j"
+},
+{
+"word": "teu",
+"start": 32.58,
+"end": 32.82,
+"src": "j"
+},
+{
+"word": "deus",
+"start": 32.82,
+"end": 33.14,
+"src": "j"
+},
+{
+"word": "à",
+"start": 33.14,
+"end": 33.26,
+"src": "j"
+},
+{
+"word": "prova\".",
+"start": 33.26,
+"end": 33.5,
+"src": "j"
+},
+{
+"word": "e",
+"start": 34.4,
+"end": 34.44,
+"src": "j"
+},
+{
+"word": "não",
+"start": 34.44,
+"end": 34.58,
+"src": "j"
+},
+{
+"word": "satisfeito,",
+"start": 34.58,
+"end": 35.22,
+"src": "j"
+},
+{
+"word": "ele",
+"start": 35.46,
+"end": 35.56,
+"src": "j"
+},
+{
+"word": "arrasta",
+"start": 35.56,
+"end": 35.96,
+"src": "j"
+},
+{
+"word": "jesus",
+"start": 35.96,
+"end": 36.26,
+"src": "j"
+},
+{
+"word": "pra",
+"start": 36.26,
+"end": 36.44,
+"src": "j"
+},
+{
+"word": "um",
+"start": 36.44,
+"end": 36.56,
+"src": "j"
+},
+{
+"word": "monte",
+"start": 36.56,
+"end": 36.8,
+"src": "j"
+},
+{
+"word": "bem",
+"start": 36.8,
+"end": 37.12,
+"src": "j"
+},
+{
+"word": "alto,",
+"start": 37.12,
+"end": 37.5,
+"src": "j"
+},
+{
+"word": "mostra",
+"start": 37.7,
+"end": 37.94,
+"src": "j"
+},
+{
+"word": "todos",
+"start": 37.94,
+"end": 38.44,
+"src": "j"
+},
+{
+"word": "os",
+"start": 38.44,
+"end": 38.68,
+"src": "j"
+},
+{
+"word": "reinos",
+"start": 38.68,
+"end": 38.96,
+"src": "j"
+},
+{
+"word": "do",
+"start": 38.96,
+"end": 39.08,
+"src": "j"
+},
+{
+"word": "mundo",
+"start": 39.08,
+"end": 39.36,
+"src": "j"
+},
+{
+"word": "e",
+"start": 39.36,
+"end": 39.52,
+"src": "j"
+},
+{
+"word": "a",
+"start": 39.52,
+"end": 39.6,
+"src": "j"
+},
+{
+"word": "glória",
+"start": 39.6,
+"end": 39.92,
+"src": "j"
+},
+{
+"word": "deles,",
+"start": 39.92,
+"end": 40.22,
+"src": "j"
+},
+{
+"word": "e",
+"start": 40.56,
+"end": 40.7,
+"src": "j"
+},
+{
+"word": "solta:",
+"start": 40.7,
+"end": 41.1,
+"src": "j"
+},
+{
+"word": "\"eu",
+"start": 41.42,
+"end": 41.5,
+"src": "j"
+},
+{
+"word": "te",
+"start": 41.5,
+"end": 41.62,
+"src": "j"
+},
+{
+"word": "dou",
+"start": 41.62,
+"end": 41.8,
+"src": "j"
+},
+{
+"word": "tudo",
+"start": 41.8,
+"end": 42.04,
+"src": "j"
+},
+{
+"word": "isso",
+"start": 42.04,
+"end": 42.46,
+"src": "j"
+},
+{
+"word": "se",
+"start": 42.46,
+"end": 42.76,
+"src": "j"
+},
+{
+"word": "tu",
+"start": 42.76,
+"end": 42.86,
+"src": "j"
+},
+{
+"word": "se",
+"start": 42.86,
+"end": 42.98,
+"src": "j"
+},
+{
+"word": "prostrar",
+"start": 42.98,
+"end": 43.5,
+"src": "j"
+},
+{
+"word": "e",
+"start": 43.5,
+"end": 43.64,
+"src": "j"
+},
+{
+"word": "me",
+"start": 43.64,
+"end": 43.72,
+"src": "j"
+},
+{
+"word": "adorar\".",
+"start": 43.72,
+"end": 44.0,
+"src": "j"
+},
+{
+"word": "jesus",
+"start": 44.5,
+"end": 44.86,
+"src": "j"
+},
+{
+"word": "já",
+"start": 44.86,
+"end": 45.02,
+"src": "j"
+},
+{
+"word": "corta",
+"start": 45.02,
+"end": 45.36,
+"src": "j"
+},
+{
+"word": "na",
+"start": 45.36,
+"end": 45.5,
+"src": "j"
+},
+{
+"word": "hora:",
+"start": 45.5,
+"end": 45.78,
+"src": "j"
+},
+{
+"word": "\"sai",
+"start": 46.08,
+"end": 46.32,
+"src": "j"
+},
+{
+"word": "daqui,",
+"start": 46.32,
+"end": 46.66,
+"src": "j"
+},
+{
+"word": "satanás;",
+"start": 46.66,
+"end": 47.3,
+"src": "j"
+},
+{
+"word": "tá",
+"start": 47.52,
+"end": 47.62,
+"src": "j"
+},
+{
+"word": "escrito:",
+"start": 47.62,
+"end": 48.02,
+"src": "j"
+},
+{
+"word": "adora",
+"start": 48.36,
+"end": 48.74,
+"src": "j"
+},
+{
+"word": "o",
+"start": 48.74,
+"end": 48.86,
+"src": "j"
+},
+{
+"word": "senhor",
+"start": 48.86,
+"end": 49.02,
+"src": "j"
+},
+{
+"word": "teu",
+"start": 49.02,
+"end": 49.26,
+"src": "j"
+},
+{
+"word": "deus",
+"start": 49.26,
+"end": 49.7,
+"src": "j"
+},
+{
+"word": "e",
+"start": 49.7,
+"end": 49.86,
+"src": "j"
+},
+{
+"word": "só",
+"start": 49.86,
+"end": 50.12,
+"src": "j"
+},
+{
+"word": "a",
+"start": 50.12,
+"end": 50.28,
+"src": "j"
+},
+{
+"word": "ele",
+"start": 50.28,
+"end": 50.42,
+"src": "j"
+},
+{
+"word": "serve\".",
+"start": 50.42,
+"end": 50.78,
+"src": "j"
+},
+{
+"word": "aí",
+"start": 51.2,
+"end": 51.34,
+"src": "j"
+},
+{
+"word": "o",
+"start": 51.34,
+"end": 51.42,
+"src": "j"
+},
+{
+"word": "diabo",
+"start": 51.42,
+"end": 51.72,
+"src": "j"
+},
+{
+"word": "simplesmente",
+"start": 51.72,
+"end": 52.14,
+"src": "j"
+},
+{
+"word": "larga",
+"start": 52.14,
+"end": 52.74,
+"src": "j"
+},
+{
+"word": "mão",
+"start": 52.84,
+"end": 52.96,
+"src": "j"
+},
+{
+"word": "e",
+"start": 52.96,
+"end": 53.1,
+"src": "j"
+},
+{
+"word": "vai",
+"start": 53.1,
+"end": 53.18,
+"src": "j"
+},
+{
+"word": "embora,",
+"start": 53.18,
+"end": 53.48,
+"src": "j"
+},
+{
+"word": "e",
+"start": 53.84,
+"end": 53.9,
+"src": "j"
+},
+{
+"word": "aparecem",
+"start": 53.9,
+"end": 54.42,
+"src": "j"
+},
+{
+"word": "anjos",
+"start": 54.42,
+"end": 54.68,
+"src": "j"
+},
+{
+"word": "e",
+"start": 54.68,
+"end": 54.84,
+"src": "j"
+},
+{
+"word": "começam",
+"start": 54.84,
+"end": 55.04,
+"src": "j"
+},
+{
+"word": "a",
+"start": 55.04,
+"end": 55.24,
+"src": "j"
+},
+{
+"word": "servir",
+"start": 55.24,
+"end": 55.52,
+"src": "j"
+},
+{
+"word": "jesus",
+"start": 55.66,
+"end": 55.99,
+"src": "w"
+},
+{
+"word": "ali",
+"start": 55.99,
+"end": 56.19,
+"src": "w"
+},
+{
+"word": "mesmo.",
+"start": 56.19,
+"end": 56.52,
+"src": "w"
+},
+{
+"word": "e",
+"start": 56.52,
+"end": 56.55,
+"src": "j"
+},
+{
+"word": "fica",
+"start": 56.55,
+"end": 57.06,
+"src": "j"
+},
+{
+"word": "aquela",
+"start": 57.06,
+"end": 57.26,
+"src": "j"
+},
+{
+"word": "sensação",
+"start": 57.26,
+"end": 57.86,
+"src": "j"
+},
+{
+"word": "de",
+"start": 57.86,
+"end": 58.04,
+"src": "j"
+},
+{
+"word": "que,",
+"start": 58.04,
+"end": 58.2,
+"src": "j"
+},
+{
+"word": "no",
+"start": 58.2,
+"end": 58.52,
+"src": "j"
+},
+{
+"word": "auge",
+"start": 58.52,
+"end": 58.88,
+"src": "j"
+},
+{
+"word": "da",
+"start": 58.88,
+"end": 59.0,
+"src": "j"
+},
+{
+"word": "fome",
+"start": 59.0,
+"end": 59.42,
+"src": "j"
+},
+{
+"word": "e",
+"start": 59.42,
+"end": 59.48,
+"src": "j"
+},
+{
+"word": "da",
+"start": 59.48,
+"end": 59.54,
+"src": "j"
+},
+{
+"word": "solidão,",
+"start": 59.54,
+"end": 60.08,
+"src": "j"
+},
+{
+"word": "ele",
+"start": 60.22,
+"end": 60.42,
+"src": "j"
+},
+{
+"word": "não",
+"start": 60.42,
+"end": 60.56,
+"src": "j"
+},
+{
+"word": "negocia",
+"start": 60.56,
+"end": 61.12,
+"src": "j"
+},
+{
+"word": "nem",
+"start": 61.12,
+"end": 61.337,
+"src": "j"
+},
+{
+"word": "um",
+"start": 61.337,
+"end": 61.5,
+"src": "j"
+},
+{
+"word": "milímetro.",
+"start": 61.5,
+"end": 62.14,
+"src": "j"
+}
+]
+}
