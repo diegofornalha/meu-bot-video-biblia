@@ -211,7 +211,12 @@
    "titulo": null,
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-17T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 14,
@@ -2429,15 +2434,15 @@
    "mp4": true,
    "estado": "andamento",
    "producao": {
-    "etapa": "correcao",
-    "porcento": 70,
-    "nota": "reprovado r1: 6 bloqueantes (anjos, pão, 40 dias, tentador, templo, reinos)",
-    "em": "2026-12-21T00:31:51.089Z",
+    "etapa": "revisao",
+    "porcento": 80,
+    "nota": "revisor independente r2",
+    "em": "2026-12-21T04:21:38.836Z",
     "marcada": true
    },
    "titulo": null,
    "historia": "151-tentacao-deserto",
-   "handoff": "# v152 — a tentação no deserto (história 151) · estado no handoff\n\n## Identidade\n- main.js md5 **87caf01c8560e399e9584f583a3069aa**. O md5 foi tirado antes e depois da cadeia inteira e deu igual (logs_v152/md5_cadeia.txt).\n- Vídeo: ~/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4. **Corresponde a esse md5**: o render saiu desse main.js, dentro da mesma cadeia.\n- Áudio: audio/batepapo/148_tentacao-jesus-deserto.mp3 (62,486 s). O DUR é 63.29.\n- Não houve commit.\n\n## Números crus (logs em logs_v152/)\n| Etapa | Resultado |\n|---|---|\n| audit.mjs no passo 1/30 (audit_oficial.txt) | **0** linhas ✗ · \"OK: nenhum nomeado cortado ou bloqueado\" · objeto-chave: 06 pedras 12%, 14 reinos 38% |\n| render.sh (render.txt) | 1899 quadros; vídeo 63,300 s; áudio 63,286 s; exit 0 |\n| decode `ffmpeg -v error -f null` (decode.txt) | exit 0, saída de 0 bytes |\n| testes.sh (t3.txt) | 116 casos, **0 \"NÃO FALHOU\"**; naoCinto6 = \"ok, não acusou\" (como deve) |\n| dips.mjs | `[]` |\n| ceu.mjs | céu medido em 1899/1899 quadros; faixas cinza 0; branco estourado junto ao céu 0 quadros; FRANJA NEUTRA 0/1899 quadros (maior 1104 px < 1500) |\n| med151.mjs | brilho máximo 157,0 (≤ 215); maior variação em 0,5 s 21,5 em 22,70 s (≤ 30). As \"faixas cinza\" do med são candidatas brutas (chão de areia/terra); o céu é conferido pelo ceu.mjs, que deu 0 |\n\n## Tabela de planos (CORTES = 0, 2.0, 3.84, 6.67, 8.6, 11.11, 14.16, 16.53, 21.18, 23.14, 25.5, 29.68, 34.4, 37.7, 40.56, 44.5, 47.52, 51.2, ",
+   "handoff": "# v152 — a tentação no deserto (história 151) · estado no handoff · RODADA r1 (correção dos 6 bloqueantes)\n\n## Identidade (r1)\n- main.js md5 **ed378ec1e4995f7d41345bd7ce6d0b4b** (igual antes e depois da cadeia: logs_v152/r1/md5_r1b.txt). Backup da r0: scratchpad/v152/partes_r0, main_r0.js (87caf01c…).\n- Vídeo: ~/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4, renderizado desse main.js dentro da mesma cadeia (cadeia_r1b.log). Sem commit.\n- Revisão r1: revisoes/r1/REVISAO-r1.md.\n\n## Números crus r1 (logs_v152/r1/)\n| Etapa | Resultado |\n|---|---|\n| audit.mjs passo 1/30 | **0** ✗ · \"OK: nenhum nomeado cortado ou bloqueado\" · objeto-chave 06 pedras 12%, 14 reinos 46% |\n| render.sh | 1899 quadros; vídeo 63,300 s; áudio 63,286 s; exit 0 |\n| decode ffmpeg -f null | exit 0, 0 bytes |\n| testes.sh | 133 casos, **0 \"NÃO FALHOU\"**; naoCinto6 \"ok, não acusou\" |\n| dips | [] |\n| ceu | céu medido 1813/1899 (o 03 à noite e o 14 sem céu saem da conta); faixas cinza 0; branco estourado 0 quadros (maior 42 px < 60); FRANJA 0/1899 |\n| med151 | brilho máx 162,5 (26,07); maior variação em 0,5 s 27,0 em 25,47 (≤ 30) |\n\n## O que mudou por bloqueante (r1)\n1. **Pão sem mão (19)**: o braço do anjo1 leva o pão FORA do corpo de luz (pega u128 v585 → até Jesus em 54,5–55,05); regra MB (mão ≤ u154 enquanto o pão é do anjo).\n2. **Anjos no corte (19)**: nascem com 12% do tamanho no meio de um brilho quente (opacidade 0,38) e crescem por escala de 53,84 a 54,36, descendo até pousa",
    "youtube": null
   },
   {
@@ -2981,18 +2986,18 @@
   "porcento": 79,
   "inicio": "2026-12-11T01:42:00.041Z",
   "youtube": {
-   "total": 130,
+   "total": 131,
    "publicados": 13,
-   "programados": 117,
+   "programados": 118,
    "removidos": [],
    "proximo": {
     "video": "v22",
     "quando": "2026-12-21T15:00:00.000Z"
    },
-   "ate": "2027-02-17T15:00:00.000Z",
+   "ate": "2027-02-17T22:00:00.000Z",
    "livres": [
-    "2027-02-17T22:00:00.000Z",
-    "2027-02-18T15:00:00.000Z"
+    "2027-02-18T15:00:00.000Z",
+    "2027-02-18T22:00:00.000Z"
    ]
   },
   "ritmo": {
@@ -3003,5 +3008,5 @@
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n",
  "fonte": "copia",
- "geradoEm": "2026-12-21T04:17:48.247Z"
+ "geradoEm": "2026-12-21T04:21:39.513Z"
 }

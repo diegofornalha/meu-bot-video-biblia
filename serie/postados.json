@@ -43,6 +43,10 @@
   "quando": "2027-02-17T15:00:00.000Z",
   "estado": "programado"
  },
+ "v17": {
+  "quando": "2027-02-17T22:00:00.000Z",
+  "estado": "programado"
+ },
  "v19": {
   "quando": "2026-12-19T22:00:00.000Z",
   "estado": "publicado"
