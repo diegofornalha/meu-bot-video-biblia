@@ -1825,15 +1825,9 @@
    "video": "v114",
    "slug": "carta-de-sao-paulo-aos-romanos-9-1-5",
    "mp4": true,
-   "estado": "andamento",
-   "producao": {
-    "etapa": "revisao",
-    "porcento": 80,
-    "nota": "revisor independente r7",
-    "em": "2026-12-21T00:54:19.550Z",
-    "marcada": true
-   },
-   "titulo": null,
+   "estado": "pronto",
+   "producao": null,
+   "titulo": "113-romanos9",
    "historia": "113-romanos9",
    "handoff": "# v114 (113-romanos9): estado (20/12, r7 do construtor) — PRONTO PARA REVISÃO\n\n## main.js e mp4\n- main.js FINAL md5 `cd6787f97245d3794e6a22bd874fe13e` (21:43:10); mp4 `video/v114/110_carta-de-sao-paulo-aos-romanos-9-1-5_cartoon.mp4` (21:44:47, md5 3e087f85d2a75b815fe2cc818aeb1022) renderizado SOBRE esse main.js.\n- Cadeia inteira sobre ele: audit 1/30 = 0 erros (\"OK: nenhum nomeado cortado...\"); testes.sh 99 casos, 0 \"NÃO FALHOU\"; render rc 0 (60,0 s v/a); decode 0 erros; med (cópia med60) var 0,5 s máx 28,2 @30,93, brilho máx 155; dips []; ceu: faixas cinza 0, linhas cinza 0; neutro.mjs do revisor r6: 13 e 21 não aparecem mais (só 6.07–8.10, 27.90–31.37, 32.60–35.87, 43.10–45.93, os mesmos já aceitos na r6).\n- Cortes: 12→13 Δ −14,3; 13→14 Δ −26,9 (era −28,5); 20→21 Δ 20,1; 21→22 Δ −16,9.\n- Logs em `revisoes/logs_r7/` (folha_contato.jpg, seqA.jpg = entrada 13/21, seqB.jpg = recolher do 21).\n\n## O que mudou na r7 (bloqueante da r6: emenda neutra no topo dos feixes)\nO código deixado na r6 NÃO resolvia: stills mostraram ponta do feixe neutra (36,4 s: 19% da largura, 147,148,146) e, no 21, a borda dura do desenrolar (51,7 s: linha neutra em 100% da largura). Corrigido em `partes/p_pos.js`/`p_render.js`:\n1. Feixes ABREM pela LARGURA (escala x ∝ o), com comprimento sempre inteiro: a ponta fica sempre atrás da muralha, nunca esmaece sobre o azul. Cor do feixe agora na textura (material branco), mesma cor dourada.\n2. Luz do alto: o degradê inteiro DESCE de fora do quadro (sem recorte ",
    "youtube": null
@@ -2445,7 +2439,7 @@
    "audio": 149,
    "video": "v153",
    "slug": "jovem-tobias-anjo-rafael",
-   "mp4": false,
+   "mp4": true,
    "estado": "andamento",
    "producao": {
     "etapa": "auditoria",
@@ -2456,14 +2450,14 @@
    },
    "titulo": null,
    "historia": "152-tobias-rafael",
-   "handoff": "# v153 · Tobias e Rafael: estado na passagem para outra sessão (2026-12-20)\n\n- Áudio: `audio/batepapo/149_jovem-tobias-anjo-rafael.mp3` (86,34 s). DUR = 87.14.\n- Saída prevista: `video/v153/149_jovem-tobias-anjo-rafael_cartoon.mp4`. **Ainda não foi renderizado.**\n- main.js montado e com `node --check` OK. md5 `3708802a699fc4a1cded41ec76fc0d8c` (4402 linhas).\n  - Para remontar, a partir de `motor/`: `python3 historias/152-tobias-rafael/partes/montar.py`.\n- Não houve commit.\n\n## Planos\nEstão em `partes/p_render152.js`: 41 planos, de 01 a 40, mais o 20b. Os tempos do meio de cada plano estão em `logs153/tmeio.txt`.\n\n- **Feitos:** todos os planos estão escritos.\n- **Auditoria completa:** o último `audit_i30` completo é `logs153/aud5.txt`, com o resumo em `aud5_resumo.txt`. Deu **470 quadros com problema**; os anteriores foram 7728, 2227, 2081 e 1107.\n- **Depois do aud5:** mexi nos planos abaixo e conferi cada trecho com `partes/sonda.sh`. A última sonda está em `logs153/s1..s4.txt`.\n\n### Ainda com erro na última sonda\n\n| Plano | Erro | Correção prevista |\n|---|---|---|\n| 10 | Mão esquerda de Rafael SALTA 6,5% em 23,33. A descida está em `ease(22.85,23.45)`. | Alongar para cerca de (22.8, 23.8) e acertar o `desde` do `_maoPeito`. |\n| 12 | Com d 7.4 os dois saem cortados. Com d 8.2 dava JUMP CUT 11→12 em Rafael (tamanho 13%, deslocamento 1%). | Trocar a ordem: Rafael na frente (x) e Tobias atrás (x−0.85). Câmera com al MX−0.45, d 8.0. |\n| 17 | O peixe sai cortado à esquerda (al z 0",
+   "handoff": "# v153 · Tobias e Rafael: estado (2026-12-20, 2º construtor)\n\n- Áudio: `audio/batepapo/149_jovem-tobias-anjo-rafael.mp3` (86,34 s). DUR = 87.14.\n- main.js final: md5 `dbb257a996d37af3ef88def2512f91c2` (montar.py → 4416 linhas, `node --check` OK). Sem commit.\n- Vídeo: `video/v153/149_jovem-tobias-anjo-rafael_cartoon.mp4` (renderizado sobre esse md5 com a trava).\n\n## Cadeia sobre o main.js final\n- `audit_i30` 1/30: **0 erros** (`logs153/aud9.txt`). Histórico: 7728 → 2227 → 2081 → 1107 → 470 (aud5) → 359 (aud6) → 21 (aud7) → 0 (aud8, aud9).\n- `testes.sh`: 103 casos, **0 \"NÃO FALHOU\"**, naoCinto6 = 0 (`logs153/testes3.txt`).\n- render, decode, med (`logs153/med153.mjs`, cópia ajustada a 87 s), dips, ceu: ver o relatório final do construtor (números crus).\n\n## O que mudou nesta sessão\n- **Sem isenções:** o 24 tinha `_foco=[]`/`_alt=0` → agora Tobias na moldura ao lado do braseiro (`_foco=['tobias']`, `_alt=0.30`). O 10 tinha `_maoPeito desde: 1e9` → trocado o gesto (palma esquerda aberta para cima, a de 15/23), sem mão no peito.\n- **Rafael anjo em forma humana (Tb 5):** o `anjo1` (figura de luz com asas e cabeça redonda que lia auréola) saiu de 38/39. 37: contraluz atrás dele; 38: ele FALA (\"eu sou rafael\") e a coluna desce atrás dele em \"Deus\"; 39: ele encolhe (escala até 0,2) dentro da própria luz e o corte 39→40 vem em 81,55 (CORTES e `CORTE40`), o 40 mostra o lugar vazio. CITA 78,01 → `rafael`.\n- **Regra AN reescrita** (p_audit152): anjo de luz (`ANJOS`) visível em qualquer qua",
    "youtube": null
   },
   {
    "audio": 150,
    "video": "v154",
    "slug": "chamado-de-abraao",
-   "mp4": false,
+   "mp4": true,
    "estado": "andamento",
    "producao": {
     "etapa": "auditoria",
@@ -2924,18 +2918,17 @@
  ],
  "resumo": {
   "total": 186,
-  "prontos": 45,
-  "andamento": 7,
+  "prontos": 46,
+  "andamento": 6,
   "comVideo": 99,
   "fila": 35,
   "ultimoPronto": "v151",
   "buracos": [
-   "v114",
    "v141",
    "v150"
   ],
-  "feitos": 144,
-  "porcento": 77.4,
+  "feitos": 145,
+  "porcento": 78,
   "inicio": "2026-12-11T01:42:00.041Z",
   "youtube": {
    "total": 129,
@@ -2953,12 +2946,12 @@
    ]
   },
   "ritmo": {
-   "ultimos7": 45,
-   "porDia": 6.4,
+   "ultimos7": 46,
+   "porDia": 6.6,
    "diasParaAcabar": 7
   }
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n",
  "fonte": "copia",
- "geradoEm": "2026-12-21T00:58:10.155Z"
+ "geradoEm": "2026-12-21T01:28:21.730Z"
 }
