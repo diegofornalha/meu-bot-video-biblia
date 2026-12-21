@@ -23,7 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CFG, classificar, decidir, folga, ordenarFila } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, ordenarFila, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -255,6 +255,10 @@ async function rodada() {
   }
   const legadoAtivo = Boolean(st.legado && st.legado.ativo);
 
+  // Respostas que vieram do modelo de reserva (a conta do Claude no limite): o log do app é quem diz.
+  let reservas = new Map();
+  try { const r = await app('log_ler', { linhas: 2000, filtro: 'fallback' }); reservas = reservasDoLog(typeof r === 'string' ? r : JSON.stringify(r)); } catch (e) { log(`não li o log do app (${e.message}): sigo sem saber das respostas de reserva`); }
+
   // Situação de cada vídeo acompanhado.
   const videos = [];
   for (const [v, x] of Object.entries(st.videos)) {
@@ -268,11 +272,16 @@ async function rodada() {
     // conta como parada comum com envio recente: não segura as outras no modo limite e é tentada de novo depois.
     if (!c.ocupada && x.recusadaEm && agora - x.recusadaEm < 30 * 60e3) { videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: false, classe: 'fim', ultimoEnvio: x.recusadaEm, envios: x.envios || 0 }); continue; }
     let classe = 'fim';
+    // A resposta ao nosso último envio veio do modelo de reserva: é limite, e aquele "continue" não foi uma tentativa de verdade.
+    const reservaEm = reservas.get(x.conv) || 0;
+    const reserva = reservaEm > 0 && reservaEm >= (x.ultimoEnvio || 0);
+    if (reserva && x.reservaVista !== reservaEm) { x.reservaVista = reservaEm; x.envios = Math.max(0, (x.envios || 0) - 1); log(`${v}: a resposta veio do modelo de reserva (conta do Claude no limite); espero o limite liberar`); }
     if (!c.ocupada) {
       try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
+      if (reserva && classe === 'fim') classe = 'limite';
       if (JA && classe === 'limite') classe = 'fim';
     }
-    videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0 });
+    videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0, reserva });
   }
 
   // A fila: o que tem áudio, não está pronto, e ainda não tem conversa.

@@ -51,6 +51,22 @@ export function classificar(ultima) {
   return /limite|limit/i.test(m[0]) ? 'limite' : 'erro';
 }
 
+/**
+ * Respostas que vieram do modelo de reserva, pelo log do app. Quando a conta do Claude está no limite, o app não dá
+ * erro: responde com outro provedor ("agente falhou (…); respondendo com ollama-local"), que escreve "vou continuar" e
+ * não faz o vídeo. Na conversa isso parece uma resposta comum que parou sem terminar. Devolve Map(conversa -> hora, em
+ * ms, da última resposta de reserva). `texto` é a saída do log, em qualquer formato (linhas ou JSON).
+ */
+export function reservasDoLog(texto) {
+  const out = new Map();
+  const re = /(\d{4}-\d\d-\d\dT[\d:.]+Z) fallback (\S+?): [^\n"]*?respondendo com /g;
+  for (const m of String(texto || '').matchAll(re)) {
+    const quando = Date.parse(m[1]);
+    if (Number.isFinite(quando) && quando > (out.get(m[2]) || 0)) out.set(m[2], quando);
+  }
+  return out;
+}
+
 /** Ordena a fila: em andamento (mais perto do fim primeiro), depois os novos em ordem, repetidos por último. */
 export function ordenarFila(candidatos, etapas) {
   const num = (v) => Number(v.slice(1));
@@ -64,7 +80,8 @@ export function ordenarFila(candidatos, etapas) {
 }
 
 /**
- * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios}] (os que o maestro acompanha)
+ * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios, reserva}] (os que o maestro acompanha;
+ *         reserva = a resposta ao último envio veio do modelo de reserva, não do Claude)
  * fila:   [vN] sem conversa, já em ordem
  * limite: {vistoEm, ultimaSonda} | null
  * freio:  null | {motivo, grave} (de folga): sem folga não abre conversa nova; se grave, também não manda "continue"
@@ -87,7 +104,8 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
 
   if (lim) {
     // Alguma conversa que recebeu envio depois do limite e está respondendo: liberou.
-    const liberou = ativos.some((x) => x.ocupada && (x.ultimoEnvio || 0) >= lim.vistoEm);
+    // Resposta do modelo de reserva não conta: a conta do Claude continua no limite.
+    const liberou = ativos.some((x) => x.ocupada && !x.reserva && (x.ultimoEnvio || 0) >= lim.vistoEm);
     const maisAntigo = [...emLimite].sort((a, b) => (a.ultimoEnvio || 0) - (b.ultimoEnvio || 0));
     if (liberou) {
       for (const x of maisAntigo) { if (!cabe() || trabalhando >= teto) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); trabalhando += 1; }

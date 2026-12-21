@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, folga, ordenarFila } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, ordenarFila, reservasDoLog } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -137,4 +137,32 @@ test('sem folga: não abre conversa nova, mas manda "continue"; com a memória d
   // E o teto de envios sem progresso continua travando o vídeo.
   const preso = decidir({ agora: T, videos: [v({ envios: CFG.maxEnvios })], freio: { motivo: 'x', grave: true } });
   assert.deepEqual(preso.acoes.map((a) => a.tipo), ['travar']);
+});
+
+test('reserva: o log do app diz quais respostas vieram do modelo de reserva, em linhas ou em JSON', () => {
+  const linha = (hora, conv, para = 'ollama-local') => `${hora} fallback ${conv}: agente falhou (o Claude Code Global está no limite até 22:20; quem tem conta própria segue por ela); respondendo com ${para}`;
+  const log = [linha('2026-12-21T22:08:34.044Z', 'c1'), '2026-12-21T22:09:00.000Z [depuracao] terminal /log ok 13 ms: leu o log · 7 linha(s) com "fallback"', linha('2026-12-21T22:16:20.065Z', 'c2'), linha('2026-12-21T22:20:21.136Z', 'c1')];
+  const r = reservasDoLog(log.join('\n'));
+  assert.deepEqual([...r.keys()].sort(), ['c1', 'c2']);
+  assert.equal(r.get('c1'), Date.parse('2026-12-21T22:20:21.136Z')); // a mais recente de cada conversa
+  // O mesmo log vindo como JSON (lista ou texto separado por vírgula).
+  assert.equal(reservasDoLog(JSON.stringify({ linhas: log })).get('c2'), Date.parse('2026-12-21T22:16:20.065Z'));
+  assert.equal(reservasDoLog(JSON.stringify(log.join(','))).size, 2);
+  // Troca de conta (a conversa segue no Claude) e log vazio não são reserva.
+  assert.equal(reservasDoLog('2026-12-21T22:08:34.044Z fallback c9: conta "A" no limite de uso; a conversa continua na conta "B"').size, 0);
+  assert.equal(reservasDoLog('').size, 0); assert.equal(reservasDoLog(null).size, 0);
+});
+
+test('reserva: resposta do modelo de reserva é limite, e uma conversa ocupada com ele não libera as outras', () => {
+  // Duas paradas com resposta de reserva (classe limite): só a sonda, de 20 em 20 min, e nada de conversa nova.
+  const videos = [v({ v: 'v162', conv: 'c1', classe: 'limite', reserva: true, ultimoEnvio: T - 16 * 60e3 }), v({ v: 'v164', conv: 'c2', classe: 'limite', reserva: true, ultimoEnvio: T - 15 * 60e3 })];
+  const r1 = decidir({ agora: T, videos, fila: ['v182'] });
+  assert.deepEqual(r1.acoes.map((a) => [a.tipo, a.v, a.motivo]), [['continuar', 'v162', 'sonda: ver se o limite liberou']]);
+  assert.deepEqual(decidir({ agora: T + 3 * 60e3, videos, fila: ['v182'], limite: r1.limite }).acoes, []);
+  // A sonda foi respondida pelo modelo de reserva (ocupada por um instante): o limite continua.
+  const sondada = [v({ v: 'v162', conv: 'c1', ocupada: true, reserva: true, ultimoEnvio: T + 60e3 }), videos[1]];
+  assert.deepEqual(decidir({ agora: T + 3 * 60e3, videos: sondada, fila: ['v182'], limite: r1.limite }).acoes, []);
+  // Respondida pelo Claude: liberou, e a outra recebe o "continue".
+  const liberada = [v({ v: 'v162', conv: 'c1', ocupada: true, reserva: false, ultimoEnvio: T + 60e3 }), videos[1]];
+  assert.deepEqual(decidir({ agora: T + 3 * 60e3, videos: liberada, fila: [], limite: r1.limite }).acoes.map((a) => [a.tipo, a.v, a.motivo]), [['continuar', 'v164', 'o limite liberou']]);
 });
