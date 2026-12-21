@@ -9,7 +9,7 @@
 //   node ferramentas/maestro.mjs --instalar roda sozinho a cada 3 min (launchd)
 //   node ferramentas/maestro.mjs --parar    desliga o launchd
 //   node ferramentas/maestro.mjs --retomar  tira a pausa depois de um erro de envio
-//   node ferramentas/maestro.mjs --vagas N  muda quantas conversas de vídeo rodam ao mesmo tempo (1 a 12) e faz uma rodada
+//   node ferramentas/maestro.mjs --vagas N  muda quantas conversas de vídeo rodam ao mesmo tempo (1 a 20) e faz uma rodada
 //
 // O endereço e a chave do controle são lidos de ~/.claude.json na hora; nada disso é gravado aqui.
 import fs from 'node:fs';
@@ -173,7 +173,7 @@ async function rodada() {
   if (arg('--retomar')) { st.pausado = false; st.falhasDeEnvio = 0; }
   // --vagas N: quantas conversas de vídeo ao mesmo tempo (fica gravado; sem isso vale o padrão do maestro-core).
   const iv = process.argv.indexOf('--vagas');
-  if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 12) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 12'); process.exit(1); } }
+  if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 20) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 20'); process.exit(1); } }
   const cfg = { ...CFG, vagas: st.vagas || CFG.vagas };
   const gravar = () => { if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1)); } };
 
