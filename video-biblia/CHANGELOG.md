@@ -3,6 +3,10 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.1
+
+- O andamento da série não mostra mais um "null" solto quando não há removidos no YouTube.
+
 ## 0.6.0
 
 - "Em produção agora": cada vídeo em produção ganha uma barra com a etapa e a porcentagem (planos 10%, construindo 25%,
