@@ -91,6 +91,32 @@ export function horariosLivres(postados, n = 1, agora = new Date()) {
   return fora;
 }
 
+// ——— a etapa de cada vídeo em produção: serie/etapas.json no motor, { "vN": { "etapa", "nota", "em" } } ———
+// Quem produz marca com: node video-biblia/serie.mjs etapa vN <etapa> ["nota"]. Sem marcação, a etapa sai dos arquivos.
+export const ETAPAS = { planos: 10, construindo: 25, auditoria: 40, render: 55, conferencias: 65, correcao: 70, revisao: 80, aprovado: 95 };
+const arqEtapas = motor => path.join(motor, 'serie', 'etapas.json');
+export function lerEtapas(motor) {
+  try { return new Map(Object.entries(JSON.parse(fs.readFileSync(arqEtapas(motor), 'utf8'))).filter(([v, x]) => /^v\d+$/.test(v) && x && x.etapa in ETAPAS)); } catch { return new Map(); }
+}
+/** Marca a etapa (ou "limpar" para tirar). A nota é curta (rodada, o que falta) e vai para um repositório público. */
+export function marcarEtapa(motor, v, etapa, nota = '', agora = new Date()) {
+  if (!/^v\d+$/.test(v || '')) throw new Error(`vídeo inválido: ${v} (use vNNN)`);
+  if (etapa !== 'limpar' && !(etapa in ETAPAS)) throw new Error(`etapa inválida: ${etapa} (${Object.keys(ETAPAS).join(', ')} ou limpar)`);
+  const todos = Object.fromEntries(lerEtapas(motor));
+  if (etapa === 'limpar') delete todos[v]; else todos[v] = { etapa, nota: limpar(String(nota || '')).slice(0, 160), em: agora.toISOString() };
+  const ord = Object.fromEntries(Object.entries(todos).sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1))));
+  fs.mkdirSync(path.dirname(arqEtapas(motor)), { recursive: true }); fs.writeFileSync(arqEtapas(motor), JSON.stringify(ord, null, 1) + '\n');
+  return todos[v] ?? null;
+}
+/** Sem marcação: a etapa pelos arquivos (o texto da passagem, o main.js e o mp4). */
+export function etapaDosArquivos({ handoff = '', temMain = false, mainMs = 0, mp4Ms = 0 }) {
+  if (/\bAPROVADO\b/.test(handoff) && !/REPROVADO/.test(handoff)) return 'aprovado';
+  if (/REPROVADO/i.test(handoff)) return 'correcao';
+  if (mp4Ms && mainMs && mp4Ms >= mainMs) return 'render';
+  if (temMain) return 'construindo';
+  return 'planos';
+}
+
 /**
  * Lê a série. Devolve { ok, dir, itens, resumo, fila } — ou { ok: false, dir, erro } se a pasta não existe.
  * @param {string} dir a pasta da série
@@ -99,6 +125,7 @@ export function horariosLivres(postados, n = 1, agora = new Date()) {
 export function lerSerie(dir, deps = {}) {
   const D = casa(dir || '~/Desktop/vídeos'), audios = path.join(D, 'audio', 'batepapo'), motor = path.join(D, 'motor');
   if (!fs.existsSync(audios)) return { ok: false, dir: D, erro: `não achei ${audios} neste computador` };
+  const etapas = deps.etapas || lerEtapas(motor);
   const postados = deps.postados || lerPostados(motor), agoraYt = deps.agora || new Date();
   const prontos = deps.prontos || prontosDoGit(motor), andam = deps.andam || andamentos(motor), hist = deps.historico || historicoDoGit(motor);
   const itens = []; let maisVelho = null;
@@ -110,7 +137,14 @@ export function lerSerie(dir, deps = {}) {
     const a = andam.get(v), titulo = prontos.get(v);
     const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 ? 'com-video' : 'fila';
     const p = postados.get(v), youtube = p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agoraYt ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
-    itens.push({ audio: n, video: v, slug: x[2], mp4, estado, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null, youtube });
+    let producao = null;
+    if (titulo === undefined && (a || etapas.has(v))) {
+      const e = etapas.get(v), mt = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
+      const mainMs = a ? mt(path.join(motor, 'historias', a.historia, 'main.js')) : 0, mp4Ms = Math.max(0, ...mp4s.map(f => mt(path.join(D, 'video', v, f))));
+      const etapa = e ? e.etapa : etapaDosArquivos({ handoff: a?.texto || '', temMain: mainMs > 0, mainMs, mp4Ms });
+      producao = { etapa, porcento: ETAPAS[etapa], nota: e?.nota || '', em: e?.em || new Date(Math.max(mainMs, mp4Ms) || Date.now()).toISOString(), marcada: !!e };
+    }
+    itens.push({ audio: n, video: v, slug: x[2], mp4, estado: producao && estado !== 'andamento' ? 'andamento' : estado, producao, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null, youtube });
   }
   // o maior pronto e os buracos abaixo dele (sem commit e sem mp4, ou em andamento); "com-video" são os feitos antes do registro por commit
   const ps = itens.filter(i => i.estado === 'pronto'), topo = ps.length ? itens.indexOf(ps[ps.length - 1]) : -1;
@@ -155,6 +189,7 @@ export function urlDaCopia(repoUrl) {
 //   node video-biblia/serie.mjs postado vN "AAAA-MM-DD HH:MM" [programado|publicado]   (no motor desta cópia)
 //   node video-biblia/serie.mjs postado vN removido ["AAAA-MM-DD HH:MM"]            (saiu do canal; espera data nova)
 //   node video-biblia/serie.mjs postado vN desmarcar                                (apaga o registro, para engano)
+//   node video-biblia/serie.mjs etapa vN <planos|construindo|auditoria|render|conferencias|correcao|revisao|aprovado|limpar> ["nota"]
 //   node video-biblia/serie.mjs postados                                            (a lista, os removidos e os próximos horários livres)
 const naLinha = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
 const MOTOR_AQUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -164,6 +199,10 @@ if (naLinha && process.argv[2] === 'postado') {
     const r = marcarPostado(MOTOR_AQUI, v, quando, estado);
     console.log(r ? `${v}: ${r.estado} em ${new Date(r.quando).toLocaleString('pt-BR')}${r.historico ? ` (antes: ${r.historico.map(h => `${h.estado} ${new Date(h.quando).toLocaleString('pt-BR')}`).join('; ')})` : ''}` : `${v}: desmarcado`);
   } catch (e) { console.error(e.message); process.exit(2); }
+}
+if (naLinha && process.argv[2] === 'etapa') {
+  try { const [, , , v, etapa, nota] = process.argv, r = marcarEtapa(MOTOR_AQUI, v, etapa, nota); console.log(r ? `${v}: ${r.etapa} (${ETAPAS[r.etapa]}%)${r.nota ? ` · ${r.nota}` : ''}` : `${v}: etapa tirada`); }
+  catch (e) { console.error(e.message); process.exit(2); }
 }
 if (naLinha && process.argv[2] === 'postados') {
   const ps = lerPostados(MOTOR_AQUI), rem = [...ps].filter(([, x]) => x.estado === 'removido').map(([v]) => v);

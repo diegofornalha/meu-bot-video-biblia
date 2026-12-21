@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo, marcarPostado, lerPostados, horariosLivres, dataPostagem } from '../video-biblia/serie.mjs';
+import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo, marcarPostado, lerPostados, horariosLivres, dataPostagem, marcarEtapa, lerEtapas, etapaDosArquivos, ETAPAS } from '../video-biblia/serie.mjs';
 
 function serieFalsa() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'serie-')), a = path.join(d, 'audio', 'batepapo'), motor = path.join(d, 'motor');
@@ -91,4 +91,23 @@ test('postados: programar, publicar sozinho na data, remover e programar de novo
   assert.throws(() => marcarPostado(motor, 'x1', '2026-01-01 12:00'), /vídeo inválido/);
   assert.throws(() => marcarPostado(motor, 'v1', 'amanhã'), /data inválida/);
   assert.throws(() => marcarPostado(motor, 'v1', '2026-01-01 12:00', 'apagado'), /estado inválido/);
+});
+
+test('etapas: marcada vale; sem marcação sai dos arquivos; pronto some da produção', () => {
+  const { d, motor } = serieFalsa(), agora = new Date('2026-01-10T12:00:00Z');
+  marcarEtapa(motor, 'v16', 'revisao', `rodada 1 em ${os.homedir()}/x`, agora);
+  marcarEtapa(motor, 'v18', 'auditoria', '', agora);   // sem passagem: entra em produção pela marcação
+  const s = lerSerie(d, { prontos: new Map([['v15', 'Um']]), agora });
+  const p = v => s.itens.find(i => i.video === v);
+  assert.deepEqual([p('v16').producao.etapa, p('v16').producao.porcento, p('v16').producao.marcada], ['revisao', 80, true]);
+  assert.ok(!p('v16').producao.nota.includes(os.homedir()), 'a nota sai sem caminho da máquina');
+  assert.equal(p('v18').estado, 'andamento'); assert.equal(p('v18').producao.porcento, 40);
+  assert.equal(p('v15').producao, null);
+  marcarEtapa(motor, 'v16', 'limpar'); assert.equal(lerEtapas(motor).has('v16'), false);
+  assert.throws(() => marcarEtapa(motor, 'v16', 'pronta'), /etapa inválida/);
+  assert.equal(etapaDosArquivos({ handoff: 'REPROVADO r1' }), 'correcao');
+  assert.equal(etapaDosArquivos({ handoff: 'APROVADO' }), 'aprovado');
+  assert.equal(etapaDosArquivos({ temMain: true, mainMs: 2, mp4Ms: 3 }), 'render');
+  assert.equal(etapaDosArquivos({ temMain: true, mainMs: 3, mp4Ms: 2 }), 'construindo');
+  assert.deepEqual(Object.values(ETAPAS), [...Object.values(ETAPAS)].sort((a, b) => a - b), 'as porcentagens crescem com as etapas');
 });

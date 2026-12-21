@@ -124,7 +124,7 @@ async function serie() {
   if (local.ok || !url) return local.ok ? local : { ...local, erro: `${local.erro}, e não sei a URL da cópia (opção SERIE_URL)` };
   if (serieCache.valor && serieCache.chave === chave && Date.now() - serieCache.em < 60000) return serieCache.valor;
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } });
+    const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}`, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } });
     if (!r.ok) throw new Error(`a cópia respondeu ${r.status}`);
     const j = await r.json(); if (!j || !Array.isArray(j.itens) || !j.resumo) throw new Error('a cópia não tem o formato esperado');
     serieCache = { em: Date.now(), chave, valor: { ...j, ok: true, fonte: 'copia', url } };

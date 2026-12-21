@@ -75,6 +75,8 @@ $('#criar').addEventListener('click', async () => {
 
 // ——— o andamento da série (só leitura; a cada 30 s) ———
 const ESTADOS = { pronto: 'pronto', andamento: 'em andamento', 'com-video': 'feito antes do registro', fila: 'na fila' };
+const ETAPAS_P = { planos: 'planos', construindo: 'construindo', auditoria: 'auditoria', render: 'render', conferencias: 'conferências', correcao: 'correção', revisao: 'revisão', aprovado: 'aprovado' };
+const haQuanto = iso => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? `há ${m} min` : m < 2880 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
 const quando = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 let serieAssin = '';
 async function atualizarSerie() {
@@ -103,7 +105,14 @@ async function atualizarSerie() {
     el('p', {}, el('b', {}, `Último pronto: ${r.ultimoPronto || '—'}`), r.buracos.length ? ` · ainda faltam abaixo dele: ${r.buracos.join(', ')}` : ' · sem buracos abaixo dele'),
     grade,
     el('div', { class: 'legenda sutil' }, Object.entries(ESTADOS).map(([k, v]) => el('span', {}, el('span', { class: `vid ${k}` }, ' '), ` ${v}  `)), el('span', {}, el('span', { class: 'vid yt-publicado' }, ' '), ' publicado no YouTube  '), el('span', {}, el('span', { class: 'vid yt-programado' }, ' '), ' programado no YouTube  '), el('span', {}, el('span', { class: 'vid yt-removido' }, ' '), ' removido (programar de novo)')),
-    andam.length ? el('div', {}, el('h3', {}, 'Em andamento'), andam.map(i => det(i.video, `${i.video} · ${i.historia}`, el('pre', { class: 'log' }, i.handoff)))) : null,
+    andam.length ? el('div', {}, el('h3', {}, `Em produção agora (${andam.length})`), andam.sort((a, b) => (b.producao?.porcento ?? 0) - (a.producao?.porcento ?? 0)).map(i => {
+      const p = i.producao || { etapa: 'construindo', porcento: 25, nota: '', em: null, marcada: false };
+      return el('div', { class: 'prod' },
+        el('div', { class: 'prod-linha' }, el('b', {}, i.video), ` ${i.slug.replace(/-/g, ' ')}`, el('span', { class: 'etapa' }, `${ETAPAS_P[p.etapa] || p.etapa} · ${p.porcento}%`)),
+        el('progress', { max: 100, value: p.porcento }),
+        el('div', { class: 'sutil' }, [p.nota, p.em ? `${p.marcada ? 'marcada' : 'vista nos arquivos'} ${haQuanto(p.em)}` : ''].filter(Boolean).join(' · ')),
+        i.handoff ? det(i.video, 'a passagem (o que falta)', el('pre', { class: 'log' }, i.handoff)) : null);
+    })) : null,
     s.fila ? det('fila', 'ESTADO-FILA.md (a passagem de quem continua)', el('pre', { class: 'log' }, s.fila)) : null,
     el('p', { class: 'sutil' }, s.fonte === 'copia' ? `cópia publicada no repositório às ${new Date(s.geradoEm).toLocaleString('pt-BR')} (esta máquina não tem a pasta da série) · pronto = commit “vN:” no motor · atualiza a cada 30 s` : `lido de ${s.dir} · pronto = commit “vN:” no motor · atualiza a cada 30 s`));
   serieInicio = r.inicio || null; decorrido();
