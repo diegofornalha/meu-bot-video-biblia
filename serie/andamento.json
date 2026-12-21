@@ -2092,7 +2092,12 @@
    "titulo": "Mateus 16,21-27 (história 129-mateus16-cruz)",
    "historia": null,
    "handoff": null,
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-20T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 127,
@@ -2451,7 +2456,12 @@
    "titulo": "151-tentacao-deserto",
    "historia": "151-tentacao-deserto",
    "handoff": "# v152 — a tentação no deserto (história 151) · estado no handoff · RODADA r1 (correção dos 6 bloqueantes)\n\n## Identidade (r1)\n- main.js md5 **ed378ec1e4995f7d41345bd7ce6d0b4b** (igual antes e depois da cadeia: logs_v152/r1/md5_r1b.txt). Backup da r0: scratchpad/v152/partes_r0, main_r0.js (87caf01c…).\n- Vídeo: ~/Desktop/vídeos/video/v152/148_tentacao-jesus-deserto_cartoon.mp4, renderizado desse main.js dentro da mesma cadeia (cadeia_r1b.log). Sem commit.\n- Revisão r1: revisoes/r1/REVISAO-r1.md.\n\n## Números crus r1 (logs_v152/r1/)\n| Etapa | Resultado |\n|---|---|\n| audit.mjs passo 1/30 | **0** ✗ · \"OK: nenhum nomeado cortado ou bloqueado\" · objeto-chave 06 pedras 12%, 14 reinos 46% |\n| render.sh | 1899 quadros; vídeo 63,300 s; áudio 63,286 s; exit 0 |\n| decode ffmpeg -f null | exit 0, 0 bytes |\n| testes.sh | 133 casos, **0 \"NÃO FALHOU\"**; naoCinto6 \"ok, não acusou\" |\n| dips | [] |\n| ceu | céu medido 1813/1899 (o 03 à noite e o 14 sem céu saem da conta); faixas cinza 0; branco estourado 0 quadros (maior 42 px < 60); FRANJA 0/1899 |\n| med151 | brilho máx 162,5 (26,07); maior variação em 0,5 s 27,0 em 25,47 (≤ 30) |\n\n## O que mudou por bloqueante (r1)\n1. **Pão sem mão (19)**: o braço do anjo1 leva o pão FORA do corpo de luz (pega u128 v585 → até Jesus em 54,5–55,05); regra MB (mão ≤ u154 enquanto o pão é do anjo).\n2. **Anjos no corte (19)**: nascem com 12% do tamanho no meio de um brilho quente (opacidade 0,38) e crescem por escala de 53,84 a 54,36, descendo até pousa",
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-21T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 149,
@@ -2463,7 +2473,12 @@
    "titulo": "152-tobias-rafael",
    "historia": "152-tobias-rafael",
    "handoff": "# v153 · Tobias e Rafael: estado (2026-12-21, construtor, depois da revisão r1)\n\n- Áudio: `audio/batepapo/149_jovem-tobias-anjo-rafael.mp3` (86,34 s). DUR = 87.14.\n- main.js final: md5 `ec4bb86c336ebbadd3a4fa732cfd68ed` (montar.py). Sem commit.\n- Vídeo: `video/v153/149_jovem-tobias-anjo-rafael_cartoon.mp4` (renderizado sobre esse md5 com a trava).\n- Revisão r1 (REPROVADO, 4 bloqueantes): `revisoes/r1/REVISAO-r1.md`.\n\n## Cadeia sobre o main.js final (ec4bb86c…)\n- `audit_i30` 1/30: **0 erros** (`logs153/aud12.txt`); objeto-chave 17b 19 %, 24 (trouxinha no braseiro) 14 %.\n- `testes.sh`: 110 casos, **0 \"NÃO FALHOU\"**, naoCinto6 = 0 (`logs153/testes6.txt`).\n- render com a trava rc=0 (`logs153/render6.txt`): vídeo 87,166667 s / áudio 87,139002 s, 1080×1920 30 fps; decode ffmpeg rc=0.\n- med: n 2615, brilho máx 164,7 (36,00 s) (`logs153/med5.txt`; pontos médios 36,48 e 39,40 no lugar de 37,25/40,17 porque 17b engoliu o 18).\n- dips: `v153 2615 []` (`logs153/dips5.txt`).\n- ceu (`logs153/ceu5.txt`): céu 2615/2615, faixas cinza 0, menor max−min azul 57,2; AVISOS: branco estourado 275 quadros (máx. 251 px em 36,70: espuma da margem do rio); franja neutra 154 quadros, máx. 3352 px em 31,20 [734,862,338] (degradê areia→névoa→céu no 14, 31,03–31,17), 32,00, 35,00 [714,892], 48,00 (nuvem, 1590 px). A borda dura cinza-clara da névoa sumiu (cor da névoa agora em sRGB = cor real do horizonte), mas o contador ainda pega o degradê.\n- Folha de contato (a cada 3 s + cortes): `scratchpad/v153/folha7_",
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-21T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 150,
@@ -2475,7 +2490,12 @@
    "titulo": "153-chamado-abraao",
    "historia": "153-chamado-abraao",
    "handoff": "# ESTADO-HANDOFF: v154 (153-chamado-abraao, Gn 12,1-9)\n\n## SESSÃO 3: correções da revisão 1 (texto em revisoes/r1/REVISAO-r1.md). CONCLUÍDA, sem commit\n- main.js final: `3a4ebfca196274c356765287d2abf1b9`.\n- Bloqueante 1, o turbante: novo ramo `D.turbantePano` no toon2.js DESTA história.\n  - As voltas do pano cruzam em V na testa. A borda de baixo é ondulada, com traço fino. Não há nó nem disco na frente.\n  - O elenco tem `turbante` e `turbantePano` com a mesma cor (#efe2c4), para a AUDIT continuar medindo o topo e os pixels da peça.\n- Bloqueante 2, o plano 16: a câmera recuou (A_D16R 7,9 → 7,78) e foi centrada (meio + 0,11). Medido: ALTAR1 com 8,2 → 7,5% de margem e PILHA1 com 8,2 → 7,5%.\n  - Nova regra A9 (p_audit153.js, `margemObj`): a caixa projetada das peças visíveis de ALTAR1, ALTAR2, PILHA1 e PILHA2 fica a ≥ 5% de TODAS as bordas.\n  - Casos: altarBorda, altarBordaLimite (4,9%), pilhaBorda e altar2Borda.\n  - A regra nova também pegou o plano 20 (o altar a −0,1…−2,1%). O 20 foi refeito:\n    - câmera de outro ângulo (yaw −24 → −20, contra −5 do 19), mais aberta (A_D20 8,1), e Abrão 0,14 m à direita da última pedra;\n    - altar com 18,3% de margem, Abrão com 33–34% de altura e o corte 19 → 20 sem jump cut.\n- Não bloqueantes feitos:\n  - dipsSintetico exige `[30]`;\n  - Ló entrou no `_foco` do 13v (29–31%);\n  - a luz já está inteira no 1º quadro do 15 (o = ease 38,2–38,5).\n- Não bloqueantes NÃO feitos:\n  - o 2º altar no fundo do 18 (o altar passaria a aparecer em mais um plan",
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-22T15:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 151,
@@ -2487,7 +2507,12 @@
    "titulo": "154-paulo-timoteo",
    "historia": "154-paulo-timoteo",
    "handoff": "# v155 — Paulo e Timóteo (história 154): ESTADO PARA A PRÓXIMA SESSÃO\n\nNada foi commitado.\n\n## ATUALIZAÇÃO (sessão 5, 21/12 ~00:30): REVISÃO 2 (REPROVADO, 1 bloqueante) corrigida — cadeia completa sobre o md5 f51eb935, pronto para a rodada 3\n\n- Texto da revisão: `revisoes/r2/REVISAO.md` (+ recortes do revisor)\n- **main.js md5: `f51eb935a28202a56dc7f091976d3890`** (4231 linhas)\n- Vídeo: `video/v155/151_paulo-e-timoteo_cartoon.mp4` (arquivo md5 03c7846bda3a1ff5191bde017b8d9bdc), render com a trava rc 0, 2120 quadros, 70,667 s / áudio 70,646 s\n- Cadeia (logs `logs/*_f51eb935*`): audit 1/30 0 erros (\"OK\"); decode 0 mensagens, 1080×1920 30/1 2120; testes.sh 141 casos, 0 \"NÃO FALHOU\" (md5 igual início/fim);\n  med155 máx 155,6 (51,17 s), maior variação em 0,5 s 27,1 (63,77–64,07: corte T28→T29); T24→T25 150→125; a chegada da luz 127→156 em ~0,8 s; dips []; ceu 0 faixas cinza, 0 branco estourado, franja maior 428 px\n- Folhas: `logs/folha_3s_f51eb935.jpg`, `logs/folha_cortes_f51eb935.jpg`, `logs/folha_chave_f51eb935.jpg` (legendas nos .txt)\n- O que mudou:\n  - B1 T23/T24: `_alt` de volta a 0,40 nos dois; Timóteo 44–46% (T23) e 48–50% (T24). Câmera T23 5,0→4,85 m (elev. 24); T24 4,9→4,7 m (elev. 22), alvo 0,3 m ao lado e a 0,8 m de altura.\n    O feixe continua (caminho a): mais largo que os ombros, a poça à vista. Recuo do feixe 0,5→0,7 m (no close a L2 \"CONTRALUZ na FRENTE\" pede ≥ 0,05 m atrás na profundidade da câmera; com 0,5 dava 0,026).\n    Descida em dois tempos (62% em 0,16 s, o ",
-   "youtube": null
+   "youtube": {
+    "quando": "2027-02-22T22:00:00.000Z",
+    "estado": "programado",
+    "vezes": 1,
+    "historico": []
+   }
   },
   {
    "audio": 152,
@@ -2562,15 +2587,15 @@
    "mp4": true,
    "estado": "andamento",
    "producao": {
-    "etapa": "correcao",
-    "porcento": 70,
-    "nota": "maestro: reprovado na rodada 3: Pedro some no 10, palma do 10b sobre a túnica de Pedro",
-    "em": "2026-12-21T20:52:55.308Z",
+    "etapa": "revisao",
+    "porcento": 80,
+    "nota": "maestro: revisor r4",
+    "em": "2026-12-21T21:23:06.550Z",
     "marcada": true
    },
    "titulo": null,
    "historia": "158-escolha-doze",
-   "handoff": "# v161 · 158-escolha-doze (Lucas 6,12-16 — a escolha dos Doze) — estado do construtor\n\n## 5º construtor (21/12, correção da revisão r2) — CADEIA FECHADA, pronto para a revisão r3\nEtapa: conferências FEITAS sobre o main.js final (md5 0dd7f8412a5348ae32e3cffede277f0c; montar.py refeito dá o MESMO md5). Nada commitado. Logs em ~/.cache/videos-biblia-chat/v161/c3/*5*.\n- audit 1/30 (c3/audit5.txt): OK, 0 erros (10b: jesus[0.19,0.95] alt 27%; 11: jesus[-0.90,0.34] alt 66–68%). render (c3/render5.txt): 2162 quadros, vídeo 72,07 s / áudio 72,06 s\n  → video/v161/157_escolha-dos-doze-apostolos_cartoon.mp4 md5 b8345800e5c7bfe81ac93b2287ab91d4 (17:34). decode ffmpeg: 0 bytes de erro, exit 0.\n- testes.sh (c3/testes5.txt): 139 casos, 0 \"NÃO FALHOU\", naoCinto6 = 0 (novos: dozeOnze10, dozeVao10Limite).\n- med (c3/med158.mjs → c3/med5.txt): brilho máx 141,4 (66,97 s), maior variação em 0,5 s 19,4 (14,37 s); tools/med.mjs: \"OK: brilho e céu dentro das regras 15/23\". dips: [].\n  ceu: céu medido em 2126 de 2162 (os 36 do 10b não têm céu: câmera alta olhando o morro), faixas cinza 0, FRANJA 0 (maior 564 px em 13,87 s). difs (c3/difs5.txt): 30 cortes nos\n  tempos (21,97: 51,7; 23,17: 59,1), 0 saltos isolados dentro de planos.\n- Sonda do 10b (c3/ferr/sonda10.mjs) em 21,97/22,10/22,40/22,63/22,80/22,90/23,10: 13 cartões visíveis, os 12 com a cabeça medida, menor vão 21,8 px (Mateus/Tomé; limite 10,8),\n  menor altura 10,37% (limite 3%), Jesus 26,6%, 0 erros.\n- Folha de contato: c3/folha5/folha5_0{1..4",
+   "handoff": "# v161 · 158-escolha-doze (Lucas 6,12-16 — a escolha dos Doze) — estado do construtor\n\n## 5º construtor · correção da revisão r3 (21/12) — CADEIA FECHADA, pronto para a revisão r4\nEtapa: conferências FEITAS sobre o main.js final (md5 276e9095d907e7e449269a2cb4b837a1; montar.py refeito dá o MESMO md5; cópia em c3/main6_final.js). Nada commitado. Logs c3/*6*.\n- B1 (10 \"do nada\": Pedro some na borda): o lugar de ESPERA de Pedro saiu da borda. Novo ESPERA_8: Pedro (GX+0,069; 1,350), André (GX−0,698; 0,433), Tiago (GX−2,123; 1,018).\n  O cartão INTEIRO de Pedro (u 60–540, v 129–975) fica em x ≤ −1,08 no 10 (20,30–21,95; a câmera do 10 é a de antes, Jesus 47–48%) e ≤ −1,41 no 11 (que voltou a ser\n  centrado: o desvio de 0,2 m do r2 saiu). c3/ferr/visall.mjs (câmeras reais, c3/ferr/cams3.json): ninguém não desenhado no quadro de 08 a 18.\n- B2 (10b: a palma na barra da túnica de Pedro): a palma agora é ESCOLHE10_8 = ikFora(−1, 100, 480) — erguida na diagonal para a esquerda, na altura do peito, no vão entre Jesus\n  e Pedro, apontada para o grupo; o rosto sobe junto (ergue 0,08·palma). AUDIT nova MV (p_audit158): com _maoVerbo158 (o 10b inteiro, 21,95–23,15) o antebraço (5 pontos) e\n  a palma (raio 70 u) a ≥ 3% da largura do contorno (u 110–490, v 120–990) de QUALQUER outro cartão; casos maoVerboToca (o alvo baixo u 40, v 450: 1,77%) e maoVerboLimite\n  (Pedro trazido até 3,00%). Medido quadro a quadro (c3/ferr/mv10.mjs): menor 6,16% (Pedro, 22,40–22,86); 14,4% no repouso.\n- Para caber ",
    "youtube": null
   },
   {
@@ -2618,7 +2643,7 @@
    },
    "titulo": null,
    "historia": "161-apocalipse7",
-   "handoff": "# v164\n\n## Rodada 2 (construtor, 21/12 17:11) — corrigindo os bloqueantes da rodada 1 do revisor\n- Início: main.js 02a6ee50180068d5e96680fbe60bfb41; backup das partes em ~/.cache/videos-biblia-chat/v164/bak_r2/.\n- A fazer: (1) tirar ceu161b e resolver o corte 12→13; (2) refazer tempos pelo _timestamps.json oficial (corte 21→22 antes de \"se\" ~47,15; ajoelhar 47,40–47,90; amém 49,80; tu 64,74; lavaram 69,52); (3) asas do anjo1 em tom quebrado; (4) plano 20 _grupo cabecas true; (5) variar plano 23; (6) cabeça de luz do anjo sem disco liso.\n- Feito nas partes (marca [v164 r2]):\n  - TEMPOS: partes/tempos_oficiais.py → tempos_161.json = o _timestamps.json OFICIAL; fins que entram em silêncio cortados no começo do silêncio; palavras que o JSON põe dentro de silêncio\n    movidas para a voz ao lado (manda 13,52; na 18,40; de 24,835; no 42,117; quando 4,289; vitória 75,066). keys.js/palavras.json regerados (gerar_keys.py). CITA, ACOES e CORTES no montar.py refeitos.\n  - CORTES novos: 07→08 17,56 · 08→09 19,02 · 12→13 28,18 · 13→14 29,64 · 16→17 36,05 · 18→19 41,72 · 20→21 45,02 · 21→22 47,15 · 27→28 67,64 · 28→29 69,40 · 29→30 71,56.\n  - Constantes (p_pos161): VE02 5,30–5,62; PALMA05 10,45; NAO07 13,75–14,30; SELA09 19,30/19,75; OUVE10 21,20; OLHA12 27,75–28,12; APARECE13 28,30; PALMAS16 35,0; CORO18 38,6–43,35;\n    JOGA22 47,40–47,90; AMEM22 49,50–49,90 e a boca (FALA22) 49,80–53,90; LOUVOR22 50,72; VIRA24T 57,80; TU26 64,40–64,76 (\"tu\" 64,80); VEM28 67,70–69,35; LAVA29 69,55/70,00/70",
+   "handoff": "# v164\n\n## Rodada 3 (construtor, 21/12 ~18:20) — corrigindo os bloqueantes da rodada 2 do revisor\n- Início: main.js 25a284a97648854a9e9f9dfad1d3d691; backup das partes, toon2.js e main.js em ~/.cache/videos-biblia-chat/v164/r3/bak/. Stills de base em r3/base/.\n- A fazer: (1) 22 prostração de verdade (≥2 anciãos + 1 ser, câmera alta 3/4, chão visível, sem pilar cortado); (2) peças soltas no ar 24–28; (3) NUV_ESC no 28;\n  (4) cabeça do anjo ≤20% (largura.py do revisor) sem contorno circular; (5) selo = carimbo (sem sino); (6) corte 08→09 em 19,035; (7) nuvem na orelha no 25; (8) veste de quem lava.\n- ACHADO 1: o CHÃO DE VIDRO do céu não estava na cena — `ch.rotation…; scene.add(ch)` ficou preso no fim do comentário [v164 c2] (p_lugares161). Daí o \"azul liso sem chão\"\n  no 22 e o estrado/nuvens \"soltos no ar\" nos 24–28 (sem horizonte). Corrigido (as instruções voltaram para a linha própria).\n\n## Rodada 2 (construtor, 21/12 17:11) — corrigindo os bloqueantes da rodada 1 do revisor\n- Início: main.js 02a6ee50180068d5e96680fbe60bfb41; backup das partes em ~/.cache/videos-biblia-chat/v164/bak_r2/.\n- A fazer: (1) tirar ceu161b e resolver o corte 12→13; (2) refazer tempos pelo _timestamps.json oficial (corte 21→22 antes de \"se\" ~47,15; ajoelhar 47,40–47,90; amém 49,80; tu 64,74; lavaram 69,52); (3) asas do anjo1 em tom quebrado; (4) plano 20 _grupo cabecas true; (5) variar plano 23; (6) cabeça de luz do anjo sem disco liso.\n- Feito nas partes (marca [v164 r2]):\n  - TEMPOS: partes/tempo",
    "youtube": null
   },
   {
@@ -2999,18 +3024,18 @@
   "porcento": 85.5,
   "inicio": "2026-12-11T01:42:00.041Z",
   "youtube": {
-   "total": 135,
+   "total": 140,
    "publicados": 14,
-   "programados": 121,
+   "programados": 126,
    "removidos": [],
    "proximo": {
     "video": "v23",
     "quando": "2026-12-21T22:00:00.000Z"
    },
-   "ate": "2027-02-19T22:00:00.000Z",
+   "ate": "2027-02-22T22:00:00.000Z",
    "livres": [
     "2027-02-20T15:00:00.000Z",
-    "2027-02-20T22:00:00.000Z"
+    "2027-02-23T15:00:00.000Z"
    ]
   },
   "ritmo": {
@@ -3021,5 +3046,5 @@
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n\n- 21/12: revisão do v154 achou que o turbante branco com nó em disco na frente (toon2.js, `turbante2`) lê como capacete de mineiro com lanterna. Aparece também em vídeos já prontos (ex.: Timóteo no v155, Aspenaz no v156). Pendência para decidir depois: corrigir o desenho e re-renderizar os prontos afetados. Novos vídeos já evitam (BRIEF_COMUM).\n- v153 (Raguel) também usa o turbante com nó em disco — entra no mesmo reparo pendente (21/12).\n\n## Maestro (21/12, 13h40)\n- A fila agora é tocada por `motor/ferramentas/maestro.mjs`, um script deste Mac (launchd, a cada 3 min), sem IA: abre **uma conversa por vídeo** no app e manda \"continue\" quando ela para (limite, erro, fim da resposta). Estado e diário: `~/.cache/videos-biblia-chat/maestro.json` e `maestro.log`.\n- Enquanto a conversa grande \"Retome a produção…\" estiver trabalhando, o maestro não abre nada. Quando ela parar, cada vídeo em andamento ganha a própria conversa (4 por vez).\n- Comandos: `node ferramentas/maestro.mjs --estado | --seco | --parar | --instalar | --retomar`.\n- Os bloqueantes das revisões feitas no terminal estão em `~/.cache/videos-biblia-chat/vN/BLOQUEANTES.md` (v166, v167, v168, v172, v173).\n",
  "fonte": "copia",
- "geradoEm": "2026-12-21T21:11:27.850Z"
+ "geradoEm": "2026-12-21T21:23:07.754Z"
 }
