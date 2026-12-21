@@ -1,0 +1,18 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+09 lo              22.40–23.03 (0.63 s)  ← PLANO CURTO  [altura mín. 25%]
+   1º: lo[-0.83,-0.28] alt 28% abrao[0.15,0.80] alt 33%
+   últ: lo[-0.74,-0.20] alt 28% abrao[0.25,0.89] alt 32%
+   ✗ PLANO CURTO
+10 sarai           23.03–23.93 (0.90 s)  [altura mín. 30%]
+   1º: abrao[-0.03,0.80] alt 43% sarai[-0.83,-0.11] alt 37%
+   últ: abrao[0.05,0.89] alt 43% sarai[-0.76,-0.04] alt 37%
+10b bens           23.93–25.50 (1.57 s)  [altura mín. 25%]
+   1º: sv1[0.09,0.79] alt 36% sv2[-0.82,-0.17] alt 34%
+   últ: sv1[0.21,0.92] alt 36% sv2[-0.70,-0.06] alt 33%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 1

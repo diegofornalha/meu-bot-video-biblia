@@ -1,0 +1,91 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 hara            0.00–2.47 (2.47 s)  [altura mín. 40%]
+   1º: abrao[-0.47,0.47] alt 49%
+   últ: abrao[-0.50,0.50] alt 52%
+02 familia         2.47–5.87 (3.40 s)  [altura mín. 25%]
+   1º: abrao[0.17,0.74] alt 29% sarai[-0.34,0.17] alt 26% lo[-0.88,-0.34] alt 27%
+   últ: abrao[0.18,0.77] alt 30% sarai[-0.36,0.17] alt 27% lo[-0.91,-0.35] alt 28%
+03 chega           5.87–7.97 (2.10 s)  [altura mín. 40%]
+   1º: abrao[-0.61,0.61] alt 63%
+   últ: abrao[-0.65,0.65] alt 67%
+04 sai             7.97–10.23 (2.27 s)  [altura mín. 30%]
+   1º: abrao[-0.40,0.40] alt 41%
+   últ: abrao[-0.42,0.42] alt 43%
+05 mostrar         10.23–12.43 (2.20 s)  [altura mín. 25%]
+   1º: abrao[-0.66,-0.13] alt 28%
+   últ: abrao[-0.69,-0.14] alt 29%
+06 abencoa         12.43–14.90 (2.47 s)  [altura mín. 30%]
+   1º: abrao[-0.39,0.39] alt 40%
+   últ: abrao[-0.41,0.41] alt 42%
+07 pera            14.90–18.07 (3.17 s)  [altura mín. 40%]
+   1º: abrao[-0.73,0.73] alt 76%
+   últ: abrao[-0.76,0.76] alt 79%
+08 parte           18.07–21.93 (3.87 s)  [altura mín. 25%]
+   1º: abrao[-0.95,-0.39] alt 29%
+   últ: abrao[0.37,0.92] alt 29%
+09 lo              21.93–23.03 (1.10 s)  [altura mín. 25%]
+   1º: lo[-0.85,-0.27] alt 30% abrao[0.05,0.71] alt 34%
+   últ: lo[-0.64,-0.09] alt 29% abrao[0.25,0.89] alt 32%
+   ✗ 22.90 ARESTA de casa sobre a cabeça de lo (regra 109; quina x 2203.30, z -3.50, a 1.6% do contorno) | 22.93 ARESTA de casa sobre a cabeça de lo (regra 109; quina x 2203.30, z -3.50, a 1.1% do contorno) | 22.97 ARESTA de casa sobre a cabeça de lo (regra 109; quina x 2203.30, z -3.50, a 0.5% do contorno) | 23.00 ARESTA de casa sobre a cabeça de lo (regra 109; quina x 2203.30, z -3.50, a 0.0% do contorno)
+10 sarai           23.03–23.93 (0.90 s)  [altura mín. 30%]
+   1º: abrao[-0.03,0.80] alt 43% sarai[-0.83,-0.11] alt 37%
+   últ: abrao[0.05,0.89] alt 43% sarai[-0.76,-0.04] alt 37%
+10b bens           23.93–26.17 (2.23 s)  [altura mín. 25%]
+   1º: sv1[-0.06,0.64] alt 36% sv2[-0.82,-0.17] alt 34%
+   últ: sv1[0.12,0.82] alt 36% sv2[-0.65,-0.01] alt 33%
+   ✗ 24.03 MÃO esquerda de sv1 a 2.7% do cabelo/barba DESENHADO (< 3%: regra 199) | 24.60 MÃO esquerda de sv1 a 2.7% do cabelo/barba DESENHADO (< 3%: regra 199) | 24.73 MÃO esquerda de sv1 a 2.7% do cabelo/barba DESENHADO (< 3%: regra 199)
+11 estrada         26.17–28.13 (1.97 s)  [altura mín. 25%]
+   1º: abrao[0.17,0.68] alt 26%
+   últ: abrao[0.28,0.79] alt 26%
+12 carvalho        28.13–31.10 (2.97 s)  [altura mín. 25%]
+   1º: abrao[-0.94,-0.44] alt 26%
+   últ: abrao[-0.44,0.05] alt 26%
+13 cananeus        31.10–33.23 (2.13 s)  [altura mín. 25%]
+   1º: cn1[-0.90,-0.28] alt 32% cn2[0.28,0.93] alt 33% cn3[-0.31,0.31] alt 32%
+   últ: cn1[-0.93,-0.29] alt 33% cn2[0.29,0.96] alt 34% cn3[-0.32,0.32] alt 33%
+13v vazio          33.23–36.53 (3.30 s)  [altura mín. 25%]
+   1º: abrao[-0.82,-0.15] alt 34%
+   últ: abrao[-0.86,-0.16] alt 36%
+14 aparece         36.53–38.53 (2.00 s)  [altura mín. 40%]
+   1º: abrao[-0.61,0.61] alt 63%
+   últ: abrao[-0.65,0.65] alt 67%
+15 dou             38.53–41.30 (2.77 s)  [altura mín. 25%]
+   1º: abrao[-0.34,0.34] alt 35%
+   últ: abrao[-0.35,0.35] alt 36%
+16 altar           41.30–44.20 (2.90 s)  [altura mín. 30%]
+   1º: abrao[-0.86,-0.08] alt 41%
+   últ: abrao[0.14,0.97] alt 43%
+   ✗ 41.30 EXPRESSÃO de abrao salta no corte 15 dou → 16 altar ('alegre' → 'serenoN': regra 81) | 41.30 OLHO DESENHADO de abrao muda no corte 15 dou → 16 altar ('alegre' → 'serenoN': alegre → aberto; pálpebra/sobrancelha saltam: a troca é DENTRO do plano) | 41.60 PEDRA SOLTA: a pedra a 4.1% do meio das mãos de abrao (> 3%) | 41.63 PEDRA SOLTA: a pedra a 3.9% do meio das mãos de abrao (> 3%) | 41.67 PEDRA SOLTA: a pedra a 3.4% do meio das mãos de abrao (> 3%) | 41.87 MÃO NO QUADRIL com o cotovelo para fora: abrao1 (2 quadros) … (+51)
+17 montanhas       44.20–46.73 (2.53 s)  [altura mín. 25%]
+   1º: abrao[0.17,0.68] alt 26%
+   últ: abrao[0.31,0.82] alt 26%
+   ✗ 44.20 EXPRESSÃO de abrao salta no corte 16 altar → 17 montanhas ('alegre' → 'serenoN': regra 81) | 44.20 OLHO DESENHADO de abrao muda no corte 16 altar → 17 montanhas ('alegre' → 'serenoN': alegre → aberto; pálpebra/sobrancelha saltam: a troca é DENTRO do plano)
+18 tenda           46.73–49.13 (2.40 s)  [altura mín. 25%]
+   1º: abrao[-0.66,-0.16] alt 26%
+   últ: abrao[-0.69,-0.17] alt 27%
+   ✗ 46.83 MÃO direita de abrao SALTA 5.3% da largura num quadro (> 5%: regra 2)
+19 outro altar     49.13–50.13 (1.00 s)  [altura mín. 30%]
+   1º: abrao[-0.36,0.42] alt 41%
+   últ: abrao[-0.37,0.43] alt 42%
+   ✗ 49.13 MÃO direita de abrao ERGUIDA cai no corte 18 tenda → 19 outro altar (v 503 → 622) | 49.17 MÃO NO QUADRIL com o cotovelo para fora: abrao-1 (2 quadros) | 49.17 MÃO NO QUADRIL com o cotovelo para fora: abrao1 (2 quadros) | 49.20 MÃO NO QUADRIL com o cotovelo para fora: abrao-1 (3 quadros) | 49.20 MÃO NO QUADRIL com o cotovelo para fora: abrao1 (3 quadros) | 49.23 MÃO NO QUADRIL com o cotovelo para fora: abrao-1 (4 quadros) … (+14)
+20 invoca          50.13–54.43 (4.30 s)  [altura mín. 30%]
+   1º: abrao[-0.47,0.47] alt 49%
+   últ: abrao[-0.50,0.50] alt 51%
+   ✗ 50.13 JUMP CUT de abrao no corte 19 outro altar → 20 invoca (tamanho 15% < 15%, deslocamento 6% < 10%) | 50.60 PUNHOS ALTOS EM W: abrao com as duas mãos altas no peito, cada uma do seu lado, por 4 quadros (> 3) | 50.63 PUNHOS ALTOS EM W: abrao com as duas mãos altas no peito, cada uma do seu lado, por 5 quadros (> 3) | 50.67 PUNHOS ALTOS EM W: abrao com as duas mãos altas no peito, cada uma do seu lado, por 6 quadros (> 3) | 50.70 PUNHOS ALTOS EM W: abrao com as duas mãos altas no peito, cada uma do seu lado, por 7 quadros (> 3) | 50.73 PUNHOS ALTOS EM W: abrao com as duas mãos altas no peito, cada uma do seu lado, por 8 quadros (> 3) … (+84)
+21 neguebe         54.43–57.87 (3.43 s)  [altura mín. 25%]
+   1º: abrao[0.16,0.67] alt 26%
+   últ: abrao[0.36,0.88] alt 26%
+   ✗ 54.43 POSE salta no corte 20 invoca → 21 neguebe: mão direita de abrao anda 91 px (regra 81)
+22 confiando       57.87–61.30 (3.43 s)  [altura mín. 35%]
+   1º: abrao[-0.73,0.42] alt 60%
+   últ: abrao[-0.42,0.72] alt 60%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 178
