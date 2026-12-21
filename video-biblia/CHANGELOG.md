@@ -3,6 +3,13 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.0
+
+- "Em produção agora": cada vídeo em produção ganha uma barra com a etapa e a porcentagem (planos 10%, construindo 25%,
+  auditoria 40%, render 55%, conferências 65%, correção 70%, revisão 80%, aprovado 95%), a nota e há quanto tempo.
+  Quem produz marca com `node video-biblia/serie.mjs etapa vN <etapa> "nota"`; sem marcação, a etapa sai dos arquivos.
+- Numa máquina sem a pasta da série, a cópia do andamento é relida do GitHub sem o atraso do cache (antes, até 5 min).
+
 ## 0.5.0
 
 - O andamento mostra o que já foi para o YouTube: quantos postados no total (publicados e programados), o próximo a

@@ -1,6 +1,6 @@
 {
   "name": "meu-bot-video-biblia",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Vídeo bíblico: histórias em vídeo vertical no estilo Cartoon 3D, presas ao tempo de cada palavra da narração (módulo do meu-bot, também roda pelo terminal).",
   "license": "MIT",
   "private": true,
