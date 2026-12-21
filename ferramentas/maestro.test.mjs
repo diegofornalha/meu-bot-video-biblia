@@ -97,3 +97,16 @@ test('o teto de vagas vale para os "continue": com todas paradas, retoma só at�
   const r3 = decidir({ agora: T, cfg, videos: [v({ v: 'v1', ocupada: true }), v({ v: 'v2', ocupada: true }), v({ v: 'v3', ultimoEnvio: T - MIN }), ...paradas.slice(3)], fila: [] });
   assert.deepEqual(r3.acoes, []);
 });
+
+test('limite liberado: além das que pararam no limite, retoma as que pararam sem o aviso', () => {
+  const cfg = { ...CFG, vagas: 6, maxAcoes: 9 };
+  const vs = [
+    v({ v: 'v166', conv: 'a', ocupada: true, ultimoEnvio: T - 5 * MIN }),
+    v({ v: 'v167', conv: 'b', classe: 'limite' }), v({ v: 'v168', conv: 'c', classe: 'fim' }), v({ v: 'v172', conv: 'd', classe: 'fim' }),
+  ];
+  const r = decidir({ agora: T, cfg, videos: vs, limite: { vistoEm: T - 30 * MIN, ultimaSonda: T - 5 * MIN } });
+  assert.deepEqual(r.acoes.map((a) => `${a.v} ${a.motivo}`), ['v167 o limite liberou', 'v168 parou sem terminar', 'v172 parou sem terminar']);
+  // sem ninguém respondendo, continua valendo: uma sonda só e as outras esperam
+  const r2 = decidir({ agora: T, cfg, videos: vs.slice(1), limite: { vistoEm: T - 30 * MIN, ultimaSonda: T - 5 * MIN } });
+  assert.deepEqual(r2.acoes, []);
+});

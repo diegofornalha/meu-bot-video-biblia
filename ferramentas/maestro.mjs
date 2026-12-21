@@ -9,6 +9,7 @@
 //   node ferramentas/maestro.mjs --instalar roda sozinho a cada 3 min (launchd)
 //   node ferramentas/maestro.mjs --parar    desliga o launchd
 //   node ferramentas/maestro.mjs --retomar  tira a pausa depois de um erro de envio
+//   node ferramentas/maestro.mjs --ja       retoma agora as conversas paradas, até o teto de vagas: dá o limite como acabado e envia mesmo com a janela do app em uso
 //   node ferramentas/maestro.mjs --vagas N  muda quantas conversas de vídeo rodam ao mesmo tempo (1 a 20) e faz uma rodada
 //
 // O endereço e a chave do controle são lidos de ~/.claude.json na hora; nada disso é gravado aqui.
@@ -171,10 +172,14 @@ async function rodada() {
   const st = lerJson(ESTADO, { versao: 1, legado: null, videos: {}, limite: null, adiadoDesde: null, falhasDeEnvio: 0, pausado: false });
   st.videos = st.videos || {};
   if (arg('--retomar')) { st.pausado = false; st.falhasDeEnvio = 0; }
+  // --ja: a pessoa avisou que há conta livre (ou quer a retomada agora): a sonda do limite sai nesta rodada.
+  // Trata o limite como acabado nesta rodada e retoma as paradas até o teto de vagas.
+  const JA = arg('--ja');
+  if (JA) { st.limite = null; log('--ja: retomo agora as conversas paradas (limite dado como acabado)'); }
   // --vagas N: quantas conversas de vídeo ao mesmo tempo (fica gravado; sem isso vale o padrão do maestro-core).
   const iv = process.argv.indexOf('--vagas');
   if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 20) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 20'); process.exit(1); } }
-  const cfg = { ...CFG, vagas: st.vagas || CFG.vagas };
+  const cfg = { ...CFG, vagas: st.vagas || CFG.vagas, ...(JA ? { maxAcoes: 12 } : {}) };
   const gravar = () => { if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1)); } };
 
   let ponte; let lista;
@@ -211,9 +216,13 @@ async function rodada() {
     if (etapas[v] && etapas[v].em !== x.etapaEm) { x.etapaEm = etapas[v].em; x.envios = 0; }
     if (!x.conv || pronto || x.travado) { videos.push({ v, conv: x.conv, pronto, travado: Boolean(x.travado), ocupada: false }); continue; }
     const c = porId.get(x.conv);
+    // O app recusou o último envio ("ainda está respondendo", com a conversa parada: botão de envio preso). Por 30 min ela
+    // conta como parada comum com envio recente: não segura as outras no modo limite e é tentada de novo depois.
+    if (!c.ocupada && x.recusadaEm && agora - x.recusadaEm < 30 * 60e3) { videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: false, classe: 'fim', ultimoEnvio: x.recusadaEm, envios: x.envios || 0 }); continue; }
     let classe = 'fim';
     if (!c.ocupada) {
       try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
+      if (JA && classe === 'limite') classe = 'fim';
     }
     videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0 });
   }
@@ -257,7 +266,7 @@ async function rodada() {
   // A pessoa está na janela do app? Espera um pouco antes de trocar a conversa da frente.
   if (arq || !envios.every(semTela)) try {
     const u = await app('uso');
-    if (u.janelaEmFoco && u.ociosoHaSeg < 90) {
+    if (!JA && u.janelaEmFoco && u.ociosoHaSeg < 90) {
       st.adiadoDesde = st.adiadoDesde || agora;
       if (agora - st.adiadoDesde < CFG.adiarMs) { log(`a janela do app está em uso: adio ${envios.length} envio(s)`); gravar(); return; }
       log('a janela do app segue em uso há 20 min: envio assim mesmo');
@@ -274,17 +283,29 @@ async function rodada() {
   }
 
   for (const a of envios) {
+    let peloTeclado = false;
     try {
       const x = st.videos[a.v] = st.videos[a.v] || {};
       if (a.tipo === 'continuar') {
         await app('nota', { texto: `Maestro dos vídeos: ${a.v} ${a.motivo}; mando "continue" na conversa dele.` }).catch(() => {});
         if (semTela(a)) await app('conversa_enviar', { id: a.conv, texto: msgContinuar(a.v) });
-        else { await app('comando_rodar', { id: `c:${a.conv}` }); await pausa(1500); await app('conversa_enviar', { texto: msgContinuar(a.v) }); }
-        x.ultimoEnvio = Date.now(); x.envios = (x.envios || 0) + 1;
+        else {
+          await app('comando_rodar', { id: `c:${a.conv}` }); await pausa(1500);
+          try { await app('conversa_enviar', { texto: msgContinuar(a.v) }); } catch (e) {
+            // Botão de envio preso em "Parar" (a aba foi fechada no meio de uma resposta e o app não desfaz isso): a conversa está
+            // parada, e Enter na caixa de escrever envia como a pessoa faria. Só com o app dizendo que ela não está ocupada.
+            const k = ((await app('conversas_listar')).conversas || []).find((q) => q.id === a.conv);
+            if (!/ainda está respondendo/.test(e.message) || !k || k.ocupada) throw e;
+            log(`${a.v}: botão de envio preso; mando pelo teclado`); peloTeclado = true;
+            await app('ui_digitar', { seletor: '#input', texto: msgContinuar(a.v), enter: true });
+          }
+        }
+        x.ultimoEnvio = Date.now(); x.envios = (x.envios || 0) + 1; x.recusadaEm = null;
         await pausa(2500);
         const c = ((await app('conversas_listar')).conversas || []).find((k) => k.id === a.conv);
         const r = c && !c.ocupada ? await app('conversa_ler', { id: a.conv, ultimas: 1 }) : null;
         const chegou = Boolean(c && (c.ocupada || ((r.ultimas || [])[0] || {}).texto === msgContinuar(a.v)));
+        if (!chegou && peloTeclado) { await app('ui_digitar', { seletor: '#input', texto: '' }).catch(() => {}); x.ultimoEnvio = null; throw new Error('ainda está respondendo (nem pelo teclado o envio entrou)'); }
         if (!chegou) throw new Error('o envio não apareceu na conversa certa');
         log(`${a.v}: "continue" enviado (${a.motivo})`);
       } else {
@@ -303,6 +324,8 @@ async function rodada() {
       }
       st.falhasDeEnvio = 0;
     } catch (e) {
+      // Recusa do app sem nada enviado: não é envio em conversa errada. Anota, deixa essa de lado por um tempo e segue para a próxima.
+      if (/ainda está respondendo/.test(e.message)) { (st.videos[a.v] = st.videos[a.v] || {}).recusadaEm = Date.now(); log(`${a.v}: o app recusou o envio (diz que a conversa ainda responde, mas ela está parada); tento de novo em 15 min`); continue; }
       st.falhasDeEnvio = (st.falhasDeEnvio || 0) + 1;
       log(`${a.v}: ERRO no envio (${e.message})`);
       if (st.falhasDeEnvio >= 2) { st.pausado = true; notificar('O maestro parou: dois envios seguidos não chegaram à conversa certa. Olhe o app.'); log('pausado: dois erros de envio seguidos'); }

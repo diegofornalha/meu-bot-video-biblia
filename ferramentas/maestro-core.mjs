@@ -65,15 +65,19 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
     const maisAntigo = [...emLimite].sort((a, b) => (a.ultimoEnvio || 0) - (b.ultimoEnvio || 0));
     if (liberou) {
       for (const x of maisAntigo) { if (!cabe() || trabalhando >= teto) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); trabalhando += 1; }
-    } else if (agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
-      const x = maisAntigo[0];
-      acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
-      lim = { ...lim, ultimaSonda: agora };
+      // Há conta atendendo: as que pararam sem erro de limite (o corte veio sem o aviso) seguem pelo caminho normal, abaixo.
+    } else {
+      if (agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
+        const x = maisAntigo[0];
+        acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
+        lim = { ...lim, ultimaSonda: agora };
+      }
+      return { acoes, limite: lim }; // no limite, não abre conversa nova nem insiste nas outras
     }
-    return { acoes, limite: lim }; // no limite, não abre conversa nova nem insiste nas outras
   }
 
   for (const x of parados) {
+    if (acoes.some((a) => a.conv === x.conv)) continue;
     if (agora - (x.ultimoEnvio || 0) < cfg.esperaContinuarMs) continue;
     if ((x.envios || 0) >= cfg.maxEnvios) { acoes.push({ tipo: 'travar', v: x.v, conv: x.conv, motivo: `${x.envios} envios sem progresso` }); continue; }
     if (!cabe() || trabalhando >= teto) continue;
