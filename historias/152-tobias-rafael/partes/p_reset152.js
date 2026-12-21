@@ -1,0 +1,5 @@
+  // [152] os adereços e marcas próprios voltam ao estado de base em TODO quadro (render(t) puro no tempo: regra 198)
+  _peixe152 = null; _cego152 = null; _fel152 = null; _anjo152 = null; _espirito152 = null; _jarro152 = null; _casal152 = null; _brasa152 = null; _cao = null; _luz39 = null;
+  PEIXE.visible = false; RESP.forEach(G => G.visible = false); _ri = 0; CAO.G.visible = false; JARRO.visible = false; TAMPA_J.position.set(0, JARRO_H, 0); BRASEIRO.visible = false; TROUXA.visible = false; FESTAO.visible = false; JANELA152.visible = false; FOLHA152.visible = false; FOLHA152.scale.set(1, 1, 1); TROUXA.scale.set(1, 1, 1); TROUXA.quaternion.identity(); PEDRA152.visible = false; Object.values(PARTES).forEach(m => m.visible = false);
+  RIO_M.material.map.offset.x = 0; MESA_RG.visible = false; PERG.visible = false; MESINHA152.forEach(m => m.visible = false);   // (a mesa do rei e o rolo das histórias antigas não entram aqui)
+  ESCRIV152.forEach(m => m.visible = false);   // (a escrivaninha de 108 no quarto saía CORTADA na borda direita em 24/28/29/31: regra 68)

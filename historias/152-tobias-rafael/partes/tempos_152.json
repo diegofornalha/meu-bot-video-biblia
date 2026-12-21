@@ -1,0 +1,1429 @@
+{
+"timestamps": [
+{
+"word": "o",
+"start": 0.05,
+"end": 0.08
+},
+{
+"word": "tobias",
+"start": 0.08,
+"end": 0.56
+},
+{
+"word": "tá",
+"start": 0.56,
+"end": 0.7
+},
+{
+"word": "de",
+"start": 0.7,
+"end": 0.86
+},
+{
+"word": "boa",
+"start": 0.86,
+"end": 1.11
+},
+{
+"word": "em",
+"start": 1.11,
+"end": 1.25
+},
+{
+"word": "casa,",
+"start": 1.25,
+"end": 1.566
+},
+{
+"word": "só",
+"start": 1.71,
+"end": 1.8
+},
+{
+"word": "que",
+"start": 1.8,
+"end": 2.05
+},
+{
+"word": "o",
+"start": 2.05,
+"end": 2.08
+},
+{
+"word": "pai",
+"start": 2.08,
+"end": 2.29
+},
+{
+"word": "dele,",
+"start": 2.29,
+"end": 2.57
+},
+{
+"word": "o",
+"start": 2.71,
+"end": 2.85
+},
+{
+"word": "tobit,",
+"start": 2.85,
+"end": 3.11
+},
+{
+"word": "tá",
+"start": 3.4,
+"end": 3.49
+},
+{
+"word": "cego",
+"start": 3.49,
+"end": 3.87
+},
+{
+"word": "do",
+"start": 3.87,
+"end": 4.06
+},
+{
+"word": "nada",
+"start": 4.06,
+"end": 4.48
+},
+{
+"word": "depois",
+"start": 4.48,
+"end": 4.8
+},
+{
+"word": "daquele",
+"start": 4.8,
+"end": 5.04
+},
+{
+"word": "acidente",
+"start": 5.04,
+"end": 5.6
+},
+{
+"word": "nojento",
+"start": 5.6,
+"end": 5.96
+},
+{
+"word": "com",
+"start": 5.96,
+"end": 6.15
+},
+{
+"word": "cocô",
+"start": 6.15,
+"end": 6.38
+},
+{
+"word": "de",
+"start": 6.38,
+"end": 6.49
+},
+{
+"word": "passarinho",
+"start": 6.49,
+"end": 7.12
+},
+{
+"word": "e",
+"start": 7.12,
+"end": 7.18
+},
+{
+"word": "fica",
+"start": 7.18,
+"end": 7.43
+},
+{
+"word": "preocupado",
+"start": 7.43,
+"end": 8.05
+},
+{
+"word": "com",
+"start": 8.05,
+"end": 8.22
+},
+{
+"word": "o",
+"start": 8.22,
+"end": 8.29
+},
+{
+"word": "futuro.",
+"start": 8.29,
+"end": 8.66
+},
+{
+"word": "aí",
+"start": 9.034,
+"end": 9.11
+},
+{
+"word": "o",
+"start": 9.11,
+"end": 9.15
+},
+{
+"word": "tobit",
+"start": 9.15,
+"end": 9.52
+},
+{
+"word": "chama",
+"start": 9.52,
+"end": 9.79
+},
+{
+"word": "o",
+"start": 9.79,
+"end": 9.85
+},
+{
+"word": "filho",
+"start": 9.85,
+"end": 10.17
+},
+{
+"word": "e",
+"start": 10.17,
+"end": 10.23
+},
+{
+"word": "manda:",
+"start": 10.23,
+"end": 10.61
+},
+{
+"word": "\"vai",
+"start": 10.67,
+"end": 10.756
+},
+{
+"word": "lá",
+"start": 10.8,
+"end": 10.93
+},
+{
+"word": "em",
+"start": 11.004,
+"end": 11.06
+},
+{
+"word": "rages",
+"start": 11.06,
+"end": 11.45
+},
+{
+"word": "buscar",
+"start": 11.45,
+"end": 11.84
+},
+{
+"word": "a",
+"start": 11.84,
+"end": 11.9
+},
+{
+"word": "prata",
+"start": 11.9,
+"end": 12.19
+},
+{
+"word": "que",
+"start": 12.19,
+"end": 12.41
+},
+{
+"word": "deixei",
+"start": 12.41,
+"end": 12.88
+},
+{
+"word": "com",
+"start": 12.88,
+"end": 13.01
+},
+{
+"word": "o",
+"start": 13.01,
+"end": 13.06
+},
+{
+"word": "gabael\",",
+"start": 13.06,
+"end": 13.612
+},
+{
+"word": "e",
+"start": 14.06,
+"end": 14.14
+},
+{
+"word": "o",
+"start": 14.14,
+"end": 14.22
+},
+{
+"word": "tobias",
+"start": 14.22,
+"end": 14.72
+},
+{
+"word": "fica",
+"start": 14.72,
+"end": 15.045
+},
+{
+"word": "tipo",
+"start": 15.306,
+"end": 15.37
+},
+{
+"word": "\"pera…",
+"start": 15.46,
+"end": 15.657
+},
+{
+"word": "e",
+"start": 16.014,
+"end": 16.044
+},
+{
+"word": "eu",
+"start": 16.03,
+"end": 16.19
+},
+{
+"word": "vou",
+"start": 16.19,
+"end": 16.44
+},
+{
+"word": "com",
+"start": 16.44,
+"end": 16.69
+},
+{
+"word": "quem,",
+"start": 16.69,
+"end": 17.02
+},
+{
+"word": "como",
+"start": 17.32,
+"end": 17.52
+},
+{
+"word": "é",
+"start": 17.52,
+"end": 17.57
+},
+{
+"word": "que",
+"start": 17.57,
+"end": 17.72
+},
+{
+"word": "acha",
+"start": 17.72,
+"end": 17.92
+},
+{
+"word": "o",
+"start": 17.92,
+"end": 17.97
+},
+{
+"word": "caminho?\"",
+"start": 17.97,
+"end": 18.217
+},
+{
+"word": "do",
+"start": 18.56,
+"end": 18.71
+},
+{
+"word": "nada",
+"start": 18.71,
+"end": 18.96
+},
+{
+"word": "aparece",
+"start": 18.96,
+"end": 19.44
+},
+{
+"word": "um",
+"start": 19.44,
+"end": 19.57
+},
+{
+"word": "jovem",
+"start": 19.57,
+"end": 19.9
+},
+{
+"word": "super",
+"start": 19.9,
+"end": 20.29
+},
+{
+"word": "normal,",
+"start": 20.29,
+"end": 20.65
+},
+{
+"word": "dizendo",
+"start": 20.65,
+"end": 21.102
+},
+{
+"word": "\"eu",
+"start": 21.323,
+"end": 21.41
+},
+{
+"word": "sou",
+"start": 21.41,
+"end": 21.52
+},
+{
+"word": "azarias,",
+"start": 21.52,
+"end": 22.11
+},
+{
+"word": "filho",
+"start": 22.11,
+"end": 22.45
+},
+{
+"word": "de",
+"start": 22.45,
+"end": 22.58
+},
+{
+"word": "ananias,",
+"start": 22.58,
+"end": 23.04
+},
+{
+"word": "eu",
+"start": 23.32,
+"end": 23.4
+},
+{
+"word": "sei",
+"start": 23.4,
+"end": 23.52
+},
+{
+"word": "o",
+"start": 23.52,
+"end": 23.6
+},
+{
+"word": "caminho\",",
+"start": 23.6,
+"end": 24.057
+},
+{
+"word": "e",
+"start": 24.52,
+"end": 24.57
+},
+{
+"word": "ninguém",
+"start": 24.57,
+"end": 24.98
+},
+{
+"word": "percebe",
+"start": 24.98,
+"end": 25.38
+},
+{
+"word": "que",
+"start": 25.38,
+"end": 25.55
+},
+{
+"word": "é",
+"start": 25.55,
+"end": 25.65
+},
+{
+"word": "o",
+"start": 25.65,
+"end": 25.68
+},
+{
+"word": "rafael,",
+"start": 25.67,
+"end": 26.0
+},
+{
+"word": "anjo",
+"start": 26.22,
+"end": 26.33
+},
+{
+"word": "mesmo,",
+"start": 26.33,
+"end": 26.62
+},
+{
+"word": "e",
+"start": 26.73,
+"end": 26.79
+},
+{
+"word": "ele",
+"start": 26.79,
+"end": 26.892
+},
+{
+"word": "vai",
+"start": 27.064,
+"end": 27.11
+},
+{
+"word": "junto",
+"start": 27.11,
+"end": 27.41
+},
+{
+"word": "até",
+"start": 27.41,
+"end": 27.58
+},
+{
+"word": "com",
+"start": 27.58,
+"end": 27.75
+},
+{
+"word": "o",
+"start": 27.75,
+"end": 27.92
+},
+{
+"word": "cachorro",
+"start": 27.92,
+"end": 28.44
+},
+{
+"word": "da",
+"start": 28.44,
+"end": 28.52
+},
+{
+"word": "família.",
+"start": 28.52,
+"end": 29.054
+},
+{
+"word": "no",
+"start": 29.85,
+"end": 29.96
+},
+{
+"word": "rio",
+"start": 29.96,
+"end": 30.15
+},
+{
+"word": "tigre,",
+"start": 30.15,
+"end": 30.5
+},
+{
+"word": "um",
+"start": 30.64,
+"end": 30.78
+},
+{
+"word": "peixe",
+"start": 30.78,
+"end": 31.13
+},
+{
+"word": "enorme",
+"start": 31.13,
+"end": 31.58
+},
+{
+"word": "tenta",
+"start": 31.58,
+"end": 31.91
+},
+{
+"word": "pegar",
+"start": 31.91,
+"end": 32.27
+},
+{
+"word": "o",
+"start": 32.27,
+"end": 32.34
+},
+{
+"word": "tobias,",
+"start": 32.34,
+"end": 32.76
+},
+{
+"word": "e",
+"start": 32.961,
+"end": 32.991
+},
+{
+"word": "o",
+"start": 32.98,
+"end": 33.04
+},
+{
+"word": "rafael",
+"start": 33.04,
+"end": 33.48
+},
+{
+"word": "já",
+"start": 33.48,
+"end": 33.62
+},
+{
+"word": "corta:",
+"start": 33.62,
+"end": 33.96
+},
+{
+"word": "\"agarra",
+"start": 34.214,
+"end": 34.52
+},
+{
+"word": "e",
+"start": 34.52,
+"end": 34.7
+},
+{
+"word": "puxa",
+"start": 34.7,
+"end": 35.06
+},
+{
+"word": "pra",
+"start": 35.06,
+"end": 35.31
+},
+{
+"word": "margem\",",
+"start": 35.31,
+"end": 35.704
+},
+{
+"word": "aí",
+"start": 36.06,
+"end": 36.21
+},
+{
+"word": "ele",
+"start": 36.21,
+"end": 36.34
+},
+{
+"word": "ainda",
+"start": 36.34,
+"end": 36.62
+},
+{
+"word": "orienta",
+"start": 36.62,
+"end": 37.01
+},
+{
+"word": "a",
+"start": 37.01,
+"end": 37.06
+},
+{
+"word": "separar",
+"start": 37.06,
+"end": 37.45
+},
+{
+"word": "coração,",
+"start": 37.45,
+"end": 37.85
+},
+{
+"word": "fígado",
+"start": 37.98,
+"end": 38.33
+},
+{
+"word": "e",
+"start": 38.33,
+"end": 38.36
+},
+{
+"word": "fel",
+"start": 38.33,
+"end": 38.6
+},
+{
+"word": "porque",
+"start": 38.6,
+"end": 38.94
+},
+{
+"word": "isso",
+"start": 38.94,
+"end": 39.16
+},
+{
+"word": "vai",
+"start": 39.16,
+"end": 39.46
+},
+{
+"word": "servir",
+"start": 39.46,
+"end": 39.67
+},
+{
+"word": "pra",
+"start": 39.67,
+"end": 39.96
+},
+{
+"word": "curar",
+"start": 39.96,
+"end": 40.34
+},
+{
+"word": "e",
+"start": 40.34,
+"end": 40.41
+},
+{
+"word": "expulsar",
+"start": 40.41,
+"end": 41.02
+},
+{
+"word": "espírito.",
+"start": 41.02,
+"end": 41.617
+},
+{
+"word": "no",
+"start": 41.92,
+"end": 42.08
+},
+{
+"word": "meio",
+"start": 42.08,
+"end": 42.25
+},
+{
+"word": "da",
+"start": 42.25,
+"end": 42.36
+},
+{
+"word": "estrada",
+"start": 42.36,
+"end": 42.74
+},
+{
+"word": "o",
+"start": 42.85,
+"end": 42.9
+},
+{
+"word": "rafael",
+"start": 42.9,
+"end": 43.22
+},
+{
+"word": "solta:",
+"start": 43.22,
+"end": 43.621
+},
+{
+"word": "\"quando",
+"start": 43.809,
+"end": 44.07
+},
+{
+"word": "chegar",
+"start": 44.07,
+"end": 44.42
+},
+{
+"word": "na",
+"start": 44.42,
+"end": 44.53
+},
+{
+"word": "casa",
+"start": 44.53,
+"end": 44.76
+},
+{
+"word": "do",
+"start": 44.76,
+"end": 44.87
+},
+{
+"word": "raguel,",
+"start": 44.87,
+"end": 45.199
+},
+{
+"word": "pede",
+"start": 45.37,
+"end": 45.54
+},
+{
+"word": "a",
+"start": 45.54,
+"end": 45.68
+},
+{
+"word": "sara",
+"start": 45.68,
+"end": 45.82
+},
+{
+"word": "em",
+"start": 45.82,
+"end": 45.93
+},
+{
+"word": "casamento\",",
+"start": 45.93,
+"end": 46.45
+},
+{
+"word": "e",
+"start": 46.72,
+"end": 46.78
+},
+{
+"word": "o",
+"start": 46.821,
+"end": 46.88
+},
+{
+"word": "tobias",
+"start": 46.88,
+"end": 47.28
+},
+{
+"word": "trava:",
+"start": 47.28,
+"end": 47.57
+},
+{
+"word": "\"como",
+"start": 47.63,
+"end": 47.715
+},
+{
+"word": "assim,",
+"start": 47.916,
+"end": 48.21
+},
+{
+"word": "se",
+"start": 48.43,
+"end": 48.5
+},
+{
+"word": "sete",
+"start": 48.5,
+"end": 48.77
+},
+{
+"word": "caras",
+"start": 48.77,
+"end": 49.07
+},
+{
+"word": "já",
+"start": 49.07,
+"end": 49.2
+},
+{
+"word": "morreram",
+"start": 49.2,
+"end": 49.73
+},
+{
+"word": "na",
+"start": 49.73,
+"end": 49.91
+},
+{
+"word": "noite",
+"start": 49.91,
+"end": 50.19
+},
+{
+"word": "de",
+"start": 50.19,
+"end": 50.32
+},
+{
+"word": "núpcias?\",",
+"start": 50.32,
+"end": 50.78
+},
+{
+"word": "e",
+"start": 51.36,
+"end": 51.43
+},
+{
+"word": "o",
+"start": 51.432,
+"end": 51.52
+},
+{
+"word": "rafael:",
+"start": 51.52,
+"end": 51.96
+},
+{
+"word": "\"queima",
+"start": 52.267,
+"end": 52.51
+},
+{
+"word": "o",
+"start": 52.51,
+"end": 52.56
+},
+{
+"word": "coração",
+"start": 52.56,
+"end": 53.09
+},
+{
+"word": "e",
+"start": 53.09,
+"end": 53.17
+},
+{
+"word": "o",
+"start": 53.17,
+"end": 53.28
+},
+{
+"word": "fígado,",
+"start": 53.28,
+"end": 53.68
+},
+{
+"word": "a",
+"start": 53.884,
+"end": 53.914
+},
+{
+"word": "fumaça",
+"start": 53.9,
+"end": 54.35
+},
+{
+"word": "espanta",
+"start": 54.35,
+"end": 54.88
+},
+{
+"word": "o",
+"start": 54.88,
+"end": 54.95
+},
+{
+"word": "asmodeu\".",
+"start": 54.95,
+"end": 55.417
+},
+{
+"word": "chega",
+"start": 55.92,
+"end": 56.23
+},
+{
+"word": "lá,",
+"start": 56.23,
+"end": 56.36
+},
+{
+"word": "o",
+"start": 56.48,
+"end": 56.54
+},
+{
+"word": "raguel",
+"start": 56.54,
+"end": 56.92
+},
+{
+"word": "reconhece",
+"start": 56.92,
+"end": 57.54
+},
+{
+"word": "o",
+"start": 57.54,
+"end": 57.65
+},
+{
+"word": "parentesco,",
+"start": 57.65,
+"end": 58.069
+},
+{
+"word": "hesita",
+"start": 58.28,
+"end": 58.77
+},
+{
+"word": "mas",
+"start": 58.78,
+"end": 58.97
+},
+{
+"word": "aceita,",
+"start": 58.97,
+"end": 59.35
+},
+{
+"word": "o",
+"start": 59.73,
+"end": 59.76
+},
+{
+"word": "tobias",
+"start": 59.765,
+"end": 60.24
+},
+{
+"word": "faz",
+"start": 60.24,
+"end": 60.38
+},
+{
+"word": "o",
+"start": 60.38,
+"end": 60.45
+},
+{
+"word": "combinado,",
+"start": 60.45,
+"end": 61.08
+},
+{
+"word": "o",
+"start": 61.246,
+"end": 61.41
+},
+{
+"word": "espírito",
+"start": 61.41,
+"end": 61.85
+},
+{
+"word": "foge",
+"start": 61.85,
+"end": 62.13
+},
+{
+"word": "e",
+"start": 62.13,
+"end": 62.2
+},
+{
+"word": "o",
+"start": 62.2,
+"end": 62.27
+},
+{
+"word": "rafael",
+"start": 62.27,
+"end": 62.69
+},
+{
+"word": "vai",
+"start": 62.69,
+"end": 62.9
+},
+{
+"word": "lá",
+"start": 62.9,
+"end": 63.08
+},
+{
+"word": "e",
+"start": 63.08,
+"end": 63.11
+},
+{
+"word": "prende",
+"start": 63.11,
+"end": 63.53
+},
+{
+"word": "ele",
+"start": 63.53,
+"end": 63.74
+},
+{
+"word": "no",
+"start": 63.74,
+"end": 63.88
+},
+{
+"word": "egito,",
+"start": 63.88,
+"end": 64.23
+},
+{
+"word": "enquanto",
+"start": 64.538,
+"end": 65.15
+},
+{
+"word": "tobias",
+"start": 65.15,
+"end": 65.65
+},
+{
+"word": "e",
+"start": 65.65,
+"end": 65.73
+},
+{
+"word": "sara",
+"start": 65.73,
+"end": 66.19
+},
+{
+"word": "oram",
+"start": 66.19,
+"end": 66.4
+},
+{
+"word": "juntinhos",
+"start": 66.4,
+"end": 67.14
+},
+{
+"word": "naquela",
+"start": 67.14,
+"end": 67.429
+},
+{
+"word": "noite.",
+"start": 67.71,
+"end": 68.16
+},
+{
+"word": "depois",
+"start": 68.44,
+"end": 68.79
+},
+{
+"word": "tem",
+"start": 68.79,
+"end": 69.0
+},
+{
+"word": "festa,",
+"start": 69.0,
+"end": 69.198
+},
+{
+"word": "o",
+"start": 69.44,
+"end": 69.5
+},
+{
+"word": "rafael",
+"start": 69.5,
+"end": 69.85
+},
+{
+"word": "corre",
+"start": 69.85,
+"end": 70.14
+},
+{
+"word": "em",
+"start": 70.14,
+"end": 70.26
+},
+{
+"word": "rages",
+"start": 70.26,
+"end": 70.61
+},
+{
+"word": "buscar",
+"start": 70.61,
+"end": 70.94
+},
+{
+"word": "o",
+"start": 70.94,
+"end": 71.17
+},
+{
+"word": "dinheiro,",
+"start": 71.17,
+"end": 71.49
+},
+{
+"word": "eles",
+"start": 71.778,
+"end": 71.99
+},
+{
+"word": "voltam,",
+"start": 71.99,
+"end": 72.39
+},
+{
+"word": "o",
+"start": 72.52,
+"end": 72.55
+},
+{
+"word": "tobias",
+"start": 72.652,
+"end": 72.98
+},
+{
+"word": "passa",
+"start": 72.98,
+"end": 73.38
+},
+{
+"word": "o",
+"start": 73.38,
+"end": 73.43
+},
+{
+"word": "fel",
+"start": 73.43,
+"end": 73.57
+},
+{
+"word": "nos",
+"start": 73.57,
+"end": 73.77
+},
+{
+"word": "olhos",
+"start": 73.77,
+"end": 74.11
+},
+{
+"word": "do",
+"start": 74.11,
+"end": 74.24
+},
+{
+"word": "pai",
+"start": 74.24,
+"end": 74.44
+},
+{
+"word": "e",
+"start": 74.44,
+"end": 74.56
+},
+{
+"word": "o",
+"start": 74.56,
+"end": 74.59
+},
+{
+"word": "tobit",
+"start": 74.57,
+"end": 74.91
+},
+{
+"word": "volta",
+"start": 74.91,
+"end": 75.23
+},
+{
+"word": "a",
+"start": 75.23,
+"end": 75.29
+},
+{
+"word": "enxergar,",
+"start": 75.29,
+"end": 75.81
+},
+{
+"word": "e",
+"start": 76.263,
+"end": 76.293
+},
+{
+"word": "aí",
+"start": 76.28,
+"end": 76.44
+},
+{
+"word": "o",
+"start": 76.44,
+"end": 76.52
+},
+{
+"word": "rafael",
+"start": 76.52,
+"end": 77.02
+},
+{
+"word": "revela",
+"start": 77.02,
+"end": 77.509
+},
+{
+"word": "\"eu",
+"start": 77.842,
+"end": 77.91
+},
+{
+"word": "sou",
+"start": 77.91,
+"end": 78.01
+},
+{
+"word": "rafael,",
+"start": 78.01,
+"end": 78.51
+},
+{
+"word": "enviado",
+"start": 78.947,
+"end": 79.25
+},
+{
+"word": "por",
+"start": 79.25,
+"end": 79.6
+},
+{
+"word": "Deus\"",
+"start": 79.6,
+"end": 79.83
+},
+{
+"word": "e",
+"start": 80.31,
+"end": 80.34
+},
+{
+"word": "simplesmente",
+"start": 80.34,
+"end": 81.41
+},
+{
+"word": "some.",
+"start": 81.41,
+"end": 81.71
+},
+{
+"word": "fica",
+"start": 82.087,
+"end": 82.22
+},
+{
+"word": "aquele",
+"start": 82.22,
+"end": 82.57
+},
+{
+"word": "silêncio",
+"start": 82.57,
+"end": 83.02
+},
+{
+"word": "de",
+"start": 83.02,
+"end": 83.15
+},
+{
+"word": "quem",
+"start": 83.15,
+"end": 83.36
+},
+{
+"word": "percebe",
+"start": 83.36,
+"end": 83.78
+},
+{
+"word": "que",
+"start": 83.78,
+"end": 83.93
+},
+{
+"word": "foi",
+"start": 83.93,
+"end": 84.1
+},
+{
+"word": "cuidado",
+"start": 84.1,
+"end": 84.51
+},
+{
+"word": "o",
+"start": 84.51,
+"end": 84.56
+},
+{
+"word": "tempo",
+"start": 84.56,
+"end": 84.85
+},
+{
+"word": "todo",
+"start": 84.85,
+"end": 85.08
+},
+{
+"word": "sem",
+"start": 85.08,
+"end": 85.25
+},
+{
+"word": "nem",
+"start": 85.25,
+"end": 85.42
+},
+{
+"word": "notar.",
+"start": 85.42,
+"end": 85.7
+}
+]
+}
