@@ -2582,7 +2582,7 @@
    },
    "titulo": null,
    "historia": "158-escolha-doze",
-   "handoff": "# v161 · 158-escolha-doze (Lucas 6,12-16 — a escolha dos Doze) — estado do construtor\n\n## 3º construtor (21/12, correção da revisão r1) — EM ANDAMENTO\nEtapa: correções feitas nas partes (montar.py → main.js); faltam a cadeia inteira (audit 1/30, render, decode, testes, med/dips/ceu, folha). Nada commitado. Trabalho em ~/.cache/videos-biblia-chat/v161/c3/ (cópia das partes de antes em c3/bak).\n- B2 (pose num quadro no passo): p_render158 `passoR(t, a, b, f, ph, lean)` — a amplitude da passada (sin(walk) = e·sin), o balanço e a inclinação de quem sobe saem de 0 e voltam a 0 com rampa suave (min(0,25 s, metade do trecho)); TODOS os passos (01, 02, 03, 08, 12, 17, 19–23 via chamado(), 29). AUDIT nova PS (p_audit158): passada ≤ 9 px/quadro, balanço ≤ 6 px, inclinação ≤ 1,5°; casos passoSemRampa, passoLimite (9,01), bobLimite (6,01), leanSalta, leanLimite (1,51).\n- B3 (galera enorme no 01): 12 figurantes (MUITOS) seguindo Jesus, câmera fixa nova CAM01_8 (3,6 m, 9,1° p/ baixo), arranjo achado por busca (ferr/g01b.mjs) contra as regras de cabeça (R6), mão na cabeça (H3), rosto coberto, meio escondido (E), borda, 60%; o 02 com a MESMA câmera de antes (o homem no quadro, o resto inteiro fora). Sem os cartões das parábolas (servo/pai/f1/f2 ligam a moldura).\n- B1 (os doze contáveis no 26): plano 26 refeito — câmera ao longo da crista (GX+28 → −x), os DOZE (3 na frente + 9 atrás, cada cabeça separada) e 9 da galera a 32–40 m, céu no alto. AUDIT nova DZ: os doze visíveis, cabeça inteira, a",
+   "handoff": "# v161 · 158-escolha-doze (Lucas 6,12-16 — a escolha dos Doze) — estado do construtor\n\n## 4º construtor (21/12, fim da cadeia da correção r1) — EM ANDAMENTO\nEtapa: conferências sobre o main.js final (md5 6875e4feb355fd3ecdfd114e5273e1cc; montar.py refeito numa cópia dá o MESMO md5: partes = main.js). Nada commitado. Scratch: ~/.cache/videos-biblia-chat/v161/c3/.\n- audit 1/30 (c3/audit.txt, 15:02–15:03, depois do main.js de 15:01:33): OK, 0 erros. render (c3/render.txt): 2162 quadros, vídeo 72,07 s / áudio 72,06 s → video/v161 (md5 ef8fc3a4d8ba8e51cb9a781bfb7ab78d, 15:07). testes.sh (c3/testes.txt, 15:07–15:10): 0 \"NÃO FALHOU\", naoCinto6 = 0.\n- decode ffmpeg: 0 bytes de erro (exit 0). dips: []. ceu: 2162/2162 com céu medido, faixas cinza 0, branco estourado 0, FRANJA 0 de 2162 (maior 564 px em 13,87 s). med (c3/med158.mjs, cópia ajustada a 72 s): brilho máx 141,4 (66,97 s), maior variação em 0,5 s 19,4 (14,37 s). difs: 29 cortes nos tempos, 0 saltos isolados dentro de planos.\n- Folha de contato: c3/folha/folha_parte_a{a,b,c,d}.jpg (a cada 3 s + os dois lados de cada corte; quadros em c3/folha/q/).\n\n## 3º construtor (21/12, correção da revisão r1) — EM ANDAMENTO\nEtapa: correções feitas nas partes (montar.py → main.js); faltam a cadeia inteira (audit 1/30, render, decode, testes, med/dips/ceu, folha). Nada commitado. Trabalho em ~/.cache/videos-biblia-chat/v161/c3/ (cópia das partes de antes em c3/bak).\n- B2 (pose num quadro no passo): p_render158 `passoR(t, a, b, f, ph, lean)` ",
    "youtube": null
   },
   {
@@ -2680,15 +2680,9 @@
    "video": "v168",
    "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-4-13-18",
    "mp4": true,
-   "estado": "andamento",
-   "producao": {
-    "etapa": "aprovado",
-    "porcento": 95,
-    "nota": "maestro: aprovado na rodada 3",
-    "em": "2026-12-21T18:21:02.099Z",
-    "marcada": true
-   },
-   "titulo": null,
+   "estado": "pronto",
+   "producao": null,
+   "titulo": "1 Tessalonicenses 4 (os mortos ressuscitam) aprovado na rodada 3",
    "historia": "167-1tessalonicenses4",
    "handoff": "# v168 (1 Ts 4,13-18): estado do construtor — r3 (depois da revisão r2 REPROVADO), cadeia completa\n\n## r3: correção do bloqueante da r2 (plano 16, a cabeça do avô no catre encostava na da filha)\n- **Posições do 16:** a filha (cartão, de pé atrás da padiola) foi de x RX + 0,50 (r2) para RX + 0,75, z −0,35 (25 cm para o lado dos PÉS da padiola; PAD16 = (RX, −0,243, 0) e a câmera não mudaram). Feito no fim da r2 pelo construtor anterior (partes/p_pos.js, 07:44), sem render; conferido e renderizado na r3.\n- **Vão medido durante TODO o sentar (41,30–44,26 s, quadro a quadro):** elipse R6C mínimo 36,0 px = 3,33% da largura (43,37 s em diante, sentado; deitado ≈ 388 px). Vão REAL entre os pixels desenhados (máscara de cada um = o que muda quando ele é escondido; cabeça do avô = os pixels dele dentro de 1,35× a elipse): mínimo 26,8 px = 2,48% (do contorno da cabeça do avô ao cabelo/ombro da filha). No mp4 final, quadro 1317 (43,90 s), linha y 900: tinta do avô até x ≈ 658, fundo claro (lum ~195–214) de x 662 a 694, tinta da filha a partir de x ≈ 698.\n- **Mãos (regra 185):** mão da filha a ≥ 77,4 px (7,2%) da cabeça do avô; mãos do avô a ≥ 253,6 px da cabeça da filha.\n- **AUDIT:** R6C (a cabeça desenhada no catre na R6: vão ≥ 1% até qualquer cartão visível, todo quadro) — do fim da r2. **R6M (nova, r3):** a regra 185 com a cabeça do catre nos dois sentidos (mão de qualquer cartão a ≥ 3% da cabeça do avô; mão do avô no catre a ≥ 3% da cabeça de qualquer cartão; pontos de mão iguais aos",
    "youtube": null
@@ -2990,11 +2984,11 @@
  ],
  "resumo": {
   "total": 186,
-  "prontos": 54,
-  "andamento": 13,
+  "prontos": 55,
+  "andamento": 12,
   "comVideo": 99,
   "fila": 20,
-  "ultimoPronto": "v167",
+  "ultimoPronto": "v168",
   "buracos": [
    "v141",
    "v157",
@@ -3007,8 +3001,8 @@
    "v164",
    "v166"
   ],
-  "feitos": 153,
-  "porcento": 82.3,
+  "feitos": 154,
+  "porcento": 82.8,
   "inicio": "2026-12-11T01:42:00.041Z",
   "youtube": {
    "total": 135,
@@ -3026,12 +3020,12 @@
    ]
   },
   "ritmo": {
-   "ultimos7": 54,
-   "porDia": 7.7,
+   "ultimos7": 55,
+   "porDia": 7.9,
    "diasParaAcabar": 5
   }
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n\n- 21/12: revisão do v154 achou que o turbante branco com nó em disco na frente (toon2.js, `turbante2`) lê como capacete de mineiro com lanterna. Aparece também em vídeos já prontos (ex.: Timóteo no v155, Aspenaz no v156). Pendência para decidir depois: corrigir o desenho e re-renderizar os prontos afetados. Novos vídeos já evitam (BRIEF_COMUM).\n- v153 (Raguel) também usa o turbante com nó em disco — entra no mesmo reparo pendente (21/12).\n\n## Maestro (21/12, 13h40)\n- A fila agora é tocada por `motor/ferramentas/maestro.mjs`, um script deste Mac (launchd, a cada 3 min), sem IA: abre **uma conversa por vídeo** no app e manda \"continue\" quando ela para (limite, erro, fim da resposta). Estado e diário: `~/.cache/videos-biblia-chat/maestro.json` e `maestro.log`.\n- Enquanto a conversa grande \"Retome a produção…\" estiver trabalhando, o maestro não abre nada. Quando ela parar, cada vídeo em andamento ganha a própria conversa (4 por vez).\n- Comandos: `node ferramentas/maestro.mjs --estado | --seco | --parar | --instalar | --retomar`.\n- Os bloqueantes das revisões feitas no terminal estão em `~/.cache/videos-biblia-chat/vN/BLOQUEANTES.md` (v166, v167, v168, v172, v173).\n",
  "fonte": "copia",
- "geradoEm": "2026-12-21T18:21:02.255Z"
+ "geradoEm": "2026-12-21T18:21:26.598Z"
 }
