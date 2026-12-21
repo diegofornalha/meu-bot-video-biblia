@@ -14,7 +14,32 @@ export const CFG = {
   respiroMs: 3 * 60e3,     // depois de um envio, tempo para a conversa aparecer como ocupada
   maxEnvios: 6,            // "continue" seguidos sem progresso antes de desistir do vídeo
   adiarMs: 20 * 60e3,      // quanto espera a pessoa largar a janela do app
+  // Freio por folga medida (ver folga): acima disso o maestro não abre conversa nova.
+  appMemPct: 80,           // memória do usuário do app, em % do teto de aperto dele
+  appPressaoPct: 10,       // % do tempo que os processos do app esperaram por memória (10 s)
+  macMemLivrePct: 10,      // memória livre deste computador, mínimo
+  macCpuOciosoPct: 8,      // processador ocioso deste computador, mínimo
 };
+
+/**
+ * Há folga para mais uma conversa? m: {app: {mb, apertoMb, pressao} | null | undefined, mac: {cpuOcioso, memLivre}}.
+ * app undefined: a máquina do app não é medida (não foi configurada). app null: foi pedida a medida e ela não respondeu.
+ * Devolve null (há folga) ou {motivo, grave}. grave: a memória do app apertou, e aí nem "continue" sai, porque
+ * retomar conversa parada gasta a mesma memória que abrir uma nova.
+ */
+export function folga(m, cfg = CFG) {
+  const { app, mac } = m || {};
+  if (app === null) return { motivo: 'a máquina do app não respondeu à medida', grave: false };
+  if (app) {
+    if (app.apertoMb > 0 && app.mb >= app.apertoMb * cfg.appMemPct / 100) return { motivo: `memória do app em ${app.mb} de ${app.apertoMb} MB`, grave: true };
+    if (app.pressao >= cfg.appPressaoPct) return { motivo: `o app espera por memória ${app.pressao}% do tempo`, grave: true };
+  }
+  if (mac) {
+    if (Number.isFinite(mac.memLivre) && mac.memLivre < cfg.macMemLivrePct) return { motivo: `este computador com ${mac.memLivre}% de memória livre`, grave: false };
+    if (Number.isFinite(mac.cpuOcioso) && mac.cpuOcioso < cfg.macCpuOciosoPct) return { motivo: `este computador com ${mac.cpuOcioso}% de processador ocioso`, grave: false };
+  }
+  return null;
+}
 
 /** Como a conversa parou, pela última mensagem ({de, texto}) ou null. */
 export function classificar(ultima) {
@@ -42,11 +67,12 @@ export function ordenarFila(candidatos, etapas) {
  * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios}] (os que o maestro acompanha)
  * fila:   [vN] sem conversa, já em ordem
  * limite: {vistoEm, ultimaSonda} | null
+ * freio:  null | {motivo, grave} (de folga): sem folga não abre conversa nova; se grave, também não manda "continue"
  * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo}], limite}
  */
-export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null }) {
+export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null, freio = null }) {
   const acoes = [];
-  const cabe = () => acoes.filter((a) => a.tipo !== 'travar').length < cfg.maxAcoes;
+  const cabe = () => !(freio && freio.grave) && acoes.filter((a) => a.tipo !== 'travar').length < cfg.maxAcoes;
   const ativos = videos.filter((x) => x.conv && !x.pronto && !x.travado);
   const parados = ativos.filter((x) => !x.ocupada && agora - (x.ultimoEnvio || 0) >= cfg.respiroMs);
   const emLimite = parados.filter((x) => x.classe === 'limite' || x.classe === 'falhou');
@@ -67,7 +93,7 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
       for (const x of maisAntigo) { if (!cabe() || trabalhando >= teto) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); trabalhando += 1; }
       // Há conta atendendo: as que pararam sem erro de limite (o corte veio sem o aviso) seguem pelo caminho normal, abaixo.
     } else {
-      if (agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
+      if (!(freio && freio.grave) && agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
         const x = maisAntigo[0];
         acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
         lim = { ...lim, ultimaSonda: agora };
@@ -85,6 +111,6 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
   }
 
   const vagas = teto - ativos.length;
-  if (vagas > 0 && trabalhando < teto && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
+  if (!freio && vagas > 0 && trabalhando < teto && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
   return { acoes, limite: lim };
 }

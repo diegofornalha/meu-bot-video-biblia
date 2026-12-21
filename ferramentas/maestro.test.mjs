@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, ordenarFila } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, ordenarFila } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -109,4 +109,32 @@ test('limite liberado: além das que pararam no limite, retoma as que pararam se
   // sem ninguém respondendo, continua valendo: uma sonda só e as outras esperam
   const r2 = decidir({ agora: T, cfg, videos: vs.slice(1), limite: { vistoEm: T - 30 * MIN, ultimaSonda: T - 5 * MIN } });
   assert.deepEqual(r2.acoes, []);
+});
+
+test('folga: memória do app, espera por memória, este computador e medida sem resposta', () => {
+  const mac = { cpuOcioso: 50, memLivre: 40 };
+  assert.equal(folga({ app: { mb: 4000, apertoMb: 9216, pressao: 0 }, mac }), null);
+  assert.equal(folga({ app: undefined, mac }), null); // máquina do app não configurada: não freia
+  assert.deepEqual(folga({ app: null, mac }), { motivo: 'a máquina do app não respondeu à medida', grave: false });
+  assert.equal(folga({ app: { mb: 7373, apertoMb: 9216, pressao: 0 }, mac }).grave, true); // 80% do teto de aperto
+  assert.equal(folga({ app: { mb: 7372, apertoMb: 9216, pressao: 0 }, mac }), null);
+  assert.equal(folga({ app: { mb: 1000, apertoMb: 9216, pressao: 10 }, mac }).grave, true);
+  assert.equal(folga({ app: { mb: 9000, apertoMb: 0, pressao: 0 }, mac }), null); // sem teto (memory.high = max)
+  assert.equal(folga({ app: undefined, mac: { cpuOcioso: 50, memLivre: 9 } }).grave, false);
+  assert.equal(folga({ app: undefined, mac: { cpuOcioso: 7, memLivre: 40 } }).grave, false);
+  assert.equal(folga({ app: undefined, mac: { cpuOcioso: NaN, memLivre: NaN } }), null); // medida ilegível não freia
+});
+
+test('sem folga: não abre conversa nova, mas manda "continue"; com a memória do app apertada, nem isso', () => {
+  const videos = [v({ v: 'v168', conv: 'c1' })];
+  const leve = decidir({ agora: T, videos, fila: ['v177'], freio: { motivo: 'x', grave: false } });
+  assert.deepEqual(leve.acoes.map((a) => [a.tipo, a.v]), [['continuar', 'v168']]);
+  const grave = decidir({ agora: T, videos, fila: ['v177'], freio: { motivo: 'x', grave: true } });
+  assert.deepEqual(grave.acoes, []);
+  // No limite, a sonda também espera a memória.
+  const lim = decidir({ agora: T, videos: [v({ classe: 'limite' })], freio: { motivo: 'x', grave: true } });
+  assert.deepEqual(lim.acoes, []);
+  // E o teto de envios sem progresso continua travando o vídeo.
+  const preso = decidir({ agora: T, videos: [v({ envios: CFG.maxEnvios })], freio: { motivo: 'x', grave: true } });
+  assert.deepEqual(preso.acoes.map((a) => a.tipo), ['travar']);
 });

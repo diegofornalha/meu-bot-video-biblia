@@ -11,14 +11,19 @@
 //   node ferramentas/maestro.mjs --retomar  tira a pausa depois de um erro de envio
 //   node ferramentas/maestro.mjs --ja       retoma agora as conversas paradas, até o teto de vagas: dá o limite como acabado e envia mesmo com a janela do app em uso
 //   node ferramentas/maestro.mjs --vagas N  muda quantas conversas de vídeo rodam ao mesmo tempo (1 a 20) e faz uma rodada
+//   node ferramentas/maestro.mjs --maquina NOME  mede a memória da máquina do app por `ssh NOME` (o atalho do ~/.ssh/config; "nenhuma" desliga)
+//   node ferramentas/maestro.mjs --metricas resumo das medidas por número de conversas trabalhando
+//
+// A cada rodada ele mede a memória do usuário do app (na máquina dele) e o processador e a memória deste computador, grava a
+// medida em ~/.cache/videos-biblia-chat/metricas.csv e só abre conversa nova havendo folga (ver folga no maestro-core).
 //
 // O endereço e a chave do controle são lidos de ~/.claude.json na hora; nada disso é gravado aqui.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CFG, classificar, decidir, ordenarFila } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, ordenarFila } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -27,6 +32,7 @@ const CACHE = path.join(os.homedir(), '.cache', 'videos-biblia-chat');
 const ESTADO = path.join(CACHE, 'maestro.json');
 const LOG = path.join(CACHE, 'maestro.log');
 const TRAVA = path.join(CACHE, 'maestro.lock');
+const METRICAS = path.join(CACHE, 'metricas.csv');
 const MCP = process.env.MAESTRO_MCP || 'meu-bot-compartilhado-staging';
 const ROTULO = 'com.videos-biblia.maestro';
 const PLIST = path.join(os.homedir(), 'Library', 'LaunchAgents', `${ROTULO}.plist`);
@@ -43,6 +49,45 @@ function log(msg) {
 function notificar(texto) {
   if (SECO) return;
   try { execFileSync('osascript', ['-e', `display notification ${JSON.stringify(texto)} with title "Maestro dos vídeos"`], { stdio: 'ignore' }); } catch (_) { /* sem notificação */ }
+}
+
+/* ---------- medidas ---------- */
+const sai = (cmd, args, ms) => new Promise((r) => execFile(cmd, args, { timeout: ms, encoding: 'utf8' }, (e, o) => r(e ? '' : String(o))));
+// Memória do usuário do app, lida do cgroup dele na máquina dele. Só leitura. null: não respondeu.
+async function medirApp(maquina) {
+  const remoto = 's=/sys/fs/cgroup/user.slice/user-$(id -u).slice; echo "$(cat $s/memory.current) $(cat $s/memory.high) $(sed -n "s/^some avg10=\\([0-9]*\\).*/\\1/p" $s/memory.pressure) $(pgrep -u $(id -u) -fc "claude -p")"';
+  const o = (await sai('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', maquina, remoto], 25000)).trim().split(/\s+/);
+  if (o.length < 4 || !/^\d+$/.test(o[0])) return null;
+  const mb = (x) => Math.round(Number(x) / 1048576);
+  return { mb: mb(o[0]), apertoMb: /^\d+$/.test(o[1]) ? mb(o[1]) : 0, pressao: Number(o[2]) || 0, processos: Number(o[3]) || 0 };
+}
+async function medirMac() {
+  const [t, m] = await Promise.all([sai('top', ['-l', '2', '-n', '0', '-s', '1'], 15000), sai('memory_pressure', [], 15000)]);
+  const oc = [...t.matchAll(/([\d.]+)% idle/g)].pop();
+  const li = /free percentage:\s*(\d+)%/.exec(m);
+  return { cpuOcioso: oc ? Math.round(Number(oc[1])) : NaN, memLivre: li ? Number(li[1]) : NaN, carga: Number(os.loadavg()[0].toFixed(1)) };
+}
+const COLUNAS = ['hora', 'vagas', 'trabalhando', 'paradas', 'prontos', 'app_mb', 'app_aperto_mb', 'app_pressao', 'app_processos', 'mac_cpu_ocioso', 'mac_mem_livre', 'mac_carga', 'freio'];
+function gravarMedida(l) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  if (!fs.existsSync(METRICAS)) fs.writeFileSync(METRICAS, COLUNAS.join(',') + '\n');
+  fs.appendFileSync(METRICAS, COLUNAS.map((c) => (l[c] === undefined || l[c] === null || Number.isNaN(l[c]) ? '' : String(l[c]).replace(/,/g, ';'))).join(',') + '\n');
+}
+// Resumo das medidas: uma linha por número de conversas trabalhando.
+function metricas() {
+  let linhas = []; try { linhas = fs.readFileSync(METRICAS, 'utf8').trim().split('\n').slice(1).map((x) => { const c = x.split(','); return Object.fromEntries(COLUNAS.map((k, i) => [k, c[i]])); }); } catch (_) { /* sem medidas */ }
+  if (linhas.length === 0) { console.log('ainda não há medidas (o maestro grava uma por rodada).'); return; }
+  const num = (l, k) => (l[k] === '' || l[k] === undefined ? NaN : Number(l[k]));
+  const media = (v) => { const u = v.filter(Number.isFinite); return u.length ? u.reduce((a, b) => a + b, 0) / u.length : NaN; };
+  const f = (x, d = 0) => (Number.isFinite(x) ? x.toFixed(d) : '-');
+  const grupos = new Map();
+  for (const l of linhas) { const k = num(l, 'trabalhando'); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(l); }
+  console.log(`medidas: ${linhas.length}, de ${linhas[0].hora} a ${linhas[linhas.length - 1].hora}`);
+  console.log('conversas  medidas  app MB (média/máx)  MB por conversa  teto MB  espera mem.  Mac ocioso (média/mín)  Mac mem. livre (mín)  freios');
+  for (const k of [...grupos.keys()].sort((a, b) => a - b)) {
+    const g = grupos.get(k); const mbs = g.map((l) => num(l, 'app_mb')); const oc = g.map((l) => num(l, 'mac_cpu_ocioso')).filter(Number.isFinite); const li = g.map((l) => num(l, 'mac_mem_livre')).filter(Number.isFinite);
+    console.log([String(k).padStart(9), String(g.length).padStart(8), `${f(media(mbs))}/${f(Math.max(...mbs.filter(Number.isFinite)))}`.padStart(19), f(k > 0 ? media(mbs) / k : NaN).padStart(16), f(media(g.map((l) => num(l, 'app_aperto_mb')))).padStart(8), `${f(media(g.map((l) => num(l, 'app_pressao'))), 1)}%`.padStart(12), `${f(media(oc))}%/${f(Math.min(...oc))}%`.padStart(23), `${f(Math.min(...li))}%`.padStart(21), String(g.filter((l) => l.freio).length).padStart(7)].join(' '));
+  }
 }
 
 /* ---------- controle do app ---------- */
@@ -179,6 +224,8 @@ async function rodada() {
   // --vagas N: quantas conversas de vídeo ao mesmo tempo (fica gravado; sem isso vale o padrão do maestro-core).
   const iv = process.argv.indexOf('--vagas');
   if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 20) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 20'); process.exit(1); } }
+  const im = process.argv.indexOf('--maquina');
+  if (im >= 0) { const n = process.argv[im + 1]; if (!n || !/^[\w.@-]+$/.test(n)) { console.log('--maquina pede o atalho de ssh da máquina do app (ou "nenhuma")'); process.exit(1); } st.maquina = n === 'nenhuma' ? null : n; log(st.maquina ? 'a máquina do app passa a ser medida a cada rodada' : 'a máquina do app deixa de ser medida'); }
   const cfg = { ...CFG, vagas: st.vagas || CFG.vagas, ...(JA ? { maxAcoes: 12 } : {}) };
   const gravar = () => { if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1)); } };
 
@@ -232,7 +279,17 @@ async function rodada() {
   const candidatos = Object.keys(aud).filter((v) => !feitos.has(v) && !comConversa.has(v) && !(st.videos[v] && st.videos[v].travado) && (etapas[v] || !temMp4(v)));
   const fila = ordenarFila(candidatos, etapas);
 
-  const { acoes, limite } = decidir({ agora, cfg, legadoAtivo, videos, fila, limite: st.limite });
+  // Folga das duas máquinas: sem ela não se abre conversa nova (e, com a memória do app apertada, nem "continue").
+  const [mApp, mMac] = await Promise.all([st.maquina ? medirApp(st.maquina) : undefined, medirMac()]);
+  const freio = folga({ app: mApp, mac: mMac }, cfg);
+  const { acoes, limite } = decidir({ agora, cfg, legadoAtivo, videos, fila, limite: st.limite, freio });
+  const conta = (f) => videos.filter(f).length;
+  if (!SECO && !arg('--estado')) {
+    gravarMedida({ hora: new Date(agora).toISOString(), vagas: cfg.vagas, trabalhando: conta((x) => x.ocupada), paradas: conta((x) => x.conv && !x.ocupada && !x.pronto && !x.travado), prontos: feitos.size, app_mb: mApp && mApp.mb, app_aperto_mb: mApp && mApp.apertoMb, app_pressao: mApp && mApp.pressao, app_processos: mApp && mApp.processos, mac_cpu_ocioso: mMac.cpuOcioso, mac_mem_livre: mMac.memLivre, mac_carga: mMac.carga, freio: freio ? freio.motivo : '' });
+    // O freio entra no diário quando liga, quando muda de motivo e quando solta.
+    const chave = freio ? freio.motivo.replace(/\d+/g, '#') : null;
+    if (chave !== (st.freio || null)) { log(freio ? `sem folga: ${freio.motivo}; não abro conversa nova${freio.grave ? ' nem mando "continue"' : ''}` : 'voltou a folga: volto a abrir conversa nova'); st.freio = chave; }
+  }
   st.limite = limite;
   st.ultimaRodada = new Date(agora).toISOString();
   // Uma linha de resumo por hora no diário, para se ver que ele está vivo.
@@ -246,6 +303,7 @@ async function rodada() {
     console.log(`conversa antiga: ${st.legado ? (legadoAtivo ? 'trabalhando' : 'encerrada') : 'não há'} · limite: ${limite ? 'sim' : 'não'} · pausado: ${st.pausado ? 'sim' : 'não'} · vagas: ${cfg.vagas}`);
     for (const x of videos) console.log(`  ${x.v}  ${x.pronto ? 'pronto' : x.travado ? 'travado' : !x.conv ? 'sem conversa' : x.ocupada ? 'trabalhando' : `parado (${x.classe})`}  ${x.conv || ''}`);
     console.log(`fila (${fila.length}): ${fila.slice(0, 12).join(' ')}${fila.length > 12 ? ' …' : ''}`);
+    console.log(`medida: app ${mApp ? `${mApp.mb} de ${mApp.apertoMb} MB, espera por memória ${mApp.pressao}%, ${mApp.processos} processo(s)` : mApp === null ? 'não respondeu' : 'não medido (--maquina)'} · este computador ${mMac.cpuOcioso}% de processador ocioso, ${mMac.memLivre}% de memória livre · folga: ${freio ? `não (${freio.motivo})` : 'sim'}`);
     console.log(`ações: ${acoes.length === 0 ? 'nenhuma' : acoes.map((a) => `${a.tipo} ${a.v} (${a.motivo})`).join('; ')}`);
     if (arg('--estado')) return;
   }
@@ -337,6 +395,7 @@ async function rodada() {
 
 if (arg('--instalar')) instalar();
 else if (arg('--parar')) parar();
+else if (arg('--metricas')) metricas();
 else if (arg('--mensagem')) { // mostra a mensagem inicial de um vídeo, sem enviar
   const v = process.argv[process.argv.indexOf('--mensagem') + 1];
   const st = lerJson(ESTADO, { videos: {} });
