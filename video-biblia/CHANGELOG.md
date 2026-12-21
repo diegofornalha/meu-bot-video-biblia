@@ -3,6 +3,14 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.4
+
+- O "Andamento da série" ganhou o botão **Atualizar**, ao lado do título, que busca os dados na hora. Ao lado dele
+  aparece de quando são os dados e a que horas a página conferiu pela última vez. Antes, uma marcação nova (um vídeo
+  programado no YouTube, um vídeo pronto) podia levar alguns minutos para aparecer e não havia como saber se a tela
+  estava em dia.
+- Sozinha, a página passa a buscar a cópia publicada a cada 30 segundos (era 1 minuto).
+
 ## 0.6.3
 
 - No tema claro, a página do Estúdio também usa as cores do app: fundo cinza-claro, cartões brancos, texto quase

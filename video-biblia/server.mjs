@@ -115,16 +115,17 @@ const estado = () => ({ versao: VERSAO, dados: DADOS, entregas: E.ENTREGAS, ferr
   projetos: E.todos().map(({ sessao, ...p }) => ({ ...p, log: (p.log || []).slice(-12), ocupado: E.ocupado(p.id), proximo: E.proximoPasso(p)?.tipo || null })) });
 
 // o andamento da série: da pasta SERIE_DIR, se existe nesta máquina; senão, da cópia publicada no repositório
-// (serie/andamento.json, opção SERIE_URL ou a URL tirada do origem.json do módulo). Relido no máximo a cada 10 s (cópia: 60 s).
+// (serie/andamento.json, opção SERIE_URL ou a URL tirada do origem.json do módulo). Relido no máximo a cada 10 s (cópia: 30 s).
+// `agora` (o botão "Atualizar" da página) busca a cópia na hora, com um endereço novo para não cair na cópia guardada pelo caminho; no máximo 1 vez a cada 5 s.
 let serieCache = { em: 0, chave: null, valor: null };
 const origemRepo = () => { try { return JSON.parse(fs.readFileSync(path.join(AQUI, '..', 'origem.json'), 'utf8')).url; } catch { return null; } };
-async function serie() {
+async function serie(agora = false) {
   const dir = String(opcao('SERIE_DIR', '~/Desktop/vídeos')), url = String(opcao('SERIE_URL', '') || urlDaCopia(origemRepo()) || ''), chave = `${dir}|${url}`;
   const local = lerSerie(dir);
   if (local.ok || !url) return local.ok ? local : { ...local, erro: `${local.erro}, e não sei a URL da cópia (opção SERIE_URL)` };
-  if (serieCache.valor && serieCache.chave === chave && Date.now() - serieCache.em < 60000) return serieCache.valor;
+  if (serieCache.valor && serieCache.chave === chave && Date.now() - serieCache.em < (agora ? 5000 : 30000)) return serieCache.valor;
   try {
-    const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}`, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } });
+    const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${agora ? Date.now() : Math.floor(Date.now() / 30000)}`, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } });
     if (!r.ok) throw new Error(`a cópia respondeu ${r.status}`);
     const j = await r.json(); if (!j || !Array.isArray(j.itens) || !j.resumo) throw new Error('a cópia não tem o formato esperado');
     serieCache = { em: Date.now(), chave, valor: { ...j, ok: true, fonte: 'copia', url } };
@@ -177,7 +178,7 @@ export const servidor = http.createServer(async (req, res) => {
   try {
     if (rota === '/api/saude') return json(res, 200, { ok: true, versao: VERSAO });
     if (rota === '/api/estado') return json(res, 200, estado());
-    if (rota === '/api/serie') return json(res, 200, await serie());
+    if (rota === '/api/serie') return json(res, 200, await serie(u.searchParams.get('agora') === '1'));
     if (rota === '/api/projeto/novo' && req.method === 'POST') { const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
     const m = /^\/api\/projeto\/([\w-]+)(?:\/(audio|tempos|comecar|planos|outros-planos|aprovar|ajustar|continuar|refazer|parar))?$/.exec(rota);
     if (m && idOk(m[1])) {

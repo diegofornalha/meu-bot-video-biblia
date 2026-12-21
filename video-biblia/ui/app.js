@@ -79,10 +79,16 @@ const ETAPAS_P = { planos: 'planos', construindo: 'construindo', auditoria: 'aud
 const haQuanto = iso => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? `há ${m} min` : m < 2880 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
 const quando = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 let serieAssin = '';
-async function atualizarSerie() {
-  let s; try { s = await api('/api/serie'); } catch (err) { $('#serie').replaceChildren(el('h2', {}, 'Andamento da série'), el('p', { class: 'erro' }, err.message)); return; }
+// o botão "Atualizar" e a hora dos dados ficam ao lado do título e sobrevivem às atualizações
+const hora = d => new Date(d).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const serieHora = el('span', { class: 'sutil' }, '');
+const serieBotao = el('button', { class: 'leve', title: 'Busca os dados da série agora, sem esperar a próxima atualização', on: { click: async () => { serieBotao.disabled = true; serieBotao.textContent = 'Atualizando…'; try { await atualizarSerie(true); } finally { serieBotao.disabled = false; serieBotao.textContent = 'Atualizar'; } } } }, 'Atualizar');
+async function atualizarSerie(agora = false) {
+  const topo = () => el('div', { class: 'serie-topo' }, el('h2', {}, 'Andamento da série'), serieBotao, serieHora);
+  let s; try { s = await api(agora === true ? '/api/serie?agora=1' : '/api/serie'); } catch (err) { serieAssin = ''; serieHora.textContent = ''; $('#serie').replaceChildren(topo(), el('p', { class: 'erro' }, err.message)); return; }
+  serieHora.textContent = s.ok ? `${s.fonte === 'copia' && s.geradoEm ? `dados das ${hora(s.geradoEm)} · ` : ''}conferido às ${hora(Date.now())}` : '';
   const a = JSON.stringify(s); if (a === serieAssin) return; serieAssin = a;
-  const h = el('h2', {}, 'Andamento da série');
+  const h = topo();
   if (!s.ok) return $('#serie').replaceChildren(h, el('p', { class: 'sutil' }, `${s.erro}. Mude a pasta em “Pasta da série” nas opções do módulo.`));
   const r = s.resumo, aberto = $('#serie details[open]') ? new Set([...document.querySelectorAll('#serie details[open]')].map(d => d.dataset.k)) : new Set();
   const det = (k, resumo, ...corpo) => { const d = el('details', { open: aberto.has(k) }, el('summary', {}, resumo), ...corpo); d.dataset.k = k; return d; };
