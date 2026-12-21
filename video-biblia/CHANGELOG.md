@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.3
+
+- No tema claro, a página do Estúdio também usa as cores do app: fundo cinza-claro, cartões brancos, texto quase
+  preto, botões e links azuis, verde para "pronto", amarelo para "em andamento" e vermelho para erro. Antes o claro era
+  bege, roxo e dourado. Com isso a página acompanha o app nos dois temas.
+
 ## 0.6.2
 
 - No tema escuro, a página do Estúdio usa as mesmas cores do app: fundo e cartões cinza-azulados, texto claro, botões

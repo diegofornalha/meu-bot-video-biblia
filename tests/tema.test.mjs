@@ -50,3 +50,10 @@ test('o escuro usa as cores do tema escuro do app (tokens.css do meu-bot)', () =
   const escuro = vars(mEscuro[1]);
   for (const [k, v] of Object.entries(app)) assert.equal(escuro[k], v, `${k} no escuro`);
 });
+
+test('o claro usa as cores do tema claro do app (tokens.css do meu-bot)', () => {
+  // Os mesmos valores do app. Ficam de fora --sutil, --ok, --aviso e --borda-campo: um tom mais escuros, pelo contraste AA.
+  const app = { '--fundo': '#f5f6f8', '--cartao': '#ffffff', '--campo': '#ffffff', '--tinta': '#1c1f23', '--linha': '#dfe3e8', '--acao': '#2f6fed', '--sobre-acao': '#ffffff', '--link': '#2f6fed', '--erro': '#c62828', '--perigo': '#c62828', '--titulo': '#1c1f23', '--leve': '#dfe3e8', '--ouro': '#e8b400' };
+  const claro = vars(mClaro[1]);
+  for (const [k, v] of Object.entries(app)) assert.equal(claro[k], v, `${k} no claro`);
+});
