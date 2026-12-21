@@ -487,6 +487,10 @@
   "quando": "2027-02-09T22:00:00.000Z",
   "estado": "programado"
  },
+ "v138": {
+  "quando": "2027-02-18T22:00:00.000Z",
+  "estado": "programado"
+ },
  "v139": {
   "quando": "2027-02-11T15:00:00.000Z",
   "estado": "programado"
@@ -525,6 +529,10 @@
  },
  "v149": {
   "quando": "2027-02-16T22:00:00.000Z",
+  "estado": "programado"
+ },
+ "v151": {
+  "quando": "2027-02-19T15:00:00.000Z",
   "estado": "programado"
  }
 }
