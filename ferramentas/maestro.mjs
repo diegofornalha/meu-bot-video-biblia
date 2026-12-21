@@ -113,7 +113,7 @@ const lerJson = (p, padrao) => { try { return JSON.parse(fs.readFileSync(p, 'utf
 /* ---------- mensagens ---------- */
 const REGRAS = [
   'Como trabalhar: um ajudante CONSTRUTOR e depois um REVISOR independente (nunca o mesmo), repassando os bloqueantes numerados até o APROVADO.',
-  'Não encerre a resposta enquanto houver ajudante trabalhando: neste app eles morrem quando a resposta termina. O ajudante atualiza o ESTADO-HANDOFF.md a cada etapa.',
+  'Chame cada ajudante em PRIMEIRO plano (ferramenta Agent com `run_in_background: false`) e espere o relatório dele dentro da mesma resposta. Nesta conversa não vale o trecho da habilidade que manda lançar "em segundo plano": ajudante em segundo plano é cortado 10 minutos depois que a resposta termina, e o vídeo fica parado. Nunca termine a resposta com "fico aguardando o relatório". O ajudante atualiza o ESTADO-HANDOFF.md a cada etapa.',
   'Marque as etapas com `sh ferramentas/pronto.sh etapa vN <etapa> "maestro"` (de dentro do motor).',
   'No APROVADO: `pronto.sh checar`, olhe a folha e `pronto.sh commit`. Não precisa me perguntar.',
   'Trabalhe só neste vídeo: não toque em outros números nem em outras pastas de história. O render é um por vez (a trava cuida).',
@@ -136,7 +136,7 @@ function msgInicial(v, info, etapa, audio) {
   for (const r of REGRAS) l.push(`- ${r}`);
   return l.join('\n');
 }
-const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) e siga até o \`pronto.sh commit\`. Não encerre a resposta com ajudante trabalhando.`;
+const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) em PRIMEIRO plano (Agent com \`run_in_background: false\`) e siga até o \`pronto.sh commit\`. Não termine a resposta esperando ajudante em segundo plano: ele é cortado 10 minutos depois que a resposta termina. Se retomar um ajudante antigo com SendMessage, fique na mesma resposta até ele reportar.`;
 
 /* ---------- launchd ---------- */
 function instalar() {
