@@ -66,6 +66,26 @@ async function app(nome, argumentos = {}) {
   try { return JSON.parse(texto); } catch (_) { return texto; }
 }
 
+/**
+ * O app já manda mensagem a uma conversa pelo id, sem trazê-la para a frente (meu-bot #799)? Lido da própria lista de
+ * ferramentas do controle: num app de antes o `id` seria ignorado e a mensagem cairia na conversa da frente.
+ */
+let ENVIA_POR_ID = null;
+async function enviaPorId() {
+  if (ENVIA_POR_ID !== null) return ENVIA_POR_ID;
+  try {
+    SRV = SRV || servidor();
+    const r = await fetch(SRV.url, {
+      method: 'POST', signal: AbortSignal.timeout(30000),
+      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(SRV.headers || {}) },
+      body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method: 'tools/list', params: {} }),
+    });
+    const f = ((await r.json()).result.tools || []).find((t) => t.name === 'conversa_enviar');
+    ENVIA_POR_ID = Boolean(f && f.inputSchema && f.inputSchema.properties && f.inputSchema.properties.id);
+  } catch (_) { ENVIA_POR_ID = false; }
+  return ENVIA_POR_ID;
+}
+
 /* ---------- a série neste computador ---------- */
 function prontos() {
   try {
@@ -226,8 +246,11 @@ async function rodada() {
   if (envios.length === 0 && !arq) { gravar(); return; }
   if (st.pausado && envios.length > 0) { log('pausado depois de erro de envio: rode com --retomar depois de olhar o app'); gravar(); return; }
 
+  // "Continue" numa conversa aberta vai pelo id, sem mexer na tela (quando o app já sabe): aí não há o que adiar.
+  const porIdOk = await enviaPorId();
+  const semTela = (a) => a.tipo === 'continuar' && porIdOk && porId.has(a.conv) && porId.get(a.conv).aberta;
   // A pessoa está na janela do app? Espera um pouco antes de trocar a conversa da frente.
-  try {
+  if (arq || !envios.every(semTela)) try {
     const u = await app('uso');
     if (u.janelaEmFoco && u.ociosoHaSeg < 90) {
       st.adiadoDesde = st.adiadoDesde || agora;
@@ -250,8 +273,8 @@ async function rodada() {
       const x = st.videos[a.v] = st.videos[a.v] || {};
       if (a.tipo === 'continuar') {
         await app('nota', { texto: `Maestro dos vídeos: ${a.v} ${a.motivo}; mando "continue" na conversa dele.` }).catch(() => {});
-        await app('comando_rodar', { id: `c:${a.conv}` }); await pausa(1500);
-        await app('conversa_enviar', { texto: msgContinuar(a.v) });
+        if (semTela(a)) await app('conversa_enviar', { id: a.conv, texto: msgContinuar(a.v) });
+        else { await app('comando_rodar', { id: `c:${a.conv}` }); await pausa(1500); await app('conversa_enviar', { texto: msgContinuar(a.v) }); }
         x.ultimoEnvio = Date.now(); x.envios = (x.envios || 0) + 1;
         await pausa(2500);
         const c = ((await app('conversas_listar')).conversas || []).find((k) => k.id === a.conv);
