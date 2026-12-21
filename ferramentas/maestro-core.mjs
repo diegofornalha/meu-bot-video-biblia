@@ -50,6 +50,10 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
   const ativos = videos.filter((x) => x.conv && !x.pronto && !x.travado);
   const parados = ativos.filter((x) => !x.ocupada && agora - (x.ultimoEnvio || 0) >= cfg.respiroMs);
   const emLimite = parados.filter((x) => x.classe === 'limite' || x.classe === 'falhou');
+  // Quantas respondem agora (ou acabaram de receber envio). O teto de vagas vale também para os "continue": a máquina do app
+  // tem memória contada, e retomar todas de uma vez (depois de um reinício) a faz travar.
+  let trabalhando = ativos.filter((x) => x.ocupada || agora - (x.ultimoEnvio || 0) < cfg.respiroMs).length;
+  const teto = legadoAtivo ? cfg.vagasComLegado : cfg.vagas;
 
   let lim = limite;
   if (emLimite.length === 0) lim = null;
@@ -60,7 +64,7 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
     const liberou = ativos.some((x) => x.ocupada && (x.ultimoEnvio || 0) >= lim.vistoEm);
     const maisAntigo = [...emLimite].sort((a, b) => (a.ultimoEnvio || 0) - (b.ultimoEnvio || 0));
     if (liberou) {
-      for (const x of maisAntigo) { if (!cabe()) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); }
+      for (const x of maisAntigo) { if (!cabe() || trabalhando >= teto) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); trabalhando += 1; }
     } else if (agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
       const x = maisAntigo[0];
       acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
@@ -72,11 +76,11 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
   for (const x of parados) {
     if (agora - (x.ultimoEnvio || 0) < cfg.esperaContinuarMs) continue;
     if ((x.envios || 0) >= cfg.maxEnvios) { acoes.push({ tipo: 'travar', v: x.v, conv: x.conv, motivo: `${x.envios} envios sem progresso` }); continue; }
-    if (!cabe()) continue;
-    acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: x.classe === 'erro' ? 'parou com erro' : 'parou sem terminar' });
+    if (!cabe() || trabalhando >= teto) continue;
+    acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: x.classe === 'erro' ? 'parou com erro' : 'parou sem terminar' }); trabalhando += 1;
   }
 
-  const vagas = (legadoAtivo ? cfg.vagasComLegado : cfg.vagas) - ativos.length;
-  if (vagas > 0 && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
+  const vagas = teto - ativos.length;
+  if (vagas > 0 && trabalhando < teto && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
   return { acoes, limite: lim };
 }

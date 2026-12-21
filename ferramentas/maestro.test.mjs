@@ -84,3 +84,16 @@ test('ordem da fila: perto do fim primeiro, novos depois, repetidos por último'
   const etapas = { v169: { etapa: 'planos' }, v168: { etapa: 'correcao' }, v159: { etapa: 'revisao' } };
   assert.deepEqual(ordenarFila(['v171', 'v180', 'v169', 'v177', 'v168', 'v159'], etapas), ['v159', 'v168', 'v169', 'v177', 'v180', 'v171']);
 });
+
+test('o teto de vagas vale para os "continue": com todas paradas, retoma só até o teto', () => {
+  const cfg = { ...CFG, vagas: 3, maxAcoes: 9 };
+  const paradas = ['v1', 'v2', 'v3', 'v4', 'v5'].map((n, i) => v({ v: n, conv: `c${i}` }));
+  const r = decidir({ agora: T, cfg, videos: paradas, fila: ['v9'] });
+  assert.deepEqual(r.acoes.map((a) => `${a.tipo} ${a.v}`), ['continuar v1', 'continuar v2', 'continuar v3']);
+  // duas já respondem: sobra uma vaga, e nada de conversa nova
+  const r2 = decidir({ agora: T, cfg, videos: [v({ v: 'v1', ocupada: true }), v({ v: 'v2', ocupada: true }), ...paradas.slice(2)], fila: ['v9'] });
+  assert.deepEqual(r2.acoes.map((a) => `${a.tipo} ${a.v}`), ['continuar v3']);
+  // a que acabou de receber envio conta como trabalhando, mesmo sem aparecer ocupada ainda
+  const r3 = decidir({ agora: T, cfg, videos: [v({ v: 'v1', ocupada: true }), v({ v: 'v2', ocupada: true }), v({ v: 'v3', ultimoEnvio: T - MIN }), ...paradas.slice(3)], fila: [] });
+  assert.deepEqual(r3.acoes, []);
+});
