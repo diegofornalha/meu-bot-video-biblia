@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/154-paulo-timoteo/out/video.mp4 2120 frames 62s
+video,70.666667,
+audio,70.646009
+→ /Users/meu-box/Desktop/vídeos/video/v155/151_paulo-e-timoteo_cartoon.mp4
+rc=0

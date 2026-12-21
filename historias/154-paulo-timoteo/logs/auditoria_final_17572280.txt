@@ -1,0 +1,97 @@
+T01 de boa         0.00–1.80 (1.80 s)  [altura mín. 40%]
+   1º: moco[-0.53,0.53] alt 55%
+   últ: moco[-0.55,0.55] alt 57%
+T02 falado         1.80–4.03 (2.23 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+   últ: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+T03 mae pai        4.03–5.87 (1.83 s)  [altura mín. 25%]
+   1º: lidia[-0.94,-0.22] alt 32% moco[-0.31,0.35] alt 31% fiel[0.23,0.89] alt 30%
+   últ: lidia[-0.96,-0.21] alt 33% moco[-0.32,0.36] alt 32% fiel[0.23,0.90] alt 31%
+T04 tranquila      5.87–7.73 (1.87 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+   últ: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+T05 chega          7.73–9.43 (1.70 s)  [altura mín. 25%]
+   1º: paulo[-0.91,-0.13] alt 39%
+   últ: paulo[-0.02,0.79] alt 41%
+T06 ouve           9.43–11.53 (2.10 s)  [altura mín. 25%]
+   1º: paulo[-0.94,-0.26] alt 36% fiel[-0.33,0.33] alt 35% vizinha[0.25,0.92] alt 35%
+   últ: paulo[-0.96,-0.26] alt 36% fiel[-0.34,0.34] alt 36% vizinha[0.26,0.95] alt 36%
+T07 quero voce     11.53–13.33 (1.80 s)  [altura mín. 40%]
+   1º: paulo[-0.91,0.00] alt 47% moco[-0.00,0.93] alt 48%
+   últ: paulo[-0.94,0.00] alt 49% moco[-0.00,0.95] alt 50%
+T08 eu             13.33–16.03 (2.70 s)  [altura mín. 40%]
+   1º: moco[-0.55,0.55] alt 57%
+   últ: moco[-0.57,0.57] alt 59%
+T09 decide         16.03–18.10 (2.07 s)  [altura mín. 40%]
+   1º: paulo[-0.89,-0.00] alt 46% moco[0.00,0.89] alt 46%
+   últ: paulo[-0.91,-0.00] alt 47% moco[0.00,0.91] alt 47%
+T10 judeus         18.10–19.47 (1.37 s)  [altura mín. 40%]
+   1º: povo1[-0.92,-0.00] alt 48% povo2[0.00,0.93] alt 48%
+   últ: povo1[-0.95,-0.00] alt 49% povo2[0.00,0.95] alt 49%
+T11 geral sabe     19.47–22.10 (2.63 s)  [altura mín. 25%]
+   1º: povo1[-0.94,-0.26] alt 35% povo2[-0.33,0.33] alt 35% fiel[0.25,0.93] alt 35%
+   últ: povo1[-0.96,-0.26] alt 36% povo2[-0.34,0.34] alt 36% fiel[0.26,0.95] alt 36%
+T12 evitar treta   22.10–24.97 (2.87 s)  [altura mín. 40%]
+   1º: paulo[-0.94,-0.00] alt 49% moco[0.00,0.95] alt 49%
+   últ: paulo[-0.98,-0.00] alt 50% moco[0.00,0.97] alt 50%
+T13 saem           24.97–26.63 (1.67 s)  [altura mín. 25%]
+   1º: paulo[-0.96,-0.30] alt 33% moco[-0.40,0.25] alt 34%
+   últ: paulo[-0.25,0.40] alt 34% moco[0.31,0.99] alt 34%
+T14 entregando     26.63–29.53 (2.90 s)  [altura mín. 40%]
+   1º: moco[-0.93,-0.00] alt 49% povo2[0.00,0.94] alt 49%
+   últ: moco[-0.96,-0.00] alt 50% povo2[0.00,0.97] alt 50%
+T15 igrejas        29.53–31.40 (1.87 s)  [altura mín. 25%]
+   1º: fiel[-0.92,-0.30] alt 26% moco[-0.35,0.22] alt 26% lidia[0.18,0.78] alt 26%
+   últ: fiel[-0.92,-0.29] alt 27% moco[-0.35,0.23] alt 26% lidia[0.19,0.79] alt 26%
+T16 firmes         31.40–34.07 (2.67 s)  [altura mín. 25%]
+   1º: fiel[-0.93,-0.14] alt 35% moco[-0.30,0.40] alt 33%
+   últ: fiel[-0.96,-0.15] alt 36% moco[-0.32,0.40] alt 34%
+T17 preso escreve  34.07–37.87 (3.80 s)  [altura mín. 40%]
+   1º: paulo[-0.45,0.36] alt 40%
+   últ: paulo[-0.47,0.38] alt 43%
+T18 filho amado    37.87–39.33 (1.47 s)  [altura mín. 40%]
+   1º: paulo[-0.80,0.20] alt 53%
+   últ: paulo[-0.84,0.20] alt 55%
+T19 oro            39.33–41.27 (1.93 s)  [altura mín. 40%]
+   1º: paulo[-0.59,0.18] alt 40%
+   últ: paulo[-0.64,0.19] alt 43%
+T20 lagrimas       41.27–43.63 (2.37 s)  [altura mín. 40%]
+   1º: moco[-0.60,0.60] alt 62%
+   últ: moco[-0.62,0.62] alt 64%
+T21 vo mae         43.63–47.07 (3.43 s)  [altura mín. 25%]
+   1º: vizinha[-0.92,-0.18] alt 33% lidia[-0.27,0.40] alt 31% moco[0.27,0.94] alt 30%
+   últ: vizinha[-0.95,-0.20] alt 34% lidia[-0.28,0.41] alt 32% moco[0.28,0.97] alt 31%
+T22 reaviva        47.07–49.83 (2.77 s)  [altura mín. 40%]
+   1º: paulo[-0.88,0.18] alt 56%
+   últ: paulo[-0.92,0.18] alt 58%
+T23 covardia       49.83–51.23 (1.40 s)  [altura mín. 40%]
+   1º: moco[-0.57,0.57] alt 55%
+   últ: moco[-0.59,0.59] alt 57%
+T24 poder amor     51.23–53.33 (2.10 s)  [altura mín. 40%]
+   1º: moco[-0.75,0.75] alt 71%
+   últ: moco[-0.78,0.78] alt 73%
+T25 vergonha       53.33–56.83 (3.50 s)  [altura mín. 40%]
+   1º: paulo[-0.72,0.15] alt 46%
+   últ: paulo[-0.76,0.16] alt 49%
+T26 vem            56.83–58.93 (2.10 s)  [altura mín. 40%]
+   1º: paulo[-0.93,0.19] alt 59%
+   últ: paulo[-0.95,0.20] alt 61%
+T27 abandonado     58.93–61.83 (2.90 s)  [altura mín. 25%]
+   1º: pobre[-0.20,0.44] alt 33% sozinho[0.32,0.97] alt 33%
+   últ: pobre[-0.97,-0.33] alt 33% sozinho[-0.44,0.19] alt 33%
+T28 procurou       61.83–64.10 (2.27 s)  [altura mín. 30%]
+   1º: onesi[-0.76,-0.03] alt 38%
+   últ: onesi[0.03,0.74] alt 37%
+T29 achar          64.10–64.97 (0.87 s)  [altura mín. 30%]
+   1º: paulo[0.13,0.86] alt 37% onesi[-0.92,-0.12] alt 40%
+   últ: paulo[0.13,0.86] alt 37% onesi[-0.54,0.23] alt 39%
+T30 lealdade       64.97–67.13 (2.17 s)  [altura mín. 40%]
+   1º: onesi[-0.87,0.08] alt 48% paulo[-0.03,0.85] alt 45%
+   últ: onesi[-0.90,0.07] alt 49% paulo[-0.03,0.87] alt 46%
+T31 segura         67.13–70.67 (3.53 s)  [altura mín. 25%]
+   1º: fiel[-0.96,-0.15] alt 36% moco[-0.32,0.40] alt 34%
+   últ: fiel[-0.93,-0.14] alt 35% moco[-0.30,0.40] alt 33%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+rc=0
