@@ -1,0 +1,82 @@
+01 portaM          0.00–2.67 (2.67 s)  [altura mín. 25%]
+   1º: marta[0.16,0.73] alt 30%
+   últ: marta[0.16,0.73] alt 30%
+02 estrada         2.67–5.57 (2.90 s)  [altura mín. 25%]
+   1º: jesus[-0.25,0.25] alt 27%
+   últ: jesus[-0.31,0.31] alt 33%
+03 porta           5.57–6.87 (1.30 s)  [altura mín. 25%]
+   1º: jesus[-0.72,-0.07] alt 34% marta[0.16,0.73] alt 30%
+   últ: jesus[-0.72,-0.07] alt 34% marta[0.16,0.73] alt 30%
+04 recebe          6.87–7.87 (1.00 s)  [altura mín. 25%]
+   1º: marta[-0.25,0.92] alt 40%
+   últ: marta[-0.22,1.00] alt 41%
+05 ve              7.87–8.73 (0.87 s)  [altura mín. 25%]
+   1º: maria[-0.81,0.06] alt 30%
+   últ: maria[-0.84,0.06] alt 30%
+06 senta           8.73–11.13 (2.40 s)  [altura mín. 25%]
+   1º: maria[-0.87,0.33] alt 46% jesus[0.08,0.99] alt 25%
+   últ: maria[-0.93,0.12] alt 32% jesus[0.05,0.99] alt 26%
+07 ouvindo         11.13–13.73 (2.60 s)  [altura mín. 25%]
+   1º: maria[-0.86,0.77] alt 37% jesus[-0.61,0.68] alt 32%
+   últ: maria[-0.94,0.76] alt 38% jesus[-0.60,0.74] alt 34%
+08 prioridade      13.73–15.47 (1.73 s)  [altura mín. 40%]
+   1º: maria[-0.86,0.86] alt 48%
+   últ: maria[-0.89,0.89] alt 50%
+09 girando         15.47–18.10 (2.63 s)  [altura mín. 25%]
+   1º: marta[-0.94,-0.07] alt 39%
+   últ: marta[0.06,0.93] alt 39%
+10 panela          18.10–19.57 (1.47 s)  [altura mín. 40%]
+   1º: marta[-0.91,0.28] alt 54%
+   últ: marta[-0.96,0.27] alt 56%
+11 pratos          19.57–20.63 (1.07 s)  [altura mín. 45%]
+   1º: marta[-0.86,0.73] alt 71%
+   últ: marta[-0.89,0.73] alt 72%
+12 sobrecarga      20.63–21.87 (1.23 s)  [altura mín. 45%]
+   1º: marta[-0.79,0.79] alt 67%
+   últ: marta[-0.84,0.84] alt 69%
+13 maria           21.87–23.03 (1.17 s)  [altura mín. 25%]
+   1º: maria[-0.73,0.65] alt 32% jesus[-0.53,0.59] alt 28%
+   últ: maria[-0.78,0.63] alt 33% jesus[-0.51,0.63] alt 29%
+14 pera            23.03–24.80 (1.77 s)  [altura mín. 25%]
+   1º: marta[-0.63,0.70] alt 52%
+   últ: marta[-0.64,0.71] alt 53%
+15 chega           24.80–26.60 (1.80 s)  [altura mín. 25%]
+   1º: marta[-0.59,0.97] alt 38% jesus[-0.26,0.86] alt 26%
+   últ: marta[-0.93,0.61] alt 39% jesus[-0.26,0.88] alt 26%
+16 senhor          26.60–30.37 (3.77 s)  [altura mín. 40%]
+   1º: marta[-0.83,0.83] alt 57%
+   últ: marta[-0.89,0.89] alt 59%
+17 ajudar          30.37–31.60 (1.23 s)  [altura mín. 25%]
+   1º: maria[-0.73,0.65] alt 32%
+   últ: maria[-0.73,0.65] alt 32%
+18 olha            31.60–34.07 (2.47 s)  [altura mín. 40%]
+   1º: jesus[-0.89,0.89] alt 41%
+   últ: jesus[-0.93,0.93] alt 42%
+19 martaMarta      34.07–36.17 (2.10 s)  [altura mín. 40%]
+   1º: marta[-0.83,0.83] alt 57%
+   últ: marta[-0.86,0.86] alt 58%
+20 inquieta        36.17–38.00 (1.83 s)  [altura mín. 40%]
+   1º: jesus[-0.89,0.89] alt 41%
+   últ: jesus[-0.93,0.93] alt 43%
+21 coisas          38.00–39.27 (1.27 s)
+   1º: 
+   últ: 
+22 soUma           39.27–42.07 (2.80 s)  [altura mín. 25%]
+   1º: jesus[-0.55,0.74] alt 31% maria[-0.75,0.81] alt 33%
+   últ: jesus[-0.57,0.77] alt 33% maria[-0.79,0.85] alt 34%
+23 escolheu        42.07–43.80 (1.73 s)  [altura mín. 40%]
+   1º: maria[-0.85,0.85] alt 48%
+   últ: maria[-0.89,0.89] alt 50%
+24 tirado          43.80–45.77 (1.97 s)  [altura mín. 40%]
+   1º: jesus[-0.90,0.90] alt 42%
+   últ: jesus[-0.94,0.94] alt 43%
+25 noAr            45.77–48.97 (3.20 s)  [altura mín. 40%]
+   1º: marta[-0.82,0.82] alt 56%
+   últ: marta[-0.87,0.87] alt 57%
+26 pausa           48.97–52.17 (3.20 s)  [altura mín. 20%]
+   1º: jesus[-0.73,0.10] alt 20% marta[-0.05,0.93] alt 32% maria[-0.89,0.06] alt 23%
+   últ: jesus[-0.78,0.08] alt 21% marta[-0.04,0.98] alt 33% maria[-0.90,0.08] alt 23%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 09 girando panela 11% | 10 panela panela 14% | 11 pratos pratos 14% | 21 coisas panela 17%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

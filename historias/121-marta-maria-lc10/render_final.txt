@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/121-marta-maria-lc10/out/video.mp4 1565 frames 17s
+video,52.166667,
+audio,52.150000
+→ /Users/meu-box/Desktop/vídeos/video/v122/118_maria-e-marta-recebem-jesus_cartoon.mp4
+exit 0

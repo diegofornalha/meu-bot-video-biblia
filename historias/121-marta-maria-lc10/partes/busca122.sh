@@ -1,0 +1,3 @@
+# [v122] sh partes/busca122.sh PP a b "yaw ang D fov [dx]" ... : para cada candidato, a AUDIT do plano PP (de a a b) com ?teste=cam_PP_...; imprime o nº de itens ✗ (sem PLANO CURTO) e os 2 primeiros
+cd /Users/meu-box/Desktop/vídeos/motor; H=historias/121-marta-maria-lc10; P=$1; A=$2; B=$3; shift 3
+for c in "$@"; do set -- $c; n="cam_${P}_$1_$2_$3_$4${5:+_$5}"; o=$(perl -e 'alarm 300; exec @ARGV' node ferramentas/audit-teste.mjs $H $n $A $B 2>&1 | grep "✗" | tr '|' '\n' | sed 's/^ *✗ *//' | grep -v "PLANO CURTO" | grep .); echo "$P $c => $(printf '%s' "$o" | grep -c .)  $(printf '%s' "$o" | head -2 | cut -c1-110 | tr '\n' ' ')"; done
