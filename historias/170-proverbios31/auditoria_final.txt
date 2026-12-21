@@ -1,0 +1,162 @@
+01 rotina          0.00–3.33 (3.33 s)  [altura mín. 25%]
+   1º: mulher[-0.94,-0.30] alt 33%
+   últ: mulher[0.31,0.96] alt 34%
+02 vira            3.33–6.87 (3.53 s)  [altura mín. 25%]
+   1º: mulher[0.01,0.84] alt 42% a1[-0.91,-0.02] alt 45%
+   últ: mulher[0.01,0.84] alt 42% a1[-0.91,-0.02] alt 45%
+03 comenta         6.87–8.43 (1.57 s)  [altura mín. 25%]
+   1º: a1[-0.77,-0.21] alt 27% v1[0.24,0.79] alt 27%
+   últ: a1[-0.79,-0.21] alt 28% v1[0.26,0.83] alt 28%
+04 pergunta        8.43–12.53 (4.10 s)  [altura mín. 40%]
+   1º: a1[-0.79,0.79] alt 78%
+   últ: a1[-0.83,0.83] alt 82%
+05 rubi            12.53–15.97 (3.43 s)  [altura mín. 25%]
+   1º: mulher[-0.79,0.83] alt 69%
+   últ: mulher[-0.85,0.87] alt 73%
+06 olha            15.97–18.87 (2.90 s)  [altura mín. 25%]
+   1º: marido[0.14,0.78] alt 28% mulher[-0.75,-0.13] alt 27%
+   últ: marido[0.14,0.81] alt 29% mulher[-0.78,-0.13] alt 28%
+07 confio          18.87–20.10 (1.23 s)  [altura mín. 40%]
+   1º: marido[-0.87,0.87] alt 69%
+   últ: marido[-0.90,0.90] alt 72%
+08 ganho           20.10–22.10 (2.00 s)  [altura mín. 40%]
+   1º: mulher[-0.87,0.87] alt 71%
+   últ: mulher[-0.90,0.90] alt 74%
+09 bem             22.10–24.80 (2.70 s)  [altura mín. 25%]
+   1º: mulher[-0.73,0.03] alt 34% marido[-0.02,0.76] alt 34%
+   últ: mulher[-0.77,0.03] alt 35% marido[-0.02,0.79] alt 36%
+10 pega            24.80–27.00 (2.20 s)  [altura mín. 25%]
+   1º: mulher[-0.73,-0.14] alt 28%
+   últ: mulher[-0.33,0.26] alt 29%
+11 trabalha        27.00–30.37 (3.37 s)  [altura mín. 40%]
+   1º: mulher[-0.79,0.11] alt 41%
+   últ: mulher[-0.83,0.12] alt 43%
+12 roca            30.37–31.90 (1.53 s)  [altura mín. 40%]
+   1º: mulher[-0.63,0.63] alt 53%
+   últ: mulher[-0.64,0.64] alt 54%
+13 fuso            31.90–34.60 (2.70 s)  [altura mín. 40%]
+   1º: mulher[-0.84,0.84] alt 69%
+   últ: mulher[-0.85,0.85] alt 70%
+14 naoFecha        34.60–37.70 (3.10 s)  [altura mín. 25%]
+   1º: mulher[-0.71,-0.02] alt 31% pobre[0.02,0.71] alt 31%
+   últ: mulher[-0.73,-0.02] alt 31% pobre[0.02,0.73] alt 31%
+15 aflito          37.70–39.30 (1.60 s)  [altura mín. 30%]
+   1º: mulher[-0.91,-0.01] alt 39% pobre[0.02,0.94] alt 40%
+   últ: mulher[-0.93,-0.01] alt 40% pobre[0.02,0.97] alt 41%
+16 estende         39.30–41.50 (2.20 s)  [altura mín. 30%]
+   1º: mulher[-0.70,-0.02] alt 30% viuva[0.02,0.71] alt 31%
+   últ: mulher[-0.70,-0.02] alt 30% viuva[0.02,0.71] alt 31%
+17 vemCa           41.50–44.30 (2.80 s)  [altura mín. 30%]
+   1º: mulher[-0.88,-0.02] alt 37% viuva[0.02,0.90] alt 38%
+   últ: mulher[-0.90,-0.02] alt 38% viuva[0.02,0.92] alt 39%
+18 muitas          44.30–46.63 (2.33 s)  [altura mín. 25%]
+   1º: a1[-0.90,-0.35] alt 27% v1[-0.23,0.28] alt 25% v2[0.33,0.90] alt 27%
+   últ: a1[-0.90,-0.35] alt 27% v1[-0.22,0.28] alt 25% v2[0.33,0.90] alt 27%
+19 voce            46.63–48.83 (2.20 s)  [altura mín. 30%]
+   1º: a1[-0.82,-0.14] alt 34% mulher[0.14,0.78] alt 32%
+   últ: a1[-0.86,-0.15] alt 36% mulher[0.15,0.82] alt 33%
+20 segura          48.83–51.97 (3.13 s)  [altura mín. 40%]
+   1º: mulher[-0.71,0.71] alt 60%
+   últ: mulher[-0.74,0.74] alt 61%
+21 passa           51.97–54.57 (2.60 s)  [altura mín. 25%]
+   1º: mulher[-0.47,0.90] alt 70%
+   últ: mulher[-0.47,0.91] alt 70%
+22 teme            54.57–56.07 (1.50 s)  [altura mín. 40%]
+   1º: mulher[-0.97,0.97] alt 88%
+   últ: mulher[-0.99,0.99] alt 89%
+23 louvada         56.07–57.97 (1.90 s)  [altura mín. 30%]
+   1º: mulher[0.06,0.81] alt 38% marido[-0.81,-0.06] alt 38%
+   últ: mulher[0.06,0.86] alt 40% marido[-0.86,-0.06] alt 40%
+24 faz             57.97–59.97 (2.00 s)  [altura mín. 40%]
+   1º: mulher[-0.87,0.55] alt 69%
+   últ: mulher[-0.90,0.57] alt 71%
+25 reconhece       59.97–62.67 (2.70 s)  [altura mín. 25%]
+   1º: mulher[-0.31,0.31] alt 27%
+   últ: mulher[-0.32,0.32] alt 27%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 08 ganho panela 20%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+exit 0
+
+==== passo 0,0333333333 ====
+01 rotina          0.00–3.33 (3.33 s)  [altura mín. 25%]
+   1º: mulher[-0.94,-0.30] alt 33%
+   últ: mulher[0.31,0.96] alt 34%
+02 vira            3.33–6.87 (3.53 s)  [altura mín. 25%]
+   1º: mulher[0.01,0.84] alt 42% a1[-0.91,-0.02] alt 45%
+   últ: mulher[0.01,0.84] alt 42% a1[-0.91,-0.02] alt 45%
+03 comenta         6.87–8.43 (1.57 s)  [altura mín. 25%]
+   1º: a1[-0.77,-0.21] alt 27% v1[0.24,0.79] alt 27%
+   últ: a1[-0.79,-0.21] alt 28% v1[0.26,0.83] alt 28%
+04 pergunta        8.43–12.53 (4.10 s)  [altura mín. 40%]
+   1º: a1[-0.79,0.79] alt 78%
+   últ: a1[-0.83,0.83] alt 82%
+05 rubi            12.53–15.97 (3.43 s)  [altura mín. 25%]
+   1º: mulher[-0.79,0.83] alt 69%
+   últ: mulher[-0.85,0.87] alt 73%
+06 olha            15.97–18.87 (2.90 s)  [altura mín. 25%]
+   1º: marido[0.14,0.78] alt 28% mulher[-0.75,-0.13] alt 27%
+   últ: marido[0.14,0.81] alt 29% mulher[-0.78,-0.13] alt 28%
+07 confio          18.87–20.13 (1.27 s)  [altura mín. 40%]
+   1º: marido[-0.87,0.87] alt 69%
+   últ: marido[-0.90,0.90] alt 72%
+08 ganho           20.13–22.10 (1.97 s)  [altura mín. 40%]
+   1º: mulher[-0.87,0.87] alt 71%
+   últ: mulher[-0.90,0.90] alt 74%
+09 bem             22.10–24.83 (2.73 s)  [altura mín. 25%]
+   1º: mulher[-0.73,0.03] alt 34% marido[-0.02,0.76] alt 34%
+   últ: mulher[-0.77,0.03] alt 35% marido[-0.02,0.79] alt 36%
+10 pega            24.83–27.00 (2.17 s)  [altura mín. 25%]
+   1º: mulher[-0.73,-0.14] alt 28%
+   últ: mulher[-0.33,0.26] alt 29%
+11 trabalha        27.00–30.37 (3.37 s)  [altura mín. 40%]
+   1º: mulher[-0.79,0.11] alt 41%
+   últ: mulher[-0.83,0.12] alt 43%
+12 roca            30.37–31.93 (1.57 s)  [altura mín. 40%]
+   1º: mulher[-0.63,0.63] alt 53%
+   últ: mulher[-0.64,0.64] alt 54%
+13 fuso            31.93–34.60 (2.67 s)  [altura mín. 40%]
+   1º: mulher[-0.84,0.84] alt 69%
+   últ: mulher[-0.85,0.85] alt 70%
+14 naoFecha        34.60–37.73 (3.13 s)  [altura mín. 25%]
+   1º: mulher[-0.71,-0.02] alt 31% pobre[0.02,0.71] alt 31%
+   últ: mulher[-0.73,-0.02] alt 31% pobre[0.02,0.73] alt 31%
+15 aflito          37.73–39.33 (1.60 s)  [altura mín. 30%]
+   1º: mulher[-0.91,-0.01] alt 39% pobre[0.02,0.94] alt 40%
+   últ: mulher[-0.93,-0.01] alt 40% pobre[0.02,0.97] alt 41%
+16 estende         39.33–41.50 (2.17 s)  [altura mín. 30%]
+   1º: mulher[-0.70,-0.02] alt 30% viuva[0.02,0.71] alt 31%
+   últ: mulher[-0.70,-0.02] alt 30% viuva[0.02,0.71] alt 31%
+17 vemCa           41.50–44.33 (2.83 s)  [altura mín. 30%]
+   1º: mulher[-0.88,-0.02] alt 37% viuva[0.02,0.90] alt 38%
+   últ: mulher[-0.90,-0.02] alt 38% viuva[0.02,0.92] alt 39%
+18 muitas          44.33–46.63 (2.30 s)  [altura mín. 25%]
+   1º: a1[-0.90,-0.35] alt 27% v1[-0.23,0.28] alt 25% v2[0.33,0.90] alt 27%
+   últ: a1[-0.90,-0.35] alt 27% v1[-0.22,0.28] alt 25% v2[0.33,0.90] alt 27%
+19 voce            46.63–48.83 (2.20 s)  [altura mín. 30%]
+   1º: a1[-0.82,-0.14] alt 34% mulher[0.14,0.78] alt 32%
+   últ: a1[-0.86,-0.15] alt 36% mulher[0.15,0.82] alt 33%
+20 segura          48.83–51.97 (3.13 s)  [altura mín. 40%]
+   1º: mulher[-0.71,0.71] alt 60%
+   últ: mulher[-0.74,0.74] alt 61%
+21 passa           51.97–54.57 (2.60 s)  [altura mín. 25%]
+   1º: mulher[-0.47,0.90] alt 70%
+   últ: mulher[-0.47,0.91] alt 70%
+22 teme            54.57–56.07 (1.50 s)  [altura mín. 40%]
+   1º: mulher[-0.97,0.97] alt 88%
+   últ: mulher[-0.99,0.99] alt 89%
+23 louvada         56.07–57.97 (1.90 s)  [altura mín. 30%]
+   1º: mulher[0.06,0.81] alt 38% marido[-0.81,-0.06] alt 38%
+   últ: mulher[0.06,0.86] alt 40% marido[-0.86,-0.06] alt 40%
+24 faz             57.97–59.97 (2.00 s)  [altura mín. 40%]
+   1º: mulher[-0.87,0.55] alt 69%
+   últ: mulher[-0.90,0.57] alt 71%
+25 reconhece       59.97–62.67 (2.70 s)  [altura mín. 25%]
+   1º: mulher[-0.31,0.31] alt 27%
+   últ: mulher[-0.32,0.32] alt 27%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 08 ganho panela 20%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+exit 0

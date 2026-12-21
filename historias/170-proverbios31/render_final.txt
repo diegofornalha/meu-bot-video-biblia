@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/170-proverbios31/out/video.mp4 1879 frames 58s
+video,62.666667,
+audio,62.640000
+→ /Users/meu-box/Desktop/vídeos/video/v172/168_livro-dos-proverbios-31-10-13-19-20-30-31_cartoon.mp4
+exit 0
