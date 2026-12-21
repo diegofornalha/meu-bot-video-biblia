@@ -1,0 +1,42 @@
+{
+ "v114": {
+  "etapa": "correcao",
+  "nota": "reprovado na rodada 6; correção no código, falta conferir e renderizar",
+  "em": "2026-12-21T00:05:01.159Z"
+ },
+ "v122": {
+  "etapa": "construindo",
+  "nota": "retomado hoje; construtor no terminal do Mac",
+  "em": "2026-12-21T00:05:01.209Z"
+ },
+ "v150": {
+  "etapa": "correcao",
+  "nota": "reprovado na rodada 1: X de madeira e multidão",
+  "em": "2026-12-21T00:05:01.253Z"
+ },
+ "v151": {
+  "etapa": "correcao",
+  "nota": "reprovado na rodada 1: a zombaria não se lê",
+  "em": "2026-12-21T00:05:01.294Z"
+ },
+ "v152": {
+  "etapa": "conferencias",
+  "nota": "audit, testes e medições ok; falta a revisão independente",
+  "em": "2026-12-21T00:05:01.339Z"
+ },
+ "v153": {
+  "etapa": "auditoria",
+  "nota": "auditoria falhando em 6 planos; nunca renderizado",
+  "em": "2026-12-21T00:05:01.381Z"
+ },
+ "v154": {
+  "etapa": "auditoria",
+  "nota": "4 erros de pose na auditoria; nunca renderizado",
+  "em": "2026-12-21T00:05:01.425Z"
+ },
+ "v155": {
+  "etapa": "render",
+  "nota": "renderizado; faltam testes, medições e folha",
+  "em": "2026-12-21T00:05:01.457Z"
+ }
+}
