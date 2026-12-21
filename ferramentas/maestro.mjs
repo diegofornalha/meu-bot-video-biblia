@@ -1,0 +1,304 @@
+#!/usr/bin/env node
+// Maestro da série: toca a fila de vídeos mandando mensagens às conversas do app (meu-bot), pelo controle local (MCP).
+// Não usa IA nem gasta token: quem trabalha são as conversas do app, que agem neste computador pela ponte "Este computador".
+// Uma conversa por vídeo. Se uma conversa para (limite de uso, fim da resposta), o maestro manda "continue".
+//
+//   node ferramentas/maestro.mjs            uma rodada
+//   node ferramentas/maestro.mjs --seco     mostra o que faria, sem enviar nem gravar
+//   node ferramentas/maestro.mjs --estado   resumo do que ele acompanha
+//   node ferramentas/maestro.mjs --instalar roda sozinho a cada 3 min (launchd)
+//   node ferramentas/maestro.mjs --parar    desliga o launchd
+//   node ferramentas/maestro.mjs --retomar  tira a pausa depois de um erro de envio
+//
+// O endereço e a chave do controle são lidos de ~/.claude.json na hora; nada disso é gravado aqui.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { CFG, classificar, decidir, ordenarFila } from './maestro-core.mjs';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const M = path.dirname(AQUI);
+const V = process.env.VIDEOS_DIR || path.dirname(M);
+const CACHE = path.join(os.homedir(), '.cache', 'videos-biblia-chat');
+const ESTADO = path.join(CACHE, 'maestro.json');
+const LOG = path.join(CACHE, 'maestro.log');
+const TRAVA = path.join(CACHE, 'maestro.lock');
+const MCP = process.env.MAESTRO_MCP || 'meu-bot-compartilhado-staging';
+const ROTULO = 'com.videos-biblia.maestro';
+const PLIST = path.join(os.homedir(), 'Library', 'LaunchAgents', `${ROTULO}.plist`);
+const arg = (n) => process.argv.includes(n);
+const SECO = arg('--seco');
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+const til = (p) => p.replace(os.homedir(), '~');
+
+function log(msg) {
+  const linha = `${new Date().toISOString()} ${msg}`;
+  console.log(linha);
+  if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.appendFileSync(LOG, linha + '\n'); }
+}
+function notificar(texto) {
+  if (SECO) return;
+  try { execFileSync('osascript', ['-e', `display notification ${JSON.stringify(texto)} with title "Maestro dos vídeos"`], { stdio: 'ignore' }); } catch (_) { /* sem notificação */ }
+}
+
+/* ---------- controle do app ---------- */
+function servidor() {
+  const cfg = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.claude.json'), 'utf8'));
+  let s = (cfg.mcpServers || {})[MCP];
+  if (!s) for (const p of Object.values(cfg.projects || {})) { if (p.mcpServers && p.mcpServers[MCP]) { s = p.mcpServers[MCP]; break; } }
+  if (!s || !s.url) throw new Error(`o controle "${MCP}" não está em ~/.claude.json`);
+  return s;
+}
+let SRV = null;
+async function app(nome, argumentos = {}) {
+  SRV = SRV || servidor();
+  const r = await fetch(SRV.url, {
+    method: 'POST', signal: AbortSignal.timeout(30000),
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(SRV.headers || {}) },
+    body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method: 'tools/call', params: { name: nome, arguments: argumentos } }),
+  });
+  const j = await r.json();
+  if (j.error) throw new Error(`${nome}: ${j.error.message}`);
+  const texto = (j.result.content || []).map((c) => c.text || '').join('');
+  if (j.result.isError) throw new Error(`${nome}: ${texto.slice(0, 300)}`);
+  try { return JSON.parse(texto); } catch (_) { return texto; }
+}
+
+/* ---------- a série neste computador ---------- */
+function prontos() {
+  try {
+    const out = execFileSync('git', ['-C', M, 'log', '--format=%s'], { encoding: 'utf8', maxBuffer: 32e6 });
+    return new Set((out.match(/^v\d+(?=:)/gm) || []));
+  } catch (_) { return new Set(); }
+}
+function audios() {
+  const dir = path.join(V, 'audio', 'batepapo');
+  const mapa = {};
+  for (const f of fs.readdirSync(dir)) { const m = /^(\d+)_.*\.mp3$/.exec(f); if (m) mapa[`v${Number(m[1]) + 4}`] = f; }
+  return mapa;
+}
+const temMp4 = (v) => { try { return fs.readdirSync(path.join(V, 'video', v)).some((f) => f.endsWith('.mp4')); } catch (_) { return false; } };
+/** O próximo número de história livre, contando os já reservados para conversas que ainda não criaram a pasta. */
+function proximoNumero(st) {
+  let n = 0;
+  try { for (const d of fs.readdirSync(path.join(M, 'historias'))) { const m = /^(\d+)-/.exec(d); if (m) n = Math.max(n, Number(m[1])); } } catch (_) { /* sem pasta */ }
+  for (const x of Object.values(st.videos || {})) if (x.numero) n = Math.max(n, Number(x.numero));
+  return n + 1;
+}
+const lerJson = (p, padrao) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { return padrao; } };
+
+/* ---------- mensagens ---------- */
+const REGRAS = [
+  'Como trabalhar: um ajudante CONSTRUTOR e depois um REVISOR independente (nunca o mesmo), repassando os bloqueantes numerados até o APROVADO.',
+  'Não encerre a resposta enquanto houver ajudante trabalhando: neste app eles morrem quando a resposta termina. O ajudante atualiza o ESTADO-HANDOFF.md a cada etapa.',
+  'Marque as etapas com `sh ferramentas/pronto.sh etapa vN <etapa> "maestro"` (de dentro do motor).',
+  'No APROVADO: `pronto.sh checar`, olhe a folha e `pronto.sh commit`. Não precisa me perguntar.',
+  'Trabalhe só neste vídeo: não toque em outros números nem em outras pastas de história. O render é um por vez (a trava cuida).',
+  'Se a resposta for interrompida, chega um "Continue de onde parou": leia de novo o ESTADO-HANDOFF.md e siga.',
+];
+function msgInicial(v, info, etapa, audio) {
+  const n = Number(v.slice(1)) - 4;
+  const l = [];
+  if (info.pasta) {
+    l.push(`Vídeo ${v} da série bíblica: termine este vídeo, e só ele, com a skill gerar-videos-biblia.`, '');
+    l.push(`- História: ${til(path.join(M, 'historias', info.pasta))} (leia o ESTADO-HANDOFF.md primeiro).`);
+  } else {
+    l.push(`Vídeo ${v} da série bíblica: faça este vídeo do começo ao fim, e só ele, com a skill gerar-videos-biblia.`, '');
+    l.push(`- História nova: ${til(path.join(M, 'historias'))}/${info.numero || '<próximo número livre>'}-<nome-curto>${info.numero ? ` (o número ${info.numero} está reservado para este vídeo; não use outro)` : ''}.`);
+  }
+  l.push(`- Áudio: ${til(path.join(V, 'audio', 'batepapo'))}/${audio || `${String(n).padStart(3, '0')}_*`} (com o _timestamps.json).`);
+  if (etapa) l.push(`- Situação: ${etapa.etapa}${etapa.nota ? ` (${etapa.nota})` : ''}.`);
+  for (const e of info.extra || []) l.push(`- ${e}`);
+  l.push(`- Rascunhos e avisos: ${til(CACHE)}/${v}/ e ${til(CACHE)}/avisos_revisoes.md.`, '');
+  for (const r of REGRAS) l.push(`- ${r}`);
+  return l.join('\n');
+}
+const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) e siga até o \`pronto.sh commit\`. Não encerre a resposta com ajudante trabalhando.`;
+
+/* ---------- launchd ---------- */
+function instalar() {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>${ROTULO}</string>
+<key>ProgramArguments</key><array><string>${process.execPath}</string><string>${fileURLToPath(import.meta.url)}</string></array>
+<key>StartInterval</key><integer>180</integer>
+<key>RunAtLoad</key><true/>
+<key>EnvironmentVariables</key><dict><key>PATH</key><string>${process.env.PATH}</string><key>VIDEOS_DIR</key><string>${V}</string></dict>
+<key>StandardOutPath</key><string>${path.join(CACHE, 'maestro.saida.log')}</string>
+<key>StandardErrorPath</key><string>${path.join(CACHE, 'maestro.saida.log')}</string>
+</dict></plist>
+`;
+  fs.mkdirSync(path.dirname(PLIST), { recursive: true }); fs.mkdirSync(CACHE, { recursive: true });
+  fs.writeFileSync(PLIST, xml);
+  const alvo = `gui/${process.getuid()}`;
+  try { execFileSync('launchctl', ['bootout', `${alvo}/${ROTULO}`], { stdio: 'ignore' }); } catch (_) { /* não estava carregado */ }
+  execFileSync('launchctl', ['bootstrap', alvo, PLIST]);
+  console.log(`maestro ligado: roda a cada 3 min. Diário: ${LOG}`);
+}
+function parar() {
+  try { execFileSync('launchctl', ['bootout', `gui/${process.getuid()}/${ROTULO}`], { stdio: 'ignore' }); } catch (_) { /* não estava carregado */ }
+  try { fs.unlinkSync(PLIST); } catch (_) { /* já não havia */ }
+  console.log('maestro desligado.');
+}
+
+/* ---------- uma rodada ---------- */
+async function rodada() {
+  const agora = Date.now();
+  const st = lerJson(ESTADO, { versao: 1, legado: null, videos: {}, limite: null, adiadoDesde: null, falhasDeEnvio: 0, pausado: false });
+  st.videos = st.videos || {};
+  if (arg('--retomar')) { st.pausado = false; st.falhasDeEnvio = 0; }
+  const gravar = () => { if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1)); } };
+
+  let ponte; let lista;
+  try { ponte = await app('ponte_estado'); lista = (await app('conversas_listar')).conversas || []; }
+  catch (e) {
+    log(`sem contato com o app (${e.message})`);
+    if (agora - (st.avisouSemApp || 0) > 60 * 60e3) { st.avisouSemApp = agora; notificar('Não consegui falar com o app: ele está aberto?'); gravar(); }
+    return;
+  }
+  if (!ponte.ponte || ponte.ponte.fase !== 'ligada') {
+    log(`"Este computador" não está ligado (${ponte.ponte ? ponte.ponte.fase : '?'}): nada a fazer`);
+    if (agora - (st.avisouPonte || 0) > 60 * 60e3) { st.avisouPonte = agora; notificar('"Este computador" está desligado no app: a produção de vídeos parou.'); gravar(); }
+    return;
+  }
+  const porId = new Map(lista.map((c) => [c.id, c]));
+  const etapas = lerJson(path.join(M, 'serie', 'etapas.json'), {});
+  const feitos = prontos();
+  const aud = audios();
+
+  // A conversa grande antiga: enquanto ela trabalha, os vídeos são dela.
+  if (st.legado && st.legado.ativo) {
+    const c = porId.get(st.legado.id);
+    if (c && c.ocupada) st.legado.parado = 0;
+    else if (++st.legado.parado >= 2) { st.legado.ativo = false; log('a conversa antiga parou: os vídeos em andamento passam para conversas próprias'); }
+  }
+  const legadoAtivo = Boolean(st.legado && st.legado.ativo);
+
+  // Situação de cada vídeo acompanhado.
+  const videos = [];
+  for (const [v, x] of Object.entries(st.videos)) {
+    if (x.conv && !porId.has(x.conv)) { log(`${v}: a conversa ${x.conv} sumiu da lista; o vídeo volta para a fila`); x.conv = null; }
+    const pronto = feitos.has(v);
+    if (pronto && !x.pronto) { x.pronto = true; log(`${v}: pronto (commit feito)`); }
+    if (etapas[v] && etapas[v].em !== x.etapaEm) { x.etapaEm = etapas[v].em; x.envios = 0; }
+    if (!x.conv || pronto || x.travado) { videos.push({ v, conv: x.conv, pronto, travado: Boolean(x.travado), ocupada: false }); continue; }
+    const c = porId.get(x.conv);
+    let classe = 'fim';
+    if (!c.ocupada) {
+      try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
+    }
+    videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0 });
+  }
+
+  // A fila: o que tem áudio, não está pronto, e ainda não tem conversa.
+  const comConversa = new Set(videos.filter((x) => x.conv).map((x) => x.v));
+  const candidatos = Object.keys(aud).filter((v) => !feitos.has(v) && !comConversa.has(v) && !(st.videos[v] && st.videos[v].travado) && (etapas[v] || !temMp4(v)));
+  const fila = ordenarFila(candidatos, etapas);
+
+  const { acoes, limite } = decidir({ agora, cfg: CFG, legadoAtivo, videos, fila, limite: st.limite });
+  st.limite = limite;
+  st.ultimaRodada = new Date(agora).toISOString();
+  // Uma linha de resumo por hora no diário, para se ver que ele está vivo.
+  if (!SECO && !arg('--estado') && agora - (st.resumoEm || 0) >= 60 * 60e3) {
+    st.resumoEm = agora;
+    const n = (f) => videos.filter(f).length;
+    log(`resumo: conversa antiga ${legadoAtivo ? 'trabalhando' : 'encerrada'}; ${n((x) => x.ocupada)} conversa(s) de vídeo trabalhando, ${n((x) => x.conv && !x.ocupada && !x.pronto && !x.travado)} parada(s), ${n((x) => x.pronto)} pronto(s), ${fila.length} na fila${limite ? '; contas no limite' : ''}`);
+  }
+
+  if (arg('--estado') || SECO) {
+    console.log(`conversa antiga: ${st.legado ? (legadoAtivo ? 'trabalhando' : 'encerrada') : 'não há'} · limite: ${limite ? 'sim' : 'não'} · pausado: ${st.pausado ? 'sim' : 'não'}`);
+    for (const x of videos) console.log(`  ${x.v}  ${x.pronto ? 'pronto' : x.travado ? 'travado' : !x.conv ? 'sem conversa' : x.ocupada ? 'trabalhando' : `parado (${x.classe})`}  ${x.conv || ''}`);
+    console.log(`fila (${fila.length}): ${fila.slice(0, 12).join(' ')}${fila.length > 12 ? ' …' : ''}`);
+    console.log(`ações: ${acoes.length === 0 ? 'nenhuma' : acoes.map((a) => `${a.tipo} ${a.v} (${a.motivo})`).join('; ')}`);
+    if (arg('--estado')) return;
+  }
+  if (SECO) return;
+
+  for (const a of acoes.filter((x) => x.tipo === 'travar')) {
+    st.videos[a.v].travado = true; log(`${a.v}: travado (${a.motivo})`); notificar(`${a.v} parou de andar: ${a.motivo}. Olhe a conversa dele.`);
+  }
+  const envios = acoes.filter((x) => x.tipo !== 'travar');
+  // Conversa de vídeo já pronto: arquiva (uma por rodada), para a lista do app não encher.
+  const arq = Object.entries(st.videos).find(([, x]) => x.pronto && x.conv && !x.arquivada && porId.has(x.conv) && !porId.get(x.conv).ocupada);
+  if (envios.length === 0 && !arq) { gravar(); return; }
+  if (st.pausado && envios.length > 0) { log('pausado depois de erro de envio: rode com --retomar depois de olhar o app'); gravar(); return; }
+
+  // A pessoa está na janela do app? Espera um pouco antes de trocar a conversa da frente.
+  try {
+    const u = await app('uso');
+    if (u.janelaEmFoco && u.ociosoHaSeg < 90) {
+      st.adiadoDesde = st.adiadoDesde || agora;
+      if (agora - st.adiadoDesde < CFG.adiarMs) { log(`a janela do app está em uso: adio ${envios.length} envio(s)`); gravar(); return; }
+      log('a janela do app segue em uso há 20 min: envio assim mesmo');
+    }
+  } catch (_) { /* sem a resposta, segue */ }
+  st.adiadoDesde = null;
+
+  if (arq) {
+    const [v, x] = arq;
+    try {
+      if (!porId.get(x.conv).arquivada) { await app('comando_rodar', { id: `c:${x.conv}` }); await pausa(1500); await app('comando_rodar', { id: 'a:archive' }); await pausa(1000); }
+      x.arquivada = true; log(`${v}: conversa arquivada`);
+    } catch (e) { log(`${v}: não arquivei a conversa (${e.message})`); }
+  }
+
+  for (const a of envios) {
+    try {
+      const x = st.videos[a.v] = st.videos[a.v] || {};
+      if (a.tipo === 'continuar') {
+        await app('nota', { texto: `Maestro dos vídeos: ${a.v} ${a.motivo}; mando "continue" na conversa dele.` }).catch(() => {});
+        await app('comando_rodar', { id: `c:${a.conv}` }); await pausa(1500);
+        await app('conversa_enviar', { texto: msgContinuar(a.v) });
+        x.ultimoEnvio = Date.now(); x.envios = (x.envios || 0) + 1;
+        await pausa(2500);
+        const c = ((await app('conversas_listar')).conversas || []).find((k) => k.id === a.conv);
+        const r = c && !c.ocupada ? await app('conversa_ler', { id: a.conv, ultimas: 1 }) : null;
+        const chegou = Boolean(c && (c.ocupada || ((r.ultimas || [])[0] || {}).texto === msgContinuar(a.v)));
+        if (!chegou) throw new Error('o envio não apareceu na conversa certa');
+        log(`${a.v}: "continue" enviado (${a.motivo})`);
+      } else {
+        if (!x.pasta && !x.numero) x.numero = proximoNumero(st);
+        if (!etapas[a.v]) { try { execFileSync('sh', [path.join(AQUI, 'pronto.sh'), 'etapa', a.v, 'planos', 'maestro'], { cwd: M, stdio: 'ignore', timeout: 60000 }); } catch (_) { log(`${a.v}: não consegui marcar a etapa (segue assim mesmo)`); } }
+        await app('nota', { texto: `Maestro dos vídeos: abro uma conversa para o ${a.v}.` }).catch(() => {});
+        const antes = new Set(((await app('conversas_listar')).conversas || []).map((k) => k.id));
+        await app('comando_rodar', { id: 'a:new' }); await pausa(2000);
+        await app('conversa_enviar', { texto: msgInicial(a.v, x, etapas[a.v], aud[a.v]) });
+        x.ultimoEnvio = Date.now(); x.envios = 1;
+        await pausa(3000);
+        const nova = ((await app('conversas_listar')).conversas || []).find((k) => !antes.has(k.id) && String(k.titulo || '').startsWith(`Vídeo ${a.v} `));
+        if (!nova) throw new Error('não achei a conversa nova depois do envio');
+        x.conv = nova.id; x.abertaEm = Date.now();
+        log(`${a.v}: conversa aberta (${nova.id})`);
+      }
+      st.falhasDeEnvio = 0;
+    } catch (e) {
+      st.falhasDeEnvio = (st.falhasDeEnvio || 0) + 1;
+      log(`${a.v}: ERRO no envio (${e.message})`);
+      if (st.falhasDeEnvio >= 2) { st.pausado = true; notificar('O maestro parou: dois envios seguidos não chegaram à conversa certa. Olhe o app.'); log('pausado: dois erros de envio seguidos'); }
+      break;
+    }
+  }
+  gravar();
+}
+
+if (arg('--instalar')) instalar();
+else if (arg('--parar')) parar();
+else if (arg('--mensagem')) { // mostra a mensagem inicial de um vídeo, sem enviar
+  const v = process.argv[process.argv.indexOf('--mensagem') + 1];
+  const st = lerJson(ESTADO, { videos: {} });
+  console.log(msgInicial(v, (st.videos || {})[v] || {}, lerJson(path.join(M, 'serie', 'etapas.json'), {})[v], audios()[v]));
+}
+else {
+  // Uma rodada por vez.
+  fs.mkdirSync(CACHE, { recursive: true });
+  let dono = null; try { dono = Number(fs.readFileSync(TRAVA, 'utf8')); } catch (_) { /* sem trava */ }
+  let vivo = false; if (dono) { try { process.kill(dono, 0); vivo = true; } catch (_) { vivo = false; } }
+  if (vivo && !SECO && !arg('--estado')) { console.log('outra rodada do maestro está em andamento'); process.exit(0); }
+  const minha = !SECO && !arg('--estado');
+  if (minha) fs.writeFileSync(TRAVA, String(process.pid));
+  try { await rodada(); } catch (e) { log(`rodada falhou: ${e.stack || e.message}`); process.exitCode = 1; }
+  finally { if (minha) { try { fs.unlinkSync(TRAVA); } catch (_) { /* já saiu */ } } }
+}

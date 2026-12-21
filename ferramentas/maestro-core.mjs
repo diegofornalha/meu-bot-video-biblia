@@ -1,0 +1,82 @@
+// Maestro da série, a parte pura (sem rede, sem disco): decide o que fazer com cada conversa do app.
+// Testes: node --test ferramentas/maestro.test.mjs
+
+export const REPETIDOS = ['v141', 'v157', 'v163', 'v171', 'v175', 'v176', 'v179'];
+// Quem está mais perto de terminar vem primeiro na fila.
+export const ORDEM_ETAPA = ['aprovado', 'revisao', 'correcao', 'conferencias', 'render', 'auditoria', 'construindo', 'planos'];
+
+export const CFG = {
+  vagas: 4,                // conversas de vídeo ao mesmo tempo
+  vagasComLegado: 0,       // enquanto a conversa grande antiga trabalha, não abre outras
+  maxAcoes: 2,             // envios por rodada (cada envio mexe na tela do app)
+  esperaLimiteMs: 20 * 60e3,    // entre duas sondas quando as contas estão no limite
+  esperaContinuarMs: 15 * 60e3, // entre dois "continue" na mesma conversa
+  respiroMs: 3 * 60e3,     // depois de um envio, tempo para a conversa aparecer como ocupada
+  maxEnvios: 6,            // "continue" seguidos sem progresso antes de desistir do vídeo
+  adiarMs: 20 * 60e3,      // quanto espera a pessoa largar a janela do app
+};
+
+/** Como a conversa parou, pela última mensagem ({de, texto}) ou null. */
+export function classificar(ultima) {
+  if (!ultima || typeof ultima.texto !== 'string') return 'vazia';
+  if (ultima.de === 'pessoa') return 'falhou'; // o nosso envio não virou resposta
+  const fim = ultima.texto.slice(-500);
+  const m = /\[erro [^\]]*\]\s*$/.exec(fim);
+  if (!m) return 'fim';
+  return /limite|limit/i.test(m[0]) ? 'limite' : 'erro';
+}
+
+/** Ordena a fila: em andamento (mais perto do fim primeiro), depois os novos em ordem, repetidos por último. */
+export function ordenarFila(candidatos, etapas) {
+  const num = (v) => Number(v.slice(1));
+  const peso = (v) => {
+    if (REPETIDOS.includes(v)) return 2000 + num(v) / 1000;
+    const e = etapas[v];
+    if (e) { const i = ORDEM_ETAPA.indexOf(e.etapa); return (i < 0 ? ORDEM_ETAPA.length : i) + num(v) / 1000; }
+    return 1000 + num(v) / 1000;
+  };
+  return [...candidatos].sort((a, b) => peso(a) - peso(b));
+}
+
+/**
+ * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios}] (os que o maestro acompanha)
+ * fila:   [vN] sem conversa, já em ordem
+ * limite: {vistoEm, ultimaSonda} | null
+ * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo}], limite}
+ */
+export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null }) {
+  const acoes = [];
+  const cabe = () => acoes.filter((a) => a.tipo !== 'travar').length < cfg.maxAcoes;
+  const ativos = videos.filter((x) => x.conv && !x.pronto && !x.travado);
+  const parados = ativos.filter((x) => !x.ocupada && agora - (x.ultimoEnvio || 0) >= cfg.respiroMs);
+  const emLimite = parados.filter((x) => x.classe === 'limite' || x.classe === 'falhou');
+
+  let lim = limite;
+  if (emLimite.length === 0) lim = null;
+  else if (!lim) lim = { vistoEm: agora, ultimaSonda: 0 };
+
+  if (lim) {
+    // Alguma conversa que recebeu envio depois do limite e está respondendo: liberou.
+    const liberou = ativos.some((x) => x.ocupada && (x.ultimoEnvio || 0) >= lim.vistoEm);
+    const maisAntigo = [...emLimite].sort((a, b) => (a.ultimoEnvio || 0) - (b.ultimoEnvio || 0));
+    if (liberou) {
+      for (const x of maisAntigo) { if (!cabe()) break; acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o limite liberou' }); }
+    } else if (agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
+      const x = maisAntigo[0];
+      acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
+      lim = { ...lim, ultimaSonda: agora };
+    }
+    return { acoes, limite: lim }; // no limite, não abre conversa nova nem insiste nas outras
+  }
+
+  for (const x of parados) {
+    if (agora - (x.ultimoEnvio || 0) < cfg.esperaContinuarMs) continue;
+    if ((x.envios || 0) >= cfg.maxEnvios) { acoes.push({ tipo: 'travar', v: x.v, conv: x.conv, motivo: `${x.envios} envios sem progresso` }); continue; }
+    if (!cabe()) continue;
+    acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: x.classe === 'erro' ? 'parou com erro' : 'parou sem terminar' });
+  }
+
+  const vagas = (legadoAtivo ? cfg.vagasComLegado : cfg.vagas) - ativos.length;
+  if (vagas > 0 && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
+  return { acoes, limite: lim };
+}
