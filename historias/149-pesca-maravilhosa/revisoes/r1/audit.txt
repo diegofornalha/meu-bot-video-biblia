@@ -1,0 +1,108 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 cansados        0.00–2.70 (2.70 s)  [altura mín. 25%]
+   1º: pedro[-0.51,0.12] alt 33% d1[0.11,0.72] alt 31%
+   últ: pedro[-0.56,0.13] alt 35% d1[0.12,0.78] alt 34%
+01b vazias         2.70–4.13 (1.43 s)  [altura mín. 40%]
+   1º: pedro[-0.70,0.56] alt 67%
+   últ: pedro[-0.76,0.61] alt 73%
+02 lavando         4.13–7.83 (3.70 s)  [altura mín. 30%]
+   1º: pedro[-0.74,0.02] alt 40% d1[-0.02,0.71] alt 38%
+   últ: pedro[-0.78,0.01] alt 42% d1[-0.02,0.75] alt 40%
+03 chega           7.83–8.67 (0.83 s)  [altura mín. 30%]
+   1º: jesus[-0.84,-0.09] alt 40%
+   últ: jesus[0.06,0.82] alt 40%
+03b aperta         8.67–10.47 (1.80 s)  [altura mín. 25%]
+   1º: jesus[0.35,0.84] alt 26% a1[-0.32,0.25] alt 30% velho[-0.91,-0.34] alt 30%
+   últ: jesus[0.35,0.84] alt 26% a1[-0.19,0.33] alt 27% velho[-0.65,-0.16] alt 26%
+04 olha            10.47–11.53 (1.07 s)  [altura mín. 40%]
+   1º: jesus[-0.77,0.77] alt 82%
+   últ: jesus[-0.82,0.82] alt 87%
+05 entra           11.53–13.33 (1.80 s)  [altura mín. 25%]
+   1º: jesus[-0.88,0.06] alt 49% pedro[-0.01,0.59] alt 32%
+   últ: jesus[-0.65,-0.04] alt 32% pedro[-0.01,0.59] alt 32%
+05b afasta         13.33–14.97 (1.63 s)  [altura mín. 25%]
+   1º: jesus[-0.95,-0.33] alt 31% pedro[-0.41,0.23] alt 33%
+   últ: jesus[-0.13,0.41] alt 28% pedro[0.38,0.97] alt 29%
+06 ensina          14.97–16.43 (1.47 s)  [altura mín. 40%]
+   1º: jesus[-0.65,0.81] alt 76%
+   últ: jesus[-0.69,0.86] alt 80%
+06b geral          16.43–18.33 (1.90 s)  [altura mín. 12%]
+   1º: jesus[-0.04,0.59] alt 26%
+   últ: jesus[-0.02,0.65] alt 27%
+07 vira            18.33–20.73 (2.40 s)  [altura mín. 30%]
+   1º: jesus[-0.85,0.00] alt 45% pedro[0.05,0.89] alt 44%
+   últ: jesus[-0.85,0.00] alt 45% pedro[0.05,0.89] alt 44%
+08 joga            20.73–22.87 (2.13 s)  [altura mín. 40%]
+   1º: jesus[-0.93,0.40] alt 71%
+   últ: jesus[-0.99,0.42] alt 75%
+09 mestre          22.87–27.27 (4.40 s)  [altura mín. 40%]
+   1º: pedro[-0.71,0.71] alt 75%
+   últ: pedro[-0.77,0.77] alt 82%
+10 eu vou          27.27–29.97 (2.70 s)  [altura mín. 30%]
+   1º: pedro[-0.68,0.14] alt 43% d1[0.16,0.96] alt 41%
+   últ: pedro[-0.68,0.14] alt 43% d1[0.16,0.96] alt 41%
+11 lanca           29.97–31.73 (1.77 s)  [altura mín. 25%]
+   1º: pedro[0.25,0.83] alt 28% d1[-0.33,0.23] alt 28%
+   últ: pedro[0.25,0.83] alt 28% d1[-0.33,0.23] alt 28%
+12 peixe           31.73–33.03 (1.30 s)  [altura mín. 25%]
+   1º: pedro[-0.12,0.61] alt 31% d1[-0.77,-0.00] alt 32%
+   últ: pedro[-0.14,0.61] alt 31% d1[-0.79,-0.00] alt 32%
+13 rasga           33.03–34.33 (1.30 s)  [altura mín. 25%]
+   1º: pedro[-0.37,0.36] alt 29%
+   últ: pedro[-0.37,0.36] alt 29%
+14 sinal           34.33–35.77 (1.43 s)  [altura mín. 30%]
+   1º: pedro[0.07,0.75] alt 30% d1[-0.81,-0.14] alt 30%
+   últ: pedro[0.07,0.75] alt 30% d1[-0.81,-0.14] alt 30%
+14b correndo       35.77–36.97 (1.20 s)  [altura mín. 25%]
+   1º: d3[-0.87,-0.34] alt 26% d4[-0.33,0.20] alt 26%
+   últ: d3[-0.14,0.37] alt 26% d4[0.39,0.93] alt 26%
+15 enchendo        36.97–40.37 (3.40 s)  [altura mín. 25%]
+   1º: d3[0.07,0.82] alt 28% d4[-0.68,0.04] alt 28%
+   últ: d3[0.07,0.80] alt 27% d4[-0.67,0.04] alt 27%
+17 ve              40.37–41.43 (1.07 s)  [altura mín. 40%]
+   1º: pedro[-0.76,0.76] alt 80%
+   últ: pedro[-0.81,0.81] alt 85%
+17b desaba         41.43–43.57 (2.13 s)  [altura mín. 25%]
+   1º: pedro[-0.04,0.88] alt 37% jesus[-0.88,0.06] alt 37%
+   últ: pedro[-0.03,0.83] alt 26% jesus[-0.88,0.06] alt 37%
+18 pecador         43.57–46.97 (3.40 s)  [altura mín. 35%]
+   1º: pedro[-0.81,0.81] alt 47%
+   últ: pedro[-0.83,0.83] alt 48%
+19 geral           46.97–48.53 (1.57 s)  [altura mín. 25%]
+   1º: d3[0.07,0.75] alt 26% d4[-0.63,0.04] alt 26%
+   últ: d3[0.07,0.75] alt 26% d4[-0.63,0.04] alt 26%
+19b tiago joao     48.53–50.83 (2.30 s)  [altura mín. 35%]
+   1º: d3[-0.82,-0.02] alt 42% d4[0.02,0.83] alt 43%
+   últ: d3[-0.85,-0.02] alt 43% d4[0.02,0.86] alt 44%
+20 segura          50.83–53.23 (2.40 s)  [altura mín. 25%]
+   1º: jesus[-0.87,0.06] alt 37% pedro[-0.03,0.84] alt 26%
+   últ: jesus[-0.89,0.06] alt 37% pedro[-0.04,0.84] alt 26%
+21 nao tenha medo  53.23–55.37 (2.13 s)  [altura mín. 40%]
+   1º: jesus[-0.76,0.76] alt 80%
+   últ: jesus[-0.81,0.81] alt 85%
+21b pescar gente   55.37–56.73 (1.37 s)  [altura mín. 40%]
+   1º: jesus[-0.66,0.66] alt 69%
+   últ: jesus[-0.69,0.69] alt 73%
+22 encostam        56.73–58.57 (1.83 s)  [altura mín. 25%]
+   1º: d3[-0.16,0.36] alt 26% d4[0.32,0.89] alt 28%
+   últ: d3[-0.87,-0.31] alt 27% d4[-0.39,0.18] alt 29%
+23 largam          58.57–59.47 (0.90 s)  [altura mín. 35%]
+   1º: pedro[-0.22,0.58] alt 42%
+   últ: pedro[-0.22,0.58] alt 42%
+24 seguem          59.47–61.77 (2.30 s)  [altura mín. 25%]
+   1º: jesus[-0.34,0.15] alt 26% pedro[-0.88,-0.39] alt 26%
+   últ: jesus[0.38,0.87] alt 26% pedro[-0.15,0.33] alt 26%
+25 deixados        61.77–66.17 (4.40 s)
+   1º: 
+   últ: 
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 13 rasga a rede 33% | 15 enchendo os peixes 12%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

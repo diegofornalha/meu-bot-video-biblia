@@ -1,0 +1,99 @@
+cortado =>    ✗ 54.00 jesus cortado x[-3.61,-1.65] 
+citado =>  51.30 jesus é citado na frase (51.30–51.62) e está fora do _foco 
+antebracoX =>    ✗ 54.00 jesus: ANTEBRAÇOS EM X 
+quadril =>    ✗ 54.03 MÃO NO QUADRIL com o cotovelo para fora: jesus1 (2 quadros) 
+fala =>    ✗ 54.00 FALA com olhos diferentes: fala(falaCalmo ↔ alegre) 
+brilho =>    ✗ 62.80–63.10 brilho 114→148 (> 30 em 0,5 s) 
+brilhoCorte =>  14.97 BRILHO salta 102 → 62 em 0.17 s (atravessa o corte 05b afasta → 06 ensina) 
+cabecaFora =>  25.00 pedro: cabeça fora do quadro (em cima) com o tronco dentro 
+palmaVertical =>    ✗ 54.00 jesus fala com a PALMA VERTICAL (regra 75: palma para cima) 
+fatia =>    ✗ 47.50 d4: FATIA na borda de lado do quadro 
+maosDadas =>    ✗ 1.00 MÃOS de pedro e d1 a 1.0% da largura (parecem de mãos dadas) 
+maoCabeca =>    ✗ 60.50 MÃO de pedro na cabeça de jesus (-3.9% do contorno) 
+bracoT =>    ✗ 54.10 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus1 (4 quadros) 
+grupoPouco =>  47.50 GRUPO "geral (Tiago e João; André atrás)": só 1 pessoas inteiras (< 2) 
+ceuFaixa =>    ✗ 10.80 céu cinza no alto (max−min 4, lum 74) 
+palmaBarba =>  54.00 PALMA de jesus na cabeça/barba (ponta dos dedos em v 406 < 479) 
+altZero =>    ✗ 54.00 plano 21 nao tenha medo com _foco e _alt = 0 (a altura mínima não é conferida) 
+figRosto =>    ✗ 17.00 FIGURANTE a1 com o rosto coberto por jesus 
+jumpCut =>    ✗ 31.70 JUMP CUT de pedro no corte 11 lanca → 12 peixe (tamanho 0% < 15%, deslocamento 3% < 10%) 
+surge =>  47.63 CARTÃO d4 SURGE de um quadro para o outro no plano 19 geral
+citadoEscondido =>  51.30 CITADO jesus com o rosto escondido atrás de d5 
+bracoEnganchado =>  47.50 MÃO de d3 a 5.7% do braço de d4 (braços enganchados) 
+translucido =>    ✗ 47.50 d4 TRANSLÚCIDO (opacidade 0.50) 
+tinge =>    ✗ 54.33 COR DO ROSTO de jesus muda 18% dentro do plano (> 15%: pele/roupa nunca mudam de cor) 
+tingeCorte =>    ✗ 27.27 COR DO ROSTO de pedro muda 57% no corte 09 mestre → 10 eu vou (> 15%) 
+maoBarba =>    ✗ 54.00 MÃO de jesus a 1.0% da própria cabeça/barba (< 3%) 
+cabeca12 =>  47.50 CABEÇAS DESENHADAS de d3 e d4 com vão de -149 px (< 11 px = 1% da largura) [regras 188/193] 
+rostoTodos =>  47.50 ROSTO de d3 coberto pela cabeça de d4 (todos os cartões: 71 px < 178) 
+objCortado =>    ✗ 33.40 OBJETO-CHAVE a rede a menos de 5% da borda (-1.3%) 
+objBorda =>    ✗ 33.40 OBJETO-CHAVE a rede a menos de 5% da borda (3.6%) 
+olhar =>    ✗ 41.03 OLHAR: pedro não vira para o alvo (look 0.00, cabeça 0.0) 
+sentado =>    ✗ 21.00 jesus SENTADO com câmera baixa e SEM o tampo entre a câmera e ele 
+figuraLuz =>    ✗ 54.00 FIGURA DE LUZ jesus: Deus só como luz 
+letra =>    ✗ 54.00 jesus com rolo de TRAÇOS (lê como escrita) 
+maoMeio =>  54.20 MÃO esquerda de jesus no meio (v 534, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) 
+semSolas =>    ✗ 44.00 pedro AJOELHADO sem o marcador (as solas à mostra: regra 53) 
+ajoelhaBaixo =>    ✗ 44.00 pedro AJOELHADO (1.00) com câmera a 6° de cima (< 35°) 
+ajoelhaSalta =>    ✗ 41.55 AJOELHA de pedro SALTA 1.00 num quadro (regra 2) 
+sentadoFrente =>  60.50 pedro SENTADO com câmera baixa e SEM o tampo entre a câmera e ele 
+cabeloMao =>    ✗ 54.00 MÃO esquerda de jesus a -0.7% do cabelo/barba DESENHADO (< 3%: regra 199) 
+maoEncosta =>  1.00 MÃO esquerda de pedro a -4.5% (-49 px) do contorno de d1 (< 3%: encostando nele) 
+grupoGeralVerbo =>    ✗ 47.50 GRUPO "geral (Tiago e João; André atrás)" isento como 'geral' num plano de VERBO (regras 7/51: no verbo, todos com ≥ 25%) 
+grupoSemAlt =>  47.50 GRUPO "geral (Tiago e João; André atrás)" sem _alt (regra 64: a altura mínima vale para todos do grupo) 
+grupoBaixo =>  47.50 GRUPO "geral (Tiago e João; André atrás)": d3 com 20% < 25% da altura (regras 7/51) 
+contornoBarco =>    ✗ 21.00 CONTORNO de o 2º barco encosta na cabeça de jesus (vão 0 px < 22: regra 109) 
+pesFora =>  21.00 SOBRE A ÁGUA: os PÉS de jesus fora do quadro (pedido: mostrar os pés na superfície) 
+foraSuperficie =>    ✗ 8.00 SOBRE A ÁGUA: jesus fora da superfície (y 0.30) 
+noLago =>  47.50 d3 NO LAGO (x 0.8, z -18.4) sem estar no barco nem declarado sobre a água 
+medoSorri =>    ✗ 39.00 MEDO de d4 com SORRISO ('alegre': regra 36) 
+medoErgue =>  39.00 MEDO de d3 com o braço ERGUIDO acima do ombro (regra 36 lê como festa) 
+jesusBravo =>  54.00 JESUS com cara de raiva ('angry') 
+geralReage =>    ✗ 17.40 GERAL REAGE: a1 troca de expressão ('alegre' → 'medo') no plano geral (reação = plano ≥ 25%) 
+geralRema =>  17.47 GERAL AGE: a1 muda de pose/ação no plano geral (a mão anda 53: ação = plano ≥ 25%, regras 7/51/64) 
+geralAjoelha =>  17.40 GERAL AGE: a1 muda de pose/ação no plano geral (ajoelha: ação = plano ≥ 25%, regras 7/51/64) 
+geralTitulo =>  55.80 GERAL no momento-título (55.46 s em diante: o título pede ≥ 25%, regras 7/51/64) 
+verboSemFoco =>    ✗ 57.00 VERBO SEM FOCO: o plano 22 encostam tem verbo (ACOES) e _foco vazio (declare _foco/_grupo/_alt) 
+declFalta =>    ✗ 57.00 DECLARAÇÃO FALTANDO: o plano 22 encostam sem _partida 
+maoQuadrilDentro =>    ✗ 54.03 MÃO NO QUADRIL de jesus (esquerda: punho em u 196, v 640, cotovelo dobrado 78°) 
+maoQuadril2 =>    ✗ 54.02 MÃO NO QUADRIL de jesus (esquerda: punho em u 196, v 640, cotovelo dobrado 78°) 
+gestoReto =>    ✗ 51.80 MÃO NO QUADRIL de jesus (esquerda: punho em u 156, v 643, cotovelo dobrado 70°) 
+maoBarriga =>  54.03 MÃO NA BARRIGA de jesus com o cotovelo para fora (esquerda: punho em u 262, v 585, cotovelo 68 px para fora do ombro, dobrado 109°) 
+bracoT474 =>    ✗ 54.10 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus1 (4 quadros) 
+keysBuraco =>    ✗ 55.47 PALAVRA da fala em 55.46–55.84 fora da KEYS_I (sem filtro de piscada) 
+lancaLonge =>    ✗ 30.33 LANÇA: a rede sai a 3.1% da largura das mãos de pedro (> 3%) 
+lancaSalta =>    ✗ 30.52 LANÇA: a rede SALTA 5.2% da largura num quadro (> 5%: regra 47) 
+lancaFlutua =>    ✗ 30.88 LANÇA: a rede não pousou na água (y 0.05 m) 
+lancaTarde =>    ✗ 30.40 LANÇA: a rede pousa em 30.89 s, depois de "lançam" (30,88: regra 32, chega na palavra) 
+lancaDupla =>    ✗ 30.43 LANÇA: a rede ainda DESENHADA nas mãos de pedro depois da soltura (dois donos: regra 46) 
+lancaSem =>    ✗ 30.00 LANÇA: pedro sem a rede nas mãos antes da soltura 
+aponta31 =>    ✗ 35.00 APONTA: a mão de pedro a 31.0° da linha ombro → alvo (> 30°: regra 173) 
+apontaAtras =>    ✗ 55.80 APONTA: o alvo está ATRÁS da câmera (o lado na tela sai invertido: regra 187) 
+afunda67 =>  39.78 AFUNDANDO: a borda livre do barco 1 só caiu para 67.0% (> 66,7%: não lê "quase afundando") 
+afundaConves =>    ✗ 39.50 AFUNDANDO: o convés do barco 1 abaixo da água (-0.010 m): afundou de vez, não "quase" 
+afundaSalta =>    ✗ 39.00 AFUNDANDO: o barco 1 SALTA 0.021 m num quadro (> 0,02: regra 2) 
+afundaDesfeito =>    ✗ 49.00 AFUNDADO DESFEITO: o barco 2 voltou a boiar alto depois de "afundando" (regra 169) 
+encheEncolhe =>    ✗ 37.52 ENCHENDO: os peixes do barco 2 ENCOLHEM (0.60 → 0.58) 
+encheIncompleto =>  37.97 ENCHENDO: o barco 2 não ficou cheio no fim (1.00) 
+peixesSomem =>    ✗ 40.60 PEIXES SUMIRAM: o barco 2 sem os peixes depois de "enchendo" (regra 169) 
+aosPes91 =>    ✗ 51.50 AOS PÉS: pedro de joelhos a 0.91 m de jesus (> 0,9 m: não está aos pés) 
+aosPesSentado =>  42.00 AOS PÉS: jesus não está em pé 
+largaLonge =>    ✗ 58.63 LARGA: a rede começa a cair a 3.1% da largura da mão de pedro (> 3%) 
+largaFlutua =>  58.98 LARGA: a rede largada não chegou ao chão (fundo a 0.05 m: regra 138, sem apoio) 
+largaFlutuaDepois =>    ✗ 60.00 LARGA: a rede largada FLUTUA (fundo a 0.05 m) depois de cair 
+largaDupla =>    ✗ 58.73 LARGA: a rede ainda desenhada na mão de pedro depois de largar (dois donos: regra 46) 
+redeDupla =>    ✗ 32.00 REDE DUPLA: d1 com a rede desenhada e a rede 3D à vista (regra 46) 
+aperta49 =>  9.93 APERTA: a1 chegou só 0.49 m mais perto de jesus (< 0,5 m: regra 10)
+apertaRecua =>    ✗ 9.33 APERTA: a1 se AFASTA de jesus 
+rasgaAntes =>    ✗ 33.10 RASGA: a rede já rasgada antes da palavra 
+rasgaPouco =>    ✗ 33.95 RASGA: depois de "rasgar" a rede não mostra o buraco aberto 
+luzVisivel =>    ✗ 54.00 LUZ à vista (nesta história Deus não aparece: nenhuma luz, coluna ou brilho) 
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+jumpCut78 =>  16.40 JUMP CUT de jesus no corte 06 ensina → 06b geral (regra 78: mesmo ângulo, Δ 0° < 15°, tamanho 11% e deslocamento 12% < 15%) 
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+partidaCurta =>  PARTIDA de jesus: 9% da largura (< 33%)
+dipsSintetico => quadro escuro dips-sintetico 60 [30]
