@@ -1,0 +1,2 @@
+  // [165] os adereços e marcas próprios voltam ao estado de base em TODO quadro (regra 198)
+  BALANCA165.m.visible = false; TIG165.visible = false; TIG165.scale.setScalar(1); TIG165.userData.parede.material.color.set(COR_TIG165_PAREDE); TIG165.userData.fundo.material.color.set(COR_TIG165_FUNDO); _tigela165 = null; _senta165 = null; _bal165 = null; _paz165 = null; _rej165 = null; _deus165 = null; _bemav165 = null; _sobe165 = null; _aponta165 = null;

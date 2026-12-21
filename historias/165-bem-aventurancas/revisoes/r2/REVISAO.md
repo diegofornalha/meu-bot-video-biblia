@@ -1,0 +1,5 @@
+Rodada 2: REPROVADO por 1 bloqueante (01, 21 e 14 aceitos). Evidências: scratchpad/rev166/r2/k/ (a.png, b.png, p09.png).
+
+1. Plano 09 "pobre" (16,33–18,70): a concha virou braços em "T" (regras 132/176/85): braços abertos na horizontal, cotovelos na altura do ombro, mãos junto do pescoço/ombros e longe uma da outra; pose parada o plano inteiro; rosto neutro; a cabeça quase não abaixa em "pobre" (17,32). Sem som lê garçom/robô segurando duas tigelinhas.
+   Pedido: concha à altura do peito (v≈490–520), abaixo do queixo; cotovelos colados ao corpo; as duas mãos lado a lado perto da linha do meio, cada uma do seu lado, sem cruzar; a concha sobe animada em ~0,4 s antes de "pobre" (ou começar de mãos baixas à frente, perto da final, e subir pouco; ou o corte já começa com a pose final e o movimento vai na cabeça); cabeça inclina de verdade, rosto humilde (boca falaN, olhar para baixo); caso de AUDIT "cotovelo na altura do ombro com a mão junto ao ombro" (falha + limite exato); conferir W13 e 197 na pose nova.
+Não bloqueante: 18, o "ergue o rosto" em "ver" quase não aparece.
