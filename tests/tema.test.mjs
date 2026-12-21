@@ -37,9 +37,16 @@ test('contraste AA (4,5:1 no texto; 3:1 na borda dos campos) nos dois temas', ()
   const lum = h => { const n = h.replace('#', ''), c = [0, 2, 4].map(i => parseInt(n.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const razao = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const claro = vars(mClaro[1]), temas = { claro, escuro: { ...claro, ...vars(mEscuro[1]) } };
-  const texto = [['--tinta', '--fundo'], ['--tinta', '--cartao'], ['--tinta', '--campo'], ['--sutil', '--fundo'], ['--sutil', '--cartao'], ['--sutil', '--campo'], ['--titulo', '--fundo'], ['--erro', '--cartao'], ['--ok', '--cartao'], ['--link', '--cartao'], ['--sobre-ouro', '--ouro'], ['--sobre-leve', '--leve'], ['--sobre-perigo', '--perigo']];
+  const texto = [['--tinta', '--fundo'], ['--tinta', '--cartao'], ['--tinta', '--campo'], ['--sutil', '--fundo'], ['--sutil', '--cartao'], ['--sutil', '--campo'], ['--titulo', '--fundo'], ['--erro', '--cartao'], ['--ok', '--cartao'], ['--link', '--cartao'], ['--sobre-ouro', '--ouro'], ['--sobre-leve', '--leve'], ['--sobre-perigo', '--perigo'], ['--sobre-acao', '--acao'], ['--aviso', '--cartao'], ['--cartao', '--ok']];
   for (const [nome, t] of Object.entries(temas)) {
     for (const [a, b] of texto) { const r = razao(t[a], t[b]); assert.ok(r >= 4.5, `${nome}: ${a} sobre ${b} dá ${r.toFixed(2)}:1`); }
     for (const b of ['--cartao', '--campo']) { const r = razao(t['--borda-campo'], t[b]); assert.ok(r >= 3, `${nome}: --borda-campo sobre ${b} dá ${r.toFixed(2)}:1`); }
   }
+});
+
+test('o escuro usa as cores do tema escuro do app (tokens.css do meu-bot)', () => {
+  // Fundo, cartão, controle, texto, apoio, linha, destaque e estados: os mesmos valores do app, para a página não destoar.
+  const app = { '--fundo': '#111317', '--cartao': '#1a1d23', '--campo': '#20242b', '--tinta': '#e8eaed', '--sutil': '#9aa3ad', '--linha': '#2a2f37', '--acao': '#6c9cff', '--sobre-acao': '#0b1020', '--link': '#6c9cff', '--ok': '#4ccb7f', '--aviso': '#f0b24a', '--ouro': '#f0b24a', '--erro': '#ff6b6b', '--titulo': '#e8eaed' };
+  const escuro = vars(mEscuro[1]);
+  for (const [k, v] of Object.entries(app)) assert.equal(escuro[k], v, `${k} no escuro`);
 });

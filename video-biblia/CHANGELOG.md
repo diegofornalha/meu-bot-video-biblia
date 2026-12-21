@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.2
+
+- No tema escuro, a página do Estúdio usa as mesmas cores do app: fundo e cartões cinza-azulados, texto claro, botões
+  azuis, verde para "pronto", âmbar para "em andamento" e "programado", vermelho para erro. Antes o escuro era roxo e
+  dourado e destoava do resto da janela. O tema claro não mudou.
+
 ## 0.6.1
 
 - O andamento da série não mostra mais um "null" solto quando não há removidos no YouTube.
