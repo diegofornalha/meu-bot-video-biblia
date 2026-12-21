@@ -45,9 +45,9 @@
   "em": "2026-12-21T21:06:44.072Z"
  },
  "v180": {
-  "etapa": "revisao",
-  "nota": "maestro: revisor r1",
-  "em": "2026-12-21T21:49:17.300Z"
+  "etapa": "correcao",
+  "nota": "maestro: antes da r1: contraste regra 42 nos planos 08/17 e personagens pequenos nos planos da sala",
+  "em": "2026-12-21T21:59:36.747Z"
  },
  "v181": {
   "etapa": "construindo",
