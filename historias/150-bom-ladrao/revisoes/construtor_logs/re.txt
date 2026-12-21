@@ -1,0 +1,5 @@
+brilho 4.2 5.0 brilho
+glowChao 42.4 42.6 GLOW CORTADO NO CHÃO
+glowChaoLimite 42.4 42.6 GLOW CORTADO NO CHÃO: degrau de 8
+peleMauLimite 4.4 4.6 PELE de mau fora da faixa (-30.
+tuLimite 10.5 10.7 VOCÊ: a palma de mau não sai para o lado (o punho 29.99

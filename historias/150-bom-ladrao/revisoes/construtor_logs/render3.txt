@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/150-bom-ladrao/out/video.mp4 1476 frames 97s
+video,49.233333,
+audio,49.206009
+→ /Users/meu-box/Desktop/vídeos/video/v151/147_bom-ladrao-na-cruz_cartoon.mp4
+FIM 0

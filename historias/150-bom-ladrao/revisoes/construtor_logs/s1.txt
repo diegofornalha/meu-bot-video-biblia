@@ -1,0 +1,153 @@
+01 morro           0.00–2.97 (2.97 s)  [altura mín. 25%]
+   1º: bom[-0.92,-0.44] alt 25% jesus[-0.23,0.24] alt 25% mau[0.44,0.94] alt 25%
+   últ: bom[-0.97,-0.46] alt 26% jesus[-0.25,0.25] alt 26% mau[0.46,0.98] alt 26%
+   ✗ 23 x desde 0.00 : bom pequeno 25% < 25%
+   ✗ 25 x desde 0.00 : jesus pequeno 25% < 25%
+02 espera          2.97–5.43 (2.47 s)  [altura mín. 40%]
+   1º: bom[-0.68,0.68] alt 71%
+   últ: bom[-0.71,0.71] alt 74%
+03 outro           5.43–8.27 (2.83 s)  [altura mín. 30%]
+   1º: jesus[-0.95,-0.16] alt 41% mau[0.17,1.00] alt 43%
+   últ: jesus[-0.99,-0.17] alt 43% mau[0.18,1.03] alt 44%
+   ✗ 69 x desde 5.97 : mau cortado x[0.17,1.00]
+   ✗ 53 x desde 6.50 : GRUPO "os dois": só 1 pessoas inteiras (< 2)
+   ✗ 9 x desde 6.50 : CITADO mau cortado pela borda
+   ✗ 36 x desde 7.07 : mau: FATIA na borda de lado do quadro
+04 provoca         8.27–9.93 (1.67 s)  [altura mín. 40%]
+   1º: mau[-0.45,0.89] alt 70%
+   últ: mau[-0.47,0.93] alt 73%
+   ✗ 50 x desde 8.27 : jesus: FATIA na borda de lado do quadro
+05 zomba           9.93–13.47 (3.53 s)  [altura mín. 30%]
+   1º: jesus[-1.02,-0.18] alt 43% mau[0.18,1.02] alt 43%
+   últ: jesus[-1.06,-0.19] alt 45% mau[0.19,1.06] alt 45%
+   ✗ 106 x desde 9.93 : jesus cortado x[-1.02,-0.18]
+   ✗ 106 x desde 9.93 : mau cortado x[0.18,1.02]
+   ✗ 106 x desde 9.93 : jesus: FATIA na borda de lado do quadro
+   ✗ 106 x desde 9.93 : GRUPO "os dois": só 0 pessoas inteiras (< 2)
+   ✗ 1 x desde 9.93 : EXPRESSÃO de mau salta no corte 04 provoca → 05 zomba ('sorrisoFalso' → 'perplexo': regra 81)
+   ✗ 1 x desde 9.93 : OLHO DESENHADO de mau muda no corte 04 provoca → 05 zomba ('sorrisoFalso' → 'perplexo': sorrisoFalso → perplexo; pálpebra/sobrancelha saltam: a troca é DENTRO do plano)
+   ✗ 103 x desde 10.03 : mau: FATIA na borda de lado do quadro
+   ✗ 24 x desde 10.47 : CITADO jesus cortado pela borda
+06 vira            13.47–16.43 (2.97 s)  [altura mín. 40%]
+   1º: bom[-0.89,0.45] alt 70%
+   últ: bom[-0.93,0.47] alt 73%
+   ✗ 89 x desde 13.47 : jesus: FATIA na borda de lado do quadro
+   ✗ 1 x desde 13.47 : EXPRESSÃO de mau salta no corte 05 zomba → 06 vira ('perplexo' → 'sorrisoFalso': regra 81)
+   ✗ 1 x desde 13.47 : MÃO esquerda de mau ERGUIDA cai no corte 05 zomba → 06 vira (v 560 → 690)
+   ✗ 1 x desde 13.47 : OLHO DESENHADO de mau muda no corte 05 zomba → 06 vira ('perplexo' → 'sorrisoFalso': perplexo → sorrisoFalso; pálpebra/sobrancelha saltam: a troca é DENTRO do plano)
+07 corta           16.43–19.50 (3.07 s)  [altura mín. 25%]
+   1º: bom[-0.99,-0.46] alt 27% jesus[-0.25,0.24] alt 26% mau[0.45,0.96] alt 26%
+   últ: bom[-1.02,-0.48] alt 27% jesus[-0.26,0.25] alt 27% mau[0.47,1.00] alt 27%
+   ✗ 48 x desde 17.90 : bom cortado x[-1.00,-0.47]
+   ✗ 37 x desde 18.27 : GRUPO "os três": só 2 pessoas inteiras (< 3)
+   ✗ 19 x desde 18.87 : bom: FATIA na borda de lado do quadro
+08 culpa           19.50–22.47 (2.97 s)  [altura mín. 30%]
+   1º: bom[-1.03,-0.17] alt 45% jesus[0.16,0.98] alt 42%
+   últ: bom[-1.07,-0.18] alt 46% jesus[0.17,1.02] alt 44%
+   ✗ 89 x desde 19.50 : bom cortado x[-1.03,-0.17]
+   ✗ 40 x desde 21.13 : jesus cortado x[0.17,1.00]
+   ✗ 89 x desde 19.50 : bom: FATIA na borda de lado do quadro
+   ✗ 89 x desde 19.50 : GRUPO "os dois": só 1 pessoas inteiras (< 2)
+   ✗ 5 x desde 19.77 : CITADO bom cortado pela borda
+   ✗ 1 x desde 19.80 : MÃO esquerda de bom SALTA 5.6% da largura num quadro (> 5%: regra 2)
+   ✗ 77 x desde 19.90 : MÃO NO PEITO de bom (u 294, v 536) sem a checagem _maoPeito ligada
+   ✗ 2 x desde 21.53 : CITADO jesus cortado pela borda
+09 quieto          22.47–24.17 (1.70 s)  [altura mín. 40%]
+   1º: bom[-0.70,0.70] alt 73%
+   últ: bom[-0.73,0.73] alt 75%
+   ✗ 51 x desde 22.47 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+10 olha            24.17–26.40 (2.23 s)  [altura mín. 30%]
+   1º: bom[-1.09,-0.14] alt 49% jesus[0.12,0.98] alt 44%
+   últ: bom[-1.14,-0.15] alt 51% jesus[0.14,1.03] alt 46%
+   ✗ 67 x desde 24.17 : bom cortado x[-1.09,-0.14]
+   ✗ 35 x desde 25.23 : jesus cortado x[0.13,1.00]
+   ✗ 67 x desde 24.17 : bom: FATIA na borda de lado do quadro
+   ✗ 67 x desde 24.17 : GRUPO "os dois": só 1 pessoas inteiras (< 2)
+   ✗ 67 x desde 24.17 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 14 x desde 25.93 : jesus: FATIA na borda de lado do quadro
+11 lembra          26.40–29.47 (3.07 s)  [altura mín. 35%]
+   1º: bom[-1.21,-0.20] alt 52% jesus[0.21,1.28] alt 55%
+   últ: bom[-1.26,-0.21] alt 54% jesus[0.22,1.33] alt 56%
+   ✗ 92 x desde 26.40 : bom cortado x[-1.21,-0.20]
+   ✗ 92 x desde 26.40 : jesus cortado x[0.21,1.28]
+   ✗ 92 x desde 26.40 : jesus: FATIA na borda de lado do quadro
+   ✗ 92 x desde 26.40 : bom: FATIA na borda de lado do quadro
+   ✗ 92 x desde 26.40 : mão de jesus a menos de 5% da borda (x 1.02)
+   ✗ 92 x desde 26.40 : GRUPO "os dois": só 0 pessoas inteiras (< 2)
+   ✗ 92 x desde 26.40 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 1 x desde 26.40 : JUMP CUT de bom no corte 10 olha → 11 lembra (tamanho 2% < 15%, deslocamento 4% < 10%)
+   ✗ 15 x desde 26.60 : CITADO jesus cortado pela borda
+   ✗ 6 x desde 27.47 : CITADO bom cortado pela borda
+12 responde        29.47–32.07 (2.60 s)  [altura mín. 40%]
+   1º: jesus[-0.52,0.82] alt 70%
+   últ: jesus[-0.54,0.85] alt 73%
+   ✗ 78 x desde 29.47 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+13 hoje            32.07–34.23 (2.17 s)  [altura mín. 30%]
+   1º: bom[-1.07,-0.18] alt 46% jesus[0.17,1.02] alt 44%
+   últ: bom[-1.11,-0.19] alt 47% jesus[0.18,1.06] alt 45%
+   ✗ 65 x desde 32.07 : bom cortado x[-1.07,-0.18]
+   ✗ 65 x desde 32.07 : jesus cortado x[0.17,1.02]
+   ✗ 65 x desde 32.07 : bom: FATIA na borda de lado do quadro
+   ✗ 65 x desde 32.07 : GRUPO "os dois": só 0 pessoas inteiras (< 2)
+   ✗ 65 x desde 32.07 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 61 x desde 32.20 : jesus: FATIA na borda de lado do quadro
+   ✗ 12 x desde 33.30 : CITADO bom cortado pela borda
+14 paraiso         34.23–36.00 (1.77 s)  [altura mín. 30%]
+   1º: bom[-0.86,-0.08] alt 40% jesus[0.09,0.87] alt 41%
+   últ: bom[-0.90,-0.09] alt 42% jesus[0.09,0.91] alt 43%
+   ✗ 53 x desde 34.23 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 53 x desde 34.23 : GLOW COM BORDA DURA: a peça 'p' salta 27.7 de luminância em 2 px numa linha (≥ 12: regra 140)
+   ✗ 1 x desde 34.23 : JUMP CUT de bom no corte 13 hoje → 14 paraiso (tamanho 15% < 15%, deslocamento 9% < 10%)
+   ✗ 1 x desde 34.23 : JUMP CUT de jesus no corte 13 hoje → 14 paraiso (tamanho 10% < 15%, deslocamento 7% < 10%)
+   ✗ 15 x desde 34.23 : BRILHO salta 101 → 166 em 0.50 s (atravessa o corte 13 hoje → 14 paraiso)
+15 contraste       36.00–38.37 (2.37 s)  [altura mín. 25%]
+   1º: bom[-0.95,-0.45] alt 25% jesus[-0.24,0.24] alt 25% mau[0.45,0.95] alt 25%
+   últ: bom[-0.99,-0.47] alt 27% jesus[-0.25,0.25] alt 26% mau[0.47,0.99] alt 27%
+   ✗ 71 x desde 36.00 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 15 x desde 36.00 : BRILHO salta 167 → 99 em 0.50 s (atravessa o corte 14 paraiso → 15 contraste)
+16 insulta         38.37–39.90 (1.53 s)  [altura mín. 40%]
+   1º: mau[-0.45,0.89] alt 70%
+   últ: mau[-0.47,0.93] alt 73%
+   ✗ 46 x desde 38.37 : jesus: FATIA na borda de lado do quadro
+   ✗ 46 x desde 38.37 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+17 acolhido        39.90–42.97 (3.07 s)  [altura mín. 30%]
+   1º: bom[-1.07,-0.17] alt 46% jesus[0.16,1.00] alt 43%
+   últ: bom[-1.11,-0.18] alt 48% jesus[0.17,1.05] alt 45%
+   ✗ 92 x desde 39.90 : bom cortado x[-1.07,-0.17]
+   ✗ 92 x desde 39.90 : jesus cortado x[0.16,1.00]
+   ✗ 92 x desde 39.90 : bom: FATIA na borda de lado do quadro
+   ✗ 92 x desde 39.90 : GRUPO "os dois": só 1 pessoas inteiras (< 2)
+   ✗ 92 x desde 39.90 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 1 x desde 39.90 : EXPRESSÃO de mau salta no corte 16 insulta → 17 acolhido ('perplexo' → 'sorrisoFalso': regra 81)
+   ✗ 1 x desde 39.90 : MÃO esquerda de mau ERGUIDA cai no corte 16 insulta → 17 acolhido (v 560 → 690)
+   ✗ 1 x desde 39.90 : OLHO DESENHADO de mau muda no corte 16 insulta → 17 acolhido ('perplexo' → 'sorrisoFalso': perplexo → sorrisoFalso; pálpebra/sobrancelha saltam: a troca é DENTRO do plano)
+   ✗ 8 x desde 40.03 : CITADO bom cortado pela borda
+   ✗ 50 x desde 41.30 : jesus: FATIA na borda de lado do quadro
+   ✗ 28 x desde 42.03 : GLOW COM BORDA DURA: a peça 'p' salta 12.8 de luminância em 2 px numa linha (≥ 12: regra 140)
+18 respiro         42.97–44.27 (1.30 s)  [altura mín. 40%]
+   1º: bom[-0.85,0.55] alt 73%
+   últ: bom[-0.88,0.56] alt 75%
+   ✗ 39 x desde 42.97 : LUZ atrás de bom fraca: só +38.4 de luminância no halo (< 40: regra 42, lê da cor do fundo)
+   ✗ 39 x desde 42.97 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 39 x desde 42.97 : GLOW COM BORDA DURA: a peça 'p' salta 41.1 de luminância em 2 px numa linha (≥ 12: regra 140)
+19 cena            44.27–46.43 (2.17 s)  [altura mín. 25%]
+   1º: bom[-0.94,-0.44] alt 25% jesus[-0.24,0.25] alt 26% mau[0.46,0.98] alt 26%
+   últ: bom[-0.91,-0.43] alt 25% jesus[-0.23,0.24] alt 25% mau[0.44,0.94] alt 25%
+   ✗ 65 x desde 44.27 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 65 x desde 44.27 : GLOW COM BORDA DURA: a peça 'p' salta 41.5 de luminância em 2 px numa linha (≥ 12: regra 140)
+   ✗ 32 x desde 45.37 : bom pequeno 25% < 25%
+   ✗ 25 x desde 45.60 : jesus pequeno 25% < 25%
+20 muda            46.43–49.23 (2.80 s)  [altura mín. 30%]
+   1º: bom[-1.11,-0.19] alt 47% jesus[0.20,1.15] alt 49%
+   últ: bom[-1.18,-0.20] alt 50% jesus[0.21,1.23] alt 52%
+   ✗ 84 x desde 46.43 : bom cortado x[-1.11,-0.19]
+   ✗ 84 x desde 46.43 : jesus cortado x[0.20,1.15]
+   ✗ 84 x desde 46.43 : jesus: FATIA na borda de lado do quadro
+   ✗ 84 x desde 46.43 : bom: FATIA na borda de lado do quadro
+   ✗ 84 x desde 46.43 : mão de jesus a menos de 5% da borda (x 0.92)
+   ✗ 84 x desde 46.43 : GRUPO "os dois": só 0 pessoas inteiras (< 2)
+   ✗ 84 x desde 46.43 : MÃO NO PEITO de bom (u 292, v 534) sem a checagem _maoPeito ligada
+   ✗ 84 x desde 46.43 : GLOW COM BORDA DURA: a peça 'p' salta 40.6 de luminância em 2 px numa linha (≥ 12: regra 140)
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 4742

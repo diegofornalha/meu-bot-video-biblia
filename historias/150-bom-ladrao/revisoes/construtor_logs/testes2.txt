@@ -1,0 +1,5 @@
+brilho =>    ✗ 4.20–4.53 brilho 93→130 (> 30 em 0,5 s) 
+glowChao =>  42.40 GLOW CORTADO NO CHÃO: degrau de 77.7 de luminância numa linha reta (≥ 8: a borda do quad atravessa o chão, regra 140) 
+glowChaoLimite =>  42.40 GLOW CORTADO NO CHÃO: degrau de 8 de luminância numa linha reta (≥ 8: a borda do quad atravessa o chão, regra 140) 
+peleMauLimite =>    ✗ 4.40 PELE de mau fora da faixa (-30.29: > 30) 
+tuLimite =>    ✗ 10.50 VOCÊ: a palma de mau não sai para o lado (o punho 29.99 além do ombro < 30) 
