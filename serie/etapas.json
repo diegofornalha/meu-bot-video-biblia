@@ -35,9 +35,9 @@
   "em": "2026-12-22T08:23:45.716Z"
  },
  "v187": {
-  "etapa": "render",
-  "nota": "construtor (chat) r2: render 2188 quadros 72,93 s, decode ok, med OK (max 26,6)",
-  "em": "2026-12-22T08:27:29.654Z"
+  "etapa": "conferencias",
+  "nota": "construtor (chat) r2: oclu 0 hits, cortes ok, rosto x fundo >=10 (GL), cena.js md5 d7972ed1",
+  "em": "2026-12-22T08:27:33.216Z"
  },
  "v189": {
   "etapa": "planos",
