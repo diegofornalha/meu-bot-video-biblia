@@ -1,0 +1,894 @@
+{
+ "timestamps": [
+  {
+   "word": "o",
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "word": "centurião",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "tá",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "lá",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "em",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "Cafarnaúm,",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "oficial",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "romano,",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "vida",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "no",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "controle…",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "só",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "que",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "o",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "servo",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "dele",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "tá",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "em",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "casa,",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "paralítico",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "e",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "sofrendo",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "demais.",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "aí",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "ele",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "vai",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "direto",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "em",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "Jesus",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "e",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "solta:",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "“senhor,",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "meu",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "word": "servo",
+   "start": 0.12,
+   "end": 4.9
+  },
+  {
+   "word": "tá",
+   "start": 4.9,
+   "end": 5.34
+  },
+  {
+   "word": "deitado,",
+   "start": 5.34,
+   "end": 11.72
+  },
+  {
+   "word": "sofrendo",
+   "start": 11.82,
+   "end": 12.2
+  },
+  {
+   "word": "terrivelmente”,",
+   "start": 12.2,
+   "end": 13.28
+  },
+  {
+   "word": "e",
+   "start": 13.38,
+   "end": 13.62
+  },
+  {
+   "word": "jesus",
+   "start": 13.62,
+   "end": 13.84
+  },
+  {
+   "word": "já",
+   "start": 13.84,
+   "end": 14.06
+  },
+  {
+   "word": "responde:",
+   "start": 14.06,
+   "end": 14.66
+  },
+  {
+   "word": "“pode",
+   "start": 14.82,
+   "end": 15.0
+  },
+  {
+   "word": "deixar,",
+   "start": 15.0,
+   "end": 15.34
+  },
+  {
+   "word": "eu",
+   "start": 15.58,
+   "end": 15.72
+  },
+  {
+   "word": "vou",
+   "start": 15.72,
+   "end": 15.82
+  },
+  {
+   "word": "lá",
+   "start": 15.82,
+   "end": 16.0
+  },
+  {
+   "word": "e",
+   "start": 16.0,
+   "end": 16.1
+  },
+  {
+   "word": "curo",
+   "start": 16.1,
+   "end": 16.34
+  },
+  {
+   "word": "ele”.",
+   "start": 16.34,
+   "end": 16.56
+  },
+  {
+   "word": "do",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "word": "nada",
+   "start": 16.96,
+   "end": 17.24
+  },
+  {
+   "word": "o",
+   "start": 17.36,
+   "end": 17.42
+  },
+  {
+   "word": "centurião",
+   "start": 17.42,
+   "end": 17.8
+  },
+  {
+   "word": "fica",
+   "start": 17.8,
+   "end": 17.94
+  },
+  {
+   "word": "tipo:",
+   "start": 17.94,
+   "end": 18.7
+  },
+  {
+   "word": "“pera…",
+   "start": 18.7,
+   "end": 19.14
+  },
+  {
+   "word": "eu",
+   "start": 19.38,
+   "end": 19.46
+  },
+  {
+   "word": "nem",
+   "start": 19.46,
+   "end": 19.58
+  },
+  {
+   "word": "sou",
+   "start": 19.58,
+   "end": 19.76
+  },
+  {
+   "word": "digno",
+   "start": 19.76,
+   "end": 20.18
+  },
+  {
+   "word": "de",
+   "start": 20.18,
+   "end": 20.28
+  },
+  {
+   "word": "você",
+   "start": 20.28,
+   "end": 20.46
+  },
+  {
+   "word": "entrar",
+   "start": 20.46,
+   "end": 20.78
+  },
+  {
+   "word": "na",
+   "start": 20.78,
+   "end": 20.9
+  },
+  {
+   "word": "minha",
+   "start": 20.9,
+   "end": 21.02
+  },
+  {
+   "word": "casa;",
+   "start": 21.02,
+   "end": 21.42
+  },
+  {
+   "word": "fala",
+   "start": 21.64,
+   "end": 21.9
+  },
+  {
+   "word": "só",
+   "start": 21.9,
+   "end": 22.22
+  },
+  {
+   "word": "uma",
+   "start": 22.22,
+   "end": 22.36
+  },
+  {
+   "word": "palavra",
+   "start": 22.36,
+   "end": 22.8
+  },
+  {
+   "word": "e",
+   "start": 22.8,
+   "end": 22.96
+  },
+  {
+   "word": "ele",
+   "start": 22.96,
+   "end": 23.06
+  },
+  {
+   "word": "fica",
+   "start": 23.06,
+   "end": 23.26
+  },
+  {
+   "word": "curado”.",
+   "start": 23.26,
+   "end": 23.72
+  },
+  {
+   "word": "ele",
+   "start": 23.98,
+   "end": 24.18
+  },
+  {
+   "word": "explica,",
+   "start": 24.18,
+   "end": 24.62
+  },
+  {
+   "word": "na",
+   "start": 24.72,
+   "end": 24.76
+  },
+  {
+   "word": "maior",
+   "start": 24.76,
+   "end": 25.0
+  },
+  {
+   "word": "calma,",
+   "start": 25.0,
+   "end": 25.5
+  },
+  {
+   "word": "que",
+   "start": 25.58,
+   "end": 25.66
+  },
+  {
+   "word": "entende",
+   "start": 25.66,
+   "end": 26.08
+  },
+  {
+   "word": "de",
+   "start": 26.08,
+   "end": 26.2
+  },
+  {
+   "word": "autoridade:",
+   "start": 26.2,
+   "end": 26.82
+  },
+  {
+   "word": "ele",
+   "start": 27.1,
+   "end": 27.24
+  },
+  {
+   "word": "tem",
+   "start": 27.24,
+   "end": 27.4
+  },
+  {
+   "word": "soldados,",
+   "start": 27.4,
+   "end": 27.92
+  },
+  {
+   "word": "e",
+   "start": 28.2,
+   "end": 28.28
+  },
+  {
+   "word": "quando",
+   "start": 28.28,
+   "end": 28.44
+  },
+  {
+   "word": "manda",
+   "start": 28.44,
+   "end": 28.8
+  },
+  {
+   "word": "um",
+   "start": 28.8,
+   "end": 28.94
+  },
+  {
+   "word": "ir,",
+   "start": 28.94,
+   "end": 29.18
+  },
+  {
+   "word": "ele",
+   "start": 29.38,
+   "end": 29.48
+  },
+  {
+   "word": "vai;",
+   "start": 29.48,
+   "end": 29.74
+  },
+  {
+   "word": "quando",
+   "start": 29.98,
+   "end": 30.14
+  },
+  {
+   "word": "manda",
+   "start": 30.14,
+   "end": 30.46
+  },
+  {
+   "word": "vir,",
+   "start": 30.46,
+   "end": 30.68
+  },
+  {
+   "word": "ele",
+   "start": 30.96,
+   "end": 31.08
+  },
+  {
+   "word": "vem.",
+   "start": 31.08,
+   "end": 31.32
+  },
+  {
+   "word": "pra",
+   "start": 31.6,
+   "end": 31.7
+  },
+  {
+   "word": "ele,",
+   "start": 31.7,
+   "end": 31.98
+  },
+  {
+   "word": "basta",
+   "start": 32.18,
+   "end": 32.42
+  },
+  {
+   "word": "uma",
+   "start": 32.42,
+   "end": 32.84
+  },
+  {
+   "word": "palavra",
+   "start": 32.84,
+   "end": 33.3
+  },
+  {
+   "word": "de",
+   "start": 33.3,
+   "end": 33.5
+  },
+  {
+   "word": "Jesus.",
+   "start": 33.5,
+   "end": 33.78
+  },
+  {
+   "word": "jesus",
+   "start": 34.66,
+   "end": 34.98
+  },
+  {
+   "word": "pára,",
+   "start": 34.98,
+   "end": 35.46
+  },
+  {
+   "word": "e",
+   "start": 35.46,
+   "end": 35.9
+  },
+  {
+   "word": "fica",
+   "start": 35.9,
+   "end": 36.12
+  },
+  {
+   "word": "admirado",
+   "start": 36.12,
+   "end": 36.7
+  },
+  {
+   "word": "mesmo,",
+   "start": 36.7,
+   "end": 36.96
+  },
+  {
+   "word": "e",
+   "start": 37.36,
+   "end": 37.42
+  },
+  {
+   "word": "comenta",
+   "start": 37.42,
+   "end": 37.78
+  },
+  {
+   "word": "com",
+   "start": 37.78,
+   "end": 37.92
+  },
+  {
+   "word": "quem",
+   "start": 37.92,
+   "end": 38.08
+  },
+  {
+   "word": "tá",
+   "start": 38.08,
+   "end": 38.2
+  },
+  {
+   "word": "seguindo:",
+   "start": 38.2,
+   "end": 38.66
+  },
+  {
+   "word": "“nunca",
+   "start": 39.02,
+   "end": 39.26
+  },
+  {
+   "word": "vi",
+   "start": 39.26,
+   "end": 39.58
+  },
+  {
+   "word": "uma",
+   "start": 39.58,
+   "end": 39.74
+  },
+  {
+   "word": "fé",
+   "start": 39.74,
+   "end": 39.92
+  },
+  {
+   "word": "assim",
+   "start": 39.92,
+   "end": 40.26
+  },
+  {
+   "word": "nem",
+   "start": 40.26,
+   "end": 40.56
+  },
+  {
+   "word": "em",
+   "start": 40.56,
+   "end": 40.76
+  },
+  {
+   "word": "israel”,",
+   "start": 40.76,
+   "end": 41.08
+  },
+  {
+   "word": "e",
+   "start": 41.6,
+   "end": 41.68
+  },
+  {
+   "word": "ainda",
+   "start": 41.68,
+   "end": 41.82
+  },
+  {
+   "word": "solta",
+   "start": 41.82,
+   "end": 42.28
+  },
+  {
+   "word": "que",
+   "start": 42.28,
+   "end": 42.36
+  },
+  {
+   "word": "vai",
+   "start": 42.36,
+   "end": 42.48
+  },
+  {
+   "word": "ter",
+   "start": 42.48,
+   "end": 42.6
+  },
+  {
+   "word": "gente",
+   "start": 42.6,
+   "end": 42.86
+  },
+  {
+   "word": "de",
+   "start": 42.86,
+   "end": 43.04
+  },
+  {
+   "word": "todo",
+   "start": 43.04,
+   "end": 43.24
+  },
+  {
+   "word": "canto",
+   "start": 43.24,
+   "end": 43.68
+  },
+  {
+   "word": "sentando",
+   "start": 43.68,
+   "end": 44.04
+  },
+  {
+   "word": "no",
+   "start": 44.04,
+   "end": 44.16
+  },
+  {
+   "word": "reino,",
+   "start": 44.16,
+   "end": 44.56
+  },
+  {
+   "word": "enquanto",
+   "start": 44.68,
+   "end": 44.98
+  },
+  {
+   "word": "uns",
+   "start": 44.98,
+   "end": 45.3
+  },
+  {
+   "word": "“de",
+   "start": 45.3,
+   "end": 45.52
+  },
+  {
+   "word": "dentro”",
+   "start": 45.52,
+   "end": 45.98
+  },
+  {
+   "word": "vão",
+   "start": 45.98,
+   "end": 46.26
+  },
+  {
+   "word": "ficar",
+   "start": 46.26,
+   "end": 46.46
+  },
+  {
+   "word": "de",
+   "start": 46.46,
+   "end": 46.6
+  },
+  {
+   "word": "fora.",
+   "start": 46.6,
+   "end": 46.92
+  },
+  {
+   "word": "aí",
+   "start": 47.28,
+   "end": 47.42
+  },
+  {
+   "word": "jesus",
+   "start": 47.42,
+   "end": 47.64
+  },
+  {
+   "word": "vira",
+   "start": 47.64,
+   "end": 47.98
+  },
+  {
+   "word": "pro",
+   "start": 47.98,
+   "end": 48.12
+  },
+  {
+   "word": "centurião",
+   "start": 48.12,
+   "end": 48.6
+  },
+  {
+   "word": "e",
+   "start": 48.6,
+   "end": 48.7
+  },
+  {
+   "word": "manda:",
+   "start": 48.7,
+   "end": 49.08
+  },
+  {
+   "word": "“vai,",
+   "start": 49.42,
+   "end": 49.58
+  },
+  {
+   "word": "seja",
+   "start": 49.92,
+   "end": 50.1
+  },
+  {
+   "word": "feito",
+   "start": 50.1,
+   "end": 50.5
+  },
+  {
+   "word": "como",
+   "start": 50.5,
+   "end": 50.74
+  },
+  {
+   "word": "você",
+   "start": 50.74,
+   "end": 51.0
+  },
+  {
+   "word": "creu”.",
+   "start": 51.0,
+   "end": 51.4
+  },
+  {
+   "word": "e",
+   "start": 51.62,
+   "end": 51.7
+  },
+  {
+   "word": "na",
+   "start": 51.7,
+   "end": 51.78
+  },
+  {
+   "word": "mesma",
+   "start": 51.78,
+   "end": 52.06
+  },
+  {
+   "word": "hora,",
+   "start": 52.06,
+   "end": 52.44
+  },
+  {
+   "word": "o",
+   "start": 52.64,
+   "end": 52.7
+  },
+  {
+   "word": "servo",
+   "start": 52.7,
+   "end": 53.06
+  },
+  {
+   "word": "é",
+   "start": 53.06,
+   "end": 53.06
+  },
+  {
+   "word": "curado",
+   "start": 53.06,
+   "end": 53.5
+  },
+  {
+   "word": "—",
+   "start": 53.5,
+   "end": 53.72
+  },
+  {
+   "word": "só",
+   "start": 53.72,
+   "end": 54.02
+  },
+  {
+   "word": "pela",
+   "start": 54.02,
+   "end": 54.2
+  },
+  {
+   "word": "confiança",
+   "start": 54.2,
+   "end": 54.84
+  },
+  {
+   "word": "de",
+   "start": 54.84,
+   "end": 54.96
+  },
+  {
+   "word": "que",
+   "start": 54.96,
+   "end": 55.1
+  },
+  {
+   "word": "uma",
+   "start": 55.1,
+   "end": 55.26
+  },
+  {
+   "word": "palavra",
+   "start": 55.26,
+   "end": 55.72
+  },
+  {
+   "word": "já",
+   "start": 55.72,
+   "end": 55.92
+  },
+  {
+   "word": "basta.",
+   "start": 55.92,
+   "end": 56.26
+  }
+ ]
+}
