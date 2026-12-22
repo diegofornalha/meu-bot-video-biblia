@@ -2309,7 +2309,7 @@
    },
    "titulo": null,
    "historia": "187-fe-centuriao",
-   "handoff": "# v141\n\nHistória 187-fe-centuriao · Mateus 8,5-13 / Lucas 7 (A fé do centurião) · áudio 137_a-fe-da-centuriao.mp3 (56,62 s; DUR 57,06)\nFormato: cena.js + lib/mundo3d.js. Saída: video/v141/137_a-fe-da-centuriao_cartoon.mp4. Scratch: ~/.cache/videos-biblia-chat/v141/ (partes/ = o cena.js em pedaços)\nAviso: no _timestamps.json as ~33 primeiras palavras (até \"servo\") estão comprimidas em 0,12 s e \"deitado\" ocupa 5,34-11,72 s; a fala real foi tirada do silencedetect do mp3 (pausas 1,64 / 4,10 / 5,92 / 7,85 / 9,82 / 13,33). Esses planos usam segundos literais; do \"sofrendo\" (11,82 s) em diante usa as palavras.\n\n## Feito\n- [x] leitura dos documentos e do modelo 182 (e das 183/184 para as regras próprias)\n- [x] pasta com index.html e _timestamps.json\n\n## Falta\n- cena.js, audit, extras/teste, folha, render, med\n\n## Bloqueantes\n- (nenhum)\n",
+   "handoff": "# v141\n\nHistória 187-fe-centuriao · Mateus 8,5-13 / Lucas 7,1-10 (A fé do centurião) · áudio 137_a-fe-da-centuriao.mp3 (56,62 s; DUR 57,06)\nFormato: cena.js + lib/mundo3d.js. Saída: video/v141/137_a-fe-da-centuriao_cartoon.mp4. Scratch: ~/.cache/videos-biblia-chat/v141/ (partes/ = o cena.js em 5 pedaços; iter.sh monta + audita; medir.mjs = brilho e rosto×fundo; ascii.mjs = o quadro em letras)\nAviso: no _timestamps.json as ~33 primeiras palavras (até \"meu\") estão comprimidas em 0,12 s e \"servo\" ocupa 0,12-4,9 s; a fala real da 1ª frase foi tirada do silencedetect do mp3 (pausas 1,64 / 4,10 / 5,92 / 7,85 / 9,82 / 13,33 s). Os planos 01-06 usam segundos literais; do \"sofrendo\" (índice 36, 11,82 s) em diante, só palavras (por índice).\n\n## Etapa atual: construindo (cena.js com 31 planos, 4 lugares próprios)\n- [x] leitura dos documentos e do modelo 182 (e das 183/184 para as regras próprias)\n- [x] pasta com index.html e _timestamps.json\n- [x] cena.js: lugares novos RUA DE CAFARNAUM (villa do centurião com pórtico, casa grande de cal, casas de basalto, sinagoga, cais, lago com barcos e redes), PÁTIO (peristilo com tanque), QUARTO do servo, BANQUETE DO REINO (terraço com pérgula, mesa, lanternas, muro com portão)\n- [x] 9 regras próprias em extras (LUZ, ARESTA, FACHO, PULO, CORTE, ABERTO, GRUPO, PARALISIA, PRESENCA), cada uma com caso em teste()\n- [x] auditoria passo 0,5: poucos itens (ver abaixo)\n- [ ] auditoria passo 1/30, --teste de cada regra, folha, render, med\n\n## Falta\n- audit ",
    "youtube": null
   },
   {
@@ -2566,18 +2566,18 @@
    "audio": 153,
    "video": "v157",
    "slug": "fariseu-e-publicano",
-   "mp4": false,
+   "mp4": true,
    "estado": "andamento",
    "producao": {
-    "etapa": "construindo",
-    "porcento": 25,
-    "nota": "maestro",
-    "em": "2026-12-22T07:59:33.139Z",
+    "etapa": "revisao",
+    "porcento": 80,
+    "nota": "maestro: revisor r1",
+    "em": "2026-12-22T08:58:49.455Z",
     "marcada": true
    },
    "titulo": null,
    "historia": "188-fariseu-publicano",
-   "handoff": "# v157\nHistória 188-fariseu-publicano (Lucas 18,9-14), estilo Cartoon 3D (cena.js + lib/mundo3d.js).\n\n## Feito\n- Leitura: brief_comum, avisos, REGRAS-CURTAS (1–199), CENARIO-3D, CONTRATO, 182/cena.js e lib/mundo3d.js.\n- Pasta criada com index.html do modelo e o _timestamps.json da narração.\n- ACHADO: o _timestamps.json tem as 40 primeiras palavras em 0,00 s e \"fariseu\" de 1,00 a 14,58 s (alinhamento quebrado no começo).\n  Os tempos de 0 a 14,6 s vêm do whisper medium (scratch v157/whisper_medium.json), escritos em segundos no cena.js (tabela W0).\n\n## Falta\n- cena.js, extras/teste, audit, render, med, folha.\n\n## Bloqueantes abertos\n- nenhum\n",
+   "handoff": "# v157\nHistória 188-fariseu-publicano (Lucas 18,9-14) · áudio 153_fariseu-e-publicano.mp3 (66,16 s; DUR 66,30) · Cartoon 3D (cena.js + lib/mundo3d.js)\nSaída: ~/Desktop/vídeos/video/v157/153_fariseu-e-publicano_cartoon.mp4 · Scratch: ~/.cache/videos-biblia-chat/v157/\n\n## Feito (md5 do cena.js final: c3a9e7f987a359436acd35def3d71b33)\n- ACHADO no áudio: o _timestamps.json tem as 40 primeiras palavras em 0,00 s (\"fariseu\" de 1,00 a 14,58 s). De 0 a 14,6 s os tempos\n  vêm do whisper medium (scratch whisper_medium.json), na tabela W0 do cena.js; depois, do JSON (o JSON não foi mexido).\n- 23 planos, 3 lugares próprios: pátio da aldeia com terraço de pedra (tarde, sol por trás); templo na luz dourada da parábola, com\n  moldura (átrio de baixo com colunatas na sombra, candelabros de bronze, portão; escadaria de 5 degraus; átrio de cima com o cofre de\n  trombeta e a cesta de pães; santuário com o véu azul e a videira de ouro); caminho de volta para casa (oliveiras, muros, a casa).\n- extras (6 regras) com 7 testes no limite exato — todos FALHAM como devem (testes.sh, teste_*.txt).\n- audit.mjs passo padrão 1/30: TOTAL 0 (aud_full3.txt).\n- Correção de estado (regra 198): a moldura era posta antes da câmera do quadro (o 1º quadro de cada plano saía diferente conforme o\n  histórico). Agora ela é posta depois da câmera; conferido: o mesmo t dá o mesmo brilho em qualquer ordem.\n- render.sh (render2.log): 1080×1920, 30 fps, 2009 quadros, 66,97 s, AAC 66,96 s. Decode completo sem erro. med.mjs:",
    "youtube": null
   },
   {
@@ -2845,8 +2845,8 @@
     "marcada": true
    },
    "titulo": null,
-   "historia": null,
-   "handoff": null,
+   "historia": "191-dez-leprosos-3d",
+   "handoff": "# v175\n\nHistória 191-dez-leprosos-3d · Lucas 17,11-19 (os dez leprosos; só um volta para agradecer) · áudio audio/batepapo/171_dez-leprosos-lucas-17.mp3\nFormato: `cena.js` + `lib/mundo3d.js` (cenário 3D, cartões 2D). Saída: video/v175/171_dez-leprosos-lucas-17_cartoon.mp4\nScratch: ~/.cache/videos-biblia-chat/v175/\n\n## Feito\n- [x] leitura: brief_comum, avisos_revisoes, REGRAS-CURTAS, CENARIO-3D, CONTRATO, modelo 182 inteiro, 183 (aprovado) para extras/teste\n- [x] pasta com index.html (modelo/) e _timestamps.json\n\n## Falta\n- cena.js, extras/teste, audit 1/30, --teste, render, decode, med, folha, teste do estranho\n\n## Bloqueantes abertos\n- (nenhum)\n",
    "youtube": null
   },
   {
@@ -2863,8 +2863,8 @@
     "marcada": true
    },
    "titulo": null,
-   "historia": null,
-   "handoff": null,
+   "historia": "192-bom-pastor-cenario3d",
+   "handoff": "# v176\n\nHistória 192-bom-pastor-cenario3d · João 10 (o Bom Pastor e a Porta das Ovelhas) · áudio 172_bom-pastor-porta-ovelhas.mp3 (84,96 s)\nFormato: cena.js + lib/mundo3d.js (cenário 3D, cartões 2D). Saída: video/v176/172_bom-pastor-porta-ovelhas_cartoon.mp4\nScratch: ~/.cache/videos-biblia-chat/v176/\n\n## Etapa atual: leitura feita, planejando planos\n- [x] leitura: brief_comum, avisos_revisoes, REGRAS-CURTAS, CENARIO-3D, CONTRATO, modelo 182 (e a 184 aprovada, para a auditoria própria)\n- [x] pasta com index.html (modelo/) e _timestamps.json\n- [ ] planos, cena.js, extras/teste, audit, render, med, folha\n",
    "youtube": null
   },
   {
@@ -3111,5 +3111,5 @@
  },
  "fila": "# Estado da fila de vídeos — passagem para o chat do meu-bot-compartilhado\n\nAtualizado em 20/12/2026 por volta das 20h, quando a produção saiu do terminal do meu-box.\nA partir de agora, a fila inteira é feita pelo chat. O terminal não mexe em mais nada.\n\n## Como continuar\n- Use a skill `gerar-videos-biblia`. O ciclo é: construtor → revisor independente → APROVADO → fechar o vídeo.\n- Para fechar, o script fica neste Mac, em `~/.claude/skills/gerar-videos-biblia/scripts/pronto.sh`. Rode de dentro de `~/Desktop/vídeos/motor`.\n  - Primeiro: `sh <caminho>/pronto.sh checar vNNN <pasta-da-historia> <scratch>`.\n  - Olhe a folha de contato gerada.\n  - Depois: `sh <caminho>/pronto.sh commit vNNN \"<título> aprovado na rodada K\"`.\n- Se preferir, faça os mesmos passos à mão: decode, folha de contato, `git add` só da pasta da história, tirar as mídias do stage, varrer segredos, commit com autor genérico e push.\n- O render usa a trava `/tmp/render-videos-biblia.lock`.\n- Cada história em andamento tem um `ESTADO-HANDOFF.md` com o md5, o que falta e onde estão os logs.\n- Use uma conversa só para os vídeos. Pedidos de outro assunto na mesma conversa fazem os construtores pararem, como aconteceu às 19:09.\n\n## Prontos (commit no main, podem ser postados)\n- **v100 a v140, menos o v114 e o v122.**\n- **v142 a v149.**\n- O v141 foi pausado de propósito porque repete tema (vai para o fim da fila). O v122 (Maria e Marta) foi retomado em 20/12 a pedido do dono e está sendo feito na sessão do terminal do Mac: não mexer em historias/121-marta-maria-lc10.\n\n## Em andamento (nenhum aprovado ainda)\n| Vídeo | História | Áudio | Situação |\n|---|---|---|---|\n| v114 | 113-romanos9 | 110 | Reprovado na r6 por 1 bloqueante. No topo dos feixes do 13 e do 21 há uma emenda neutra (max−min < 25, lum ~178, 35–46% da largura) que a LINHA CINZA não pega, porque ela exige mais de 50% da largura. Correção: degradê dentro do creme (lum ≥230) ou ponta quente; no ceu.mjs, contar sobre as colunas de céu; criar um caso de emenda parcial. **Parado às 20h:** a correção já está no código (main.js `ec046414…`), mas NÃO foi verificada nem renderizada; o mp4 da pasta é da r6 reprovada. Detalhes no ESTADO-HANDOFF.md e as revisões em `historias/113-romanos9/revisoes/`. |\n| v150 | 149-pesca-maravilhosa | 146 | REPROVADO r1: X de madeira lê como cruz (planos 23–24) e a \"multidão aperta\" não acontece (03b). Correções no ESTADO-HANDOFF da história. |\n| v151 | 150-bom-ladrao | 147 | REPROVADO r1: a zombaria não se lê (planos 05 e 16). Ver ESTADO-HANDOFF. Sem cruz, prego, sangue nem sofrimento; paraíso como jardim com luz. Pontos sensíveis: o contraluz pode ler como auréola, e o bom ladrão é o mais escuro do elenco. |\n| v152 | 151-tentacao-deserto | 148 | Construído e renderizado (main.js 87caf01c…): audit 0, testes 116 ok, med/dips/ceu ok. Falta folha completa e a revisão independente r1. |\n| v153 | 152-tobias-rafael | 149 | Auditoria ainda falha nos planos 10, 12, 17, 28, 32, 35; nunca renderizado. Anjo com a figura aprovada (089/092/108), sem auréola; peixe sem sangue. |\n| v154 | 153-chamado-abraao | 150 | Auditoria ainda com 4 erros (planos 16, 18, 19, 20). Nunca renderizado. Ver ESTADO-HANDOFF. |\n| v155 | 154-paulo-timoteo | 151 | Renderizado (main.js ac153324…, 70,67 s); faltam decode, testes, med/dips/ceu e folha, depois revisão r1. |\n| v158–v161 | 155–158 | 154–157 | Começados pelo próprio chat (simulação), parados desde as 19:09. |\n\n## Fila nova depois desses\n- Seguem, em ordem, os áudios 152 (v156, Daniel e o banquete do rei, 100,8 s) e 158 em diante.\n- Duplicados vão para o fim: 118 (v122), 137 (v141), 153, 159, 167, 171, 172 e 175.\n\n## Regras que não mudam\n- Sem violência e sem sangue.\n- Deus só como luz: nunca disco, sol ou auréola.\n- Sem letras e nada sensual.\n- Nenhum \"mau\" marcado por pele mais escura.\n- Nada de afrouxar: não baixar `_alt` (o mínimo é 0,25 em plano de verbo), não criar isenções, não trocar peça para escapar de checagem, não escurecer para mascarar salto de brilho. Casos de teste no limite exato.\n- Não publicar áudio, mp4 nem dados pessoais. Os commits levam só o código das histórias, com autor genérico.\n\n- 21/12: revisão do v154 achou que o turbante branco com nó em disco na frente (toon2.js, `turbante2`) lê como capacete de mineiro com lanterna. Aparece também em vídeos já prontos (ex.: Timóteo no v155, Aspenaz no v156). Pendência para decidir depois: corrigir o desenho e re-renderizar os prontos afetados. Novos vídeos já evitam (BRIEF_COMUM).\n- v153 (Raguel) também usa o turbante com nó em disco — entra no mesmo reparo pendente (21/12).\n\n## Maestro (21/12, 13h40)\n- A fila agora é tocada por `motor/ferramentas/maestro.mjs`, um script deste Mac (launchd, a cada 3 min), sem IA: abre **uma conversa por vídeo** no app e manda \"continue\" quando ela para (limite, erro, fim da resposta). Estado e diário: `~/.cache/videos-biblia-chat/maestro.json` e `maestro.log`.\n- Enquanto a conversa grande \"Retome a produção…\" estiver trabalhando, o maestro não abre nada. Quando ela parar, cada vídeo em andamento ganha a própria conversa (4 por vez).\n- Comandos: `node ferramentas/maestro.mjs --estado | --seco | --parar | --instalar | --retomar`.\n- Os bloqueantes das revisões feitas no terminal estão em `~/.cache/videos-biblia-chat/vN/BLOQUEANTES.md` (v166, v167, v168, v172, v173).\n",
  "fonte": "copia",
- "geradoEm": "2026-12-22T08:47:59.875Z"
+ "geradoEm": "2026-12-22T08:58:49.755Z"
 }
