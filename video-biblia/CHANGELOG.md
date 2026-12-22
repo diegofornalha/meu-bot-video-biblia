@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.6
+
+- Cenário em 3D: os vídeos novos da série podem ter o mundo com volume, luz e sombra de verdade, com os personagens
+  desenhados em 2D como sempre. As peças (casas, muralhas, colunas, dunas, tendas, tochas, camelos) estão em
+  `lib/mundo3d.js` e o guia em `CENARIO-3D.md`. Os vídeos já feitos não mudam.
+
 ## 0.6.5
 
 - A página do Estúdio passa a mostrar só o **Andamento da série**. O formulário "Vídeo novo" e a lista de vídeos

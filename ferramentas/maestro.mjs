@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -170,6 +170,13 @@ const REGRAS = [
   'Trabalhe só neste vídeo: não toque em outros números nem em outras pastas de história. O render é um por vez (a trava cuida).',
   'Se a resposta for interrompida, chega um "Continue de onde parou": leia de novo o ESTADO-HANDOFF.md e siga.',
 ];
+// O estilo dos vídeos novos: mundo em 3D, personagens 2D (motor/CENARIO-3D.md).
+const REGRAS_3D = [
+  `ESTILO OBRIGATÓRIO: cenário em 3D com volume, luz e sombra de verdade, e personagens 2D como sempre. O guia é ${til(path.join(M, 'video-biblia', 'CENARIO-3D.md'))}; o modelo é ${til(path.join(M, 'historias', '182-magos-cenario3d', 'cena.js'))}. Mande o CONSTRUTOR e o REVISOR lerem os dois inteiros, antes do código.`,
+  'A história é um `cena.js` com `lib/mundo3d.js` (não copie uma história antiga com `partes/` e `main.js`). Onde a habilidade ou o brief falarem de `montar.py`, `testes.sh`, `dips` e `ceu`, vale a seção "Conferência" do guia.',
+  'O REVISOR reprova também: cenário chapado ou com contorno de tinta, plano sem sombra no chão ou sem profundidade, rosto confundido com o fundo, e os mesmos lugares do modelo copiados sem mudança.',
+];
+const codigoDe = (pasta) => { try { return fs.readFileSync(path.join(M, 'historias', pasta, 'cena.js'), 'utf8'); } catch { return ''; } };
 function msgInicial(v, info, etapa, audio) {
   const n = Number(v.slice(1)) - 4;
   const l = [];
@@ -184,6 +191,7 @@ function msgInicial(v, info, etapa, audio) {
   if (etapa) l.push(`- Situação: ${etapa.etapa}${etapa.nota ? ` (${etapa.nota})` : ''}.`);
   for (const e of info.extra || []) l.push(`- ${e}`);
   l.push(`- Rascunhos e avisos: ${til(CACHE)}/${v}/ e ${til(CACHE)}/avisos_revisoes.md.`, '');
+  if (pede3D({ pasta: info.pasta, codigo: info.pasta ? codigoDe(info.pasta) : '' })) for (const r of REGRAS_3D) l.push(`- ${r}`);
   for (const r of REGRAS) l.push(`- ${r}`);
   return l.join('\n');
 }

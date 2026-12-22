@@ -181,3 +181,9 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
   if (!freio && vagas > 0 && trabalhando < teto && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
   return { acoes, limite: lim, janelaLiberada: liberada };
 }
+
+/**
+ * O estilo com cenário em 3D (motor/CENARIO-3D.md) vale para as histórias novas e para as que já começaram nele; quem
+ * começou no formato antigo termina no antigo.
+ */
+export const pede3D = ({ pasta, codigo = '' } = {}) => !pasta || /mundo3d\.js/.test(codigo);

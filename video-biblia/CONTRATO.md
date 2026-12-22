@@ -102,6 +102,7 @@ A cena escreve o que a auditoria precisa saber:
   (céu sempre colorido: nunca cinza, regra 23).
 - `lib/scenery.js`: `rocha`, `arbusto`, `palmeira`, `oliveira`, `casa`, `fachada`, texturas (`lajeTx`, `chaoTx`,
   `capim`, `barro`, `pedraTx`). Caixa sólida perto de quem anda vai em `OBST` (`{ m, o: 'nome' }`).
+- `lib/mundo3d.js`: cenário com volume, luz e sombra de verdade, no lugar do `lib/scenery.js` (guia em `CENARIO-3D.md`).
 - `lib/props.js`: adereço desenhado (`mkAdereco(w, h, desenha, metrosPorPixel)`), posto pela mão com `ancora()` ou
   `poeAdereco()`; `ptAdereco()` dá o ponto de pega no mundo.
 - `lib/fx.js`: luz divina só como COLUNA que vem de fora do quadro (`mkCil` + `mkPoca` + `luzSobre`, ou `coluna()`),

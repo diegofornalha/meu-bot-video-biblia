@@ -1,0 +1,974 @@
+{
+ "timestamps": [
+  {
+   "word": "jesus",
+   "start": 0.0,
+   "end": 0.335
+  },
+  {
+   "word": "nasce",
+   "start": 0.335,
+   "end": 0.67
+  },
+  {
+   "word": "em",
+   "start": 0.67,
+   "end": 0.838
+  },
+  {
+   "word": "belém",
+   "start": 0.838,
+   "end": 1.173
+  },
+  {
+   "word": "da",
+   "start": 1.173,
+   "end": 1.341
+  },
+  {
+   "word": "judeia,",
+   "start": 1.341,
+   "end": 1.788
+  },
+  {
+   "word": "no",
+   "start": 1.788,
+   "end": 1.955
+  },
+  {
+   "word": "tempo",
+   "start": 1.955,
+   "end": 2.29
+  },
+  {
+   "word": "do",
+   "start": 2.29,
+   "end": 2.458
+  },
+  {
+   "word": "rei",
+   "start": 2.458,
+   "end": 2.681
+  },
+  {
+   "word": "herodes,",
+   "start": 2.681,
+   "end": 3.184
+  },
+  {
+   "word": "e",
+   "start": 3.184,
+   "end": 3.296
+  },
+  {
+   "word": "do",
+   "start": 3.296,
+   "end": 3.463
+  },
+  {
+   "word": "nada",
+   "start": 3.463,
+   "end": 3.743
+  },
+  {
+   "word": "chegam",
+   "start": 3.743,
+   "end": 4.134
+  },
+  {
+   "word": "uns",
+   "start": 4.134,
+   "end": 4.357
+  },
+  {
+   "word": "magos",
+   "start": 4.357,
+   "end": 4.692
+  },
+  {
+   "word": "lá",
+   "start": 4.692,
+   "end": 4.86
+  },
+  {
+   "word": "do",
+   "start": 4.86,
+   "end": 5.028
+  },
+  {
+   "word": "oriente",
+   "start": 5.028,
+   "end": 5.474
+  },
+  {
+   "word": "em",
+   "start": 5.474,
+   "end": 5.642
+  },
+  {
+   "word": "jerusalém",
+   "start": 5.642,
+   "end": 6.201
+  },
+  {
+   "word": "perguntando:",
+   "start": 6.201,
+   "end": 6.927
+  },
+  {
+   "word": "\"cadê",
+   "start": 6.927,
+   "end": 7.262
+  },
+  {
+   "word": "o",
+   "start": 7.262,
+   "end": 7.374
+  },
+  {
+   "word": "rei",
+   "start": 7.374,
+   "end": 7.597
+  },
+  {
+   "word": "dos",
+   "start": 7.597,
+   "end": 7.821
+  },
+  {
+   "word": "judeus",
+   "start": 7.821,
+   "end": 8.212
+  },
+  {
+   "word": "que",
+   "start": 8.212,
+   "end": 8.435
+  },
+  {
+   "word": "acabou",
+   "start": 8.435,
+   "end": 8.826
+  },
+  {
+   "word": "de",
+   "start": 8.826,
+   "end": 8.994
+  },
+  {
+   "word": "nascer?",
+   "start": 8.994,
+   "end": 9.441
+  },
+  {
+   "word": "a",
+   "start": 9.441,
+   "end": 9.552
+  },
+  {
+   "word": "gente",
+   "start": 9.552,
+   "end": 9.888
+  },
+  {
+   "word": "viu",
+   "start": 9.888,
+   "end": 10.111
+  },
+  {
+   "word": "a",
+   "start": 10.111,
+   "end": 10.223
+  },
+  {
+   "word": "estrela",
+   "start": 10.223,
+   "end": 10.67
+  },
+  {
+   "word": "dele",
+   "start": 10.67,
+   "end": 10.949
+  },
+  {
+   "word": "surgir",
+   "start": 10.949,
+   "end": 11.34
+  },
+  {
+   "word": "e",
+   "start": 11.34,
+   "end": 11.82
+  },
+  {
+   "word": "veio",
+   "start": 11.82,
+   "end": 11.82
+  },
+  {
+   "word": "adorar.\"",
+   "start": 11.82,
+   "end": 13.2
+  },
+  {
+   "word": "o",
+   "start": 13.44,
+   "end": 13.6
+  },
+  {
+   "word": "herodes,",
+   "start": 13.6,
+   "end": 14.0
+  },
+  {
+   "word": "quando",
+   "start": 14.16,
+   "end": 14.22
+  },
+  {
+   "word": "escuta",
+   "start": 14.22,
+   "end": 14.54
+  },
+  {
+   "word": "isso,",
+   "start": 14.54,
+   "end": 14.88
+  },
+  {
+   "word": "fica",
+   "start": 15.06,
+   "end": 15.24
+  },
+  {
+   "word": "todo",
+   "start": 15.24,
+   "end": 15.68
+  },
+  {
+   "word": "perturbado,",
+   "start": 15.68,
+   "end": 16.52
+  },
+  {
+   "word": "e",
+   "start": 16.62,
+   "end": 16.82
+  },
+  {
+   "word": "jerusalém",
+   "start": 16.82,
+   "end": 17.34
+  },
+  {
+   "word": "inteira",
+   "start": 17.34,
+   "end": 17.82
+  },
+  {
+   "word": "junto",
+   "start": 17.82,
+   "end": 18.02
+  },
+  {
+   "word": "com",
+   "start": 18.02,
+   "end": 18.26
+  },
+  {
+   "word": "ele.",
+   "start": 18.26,
+   "end": 18.52
+  },
+  {
+   "word": "ele",
+   "start": 18.76,
+   "end": 18.98
+  },
+  {
+   "word": "junta",
+   "start": 18.98,
+   "end": 19.48
+  },
+  {
+   "word": "os",
+   "start": 19.48,
+   "end": 19.6
+  },
+  {
+   "word": "sumos",
+   "start": 19.6,
+   "end": 19.84
+  },
+  {
+   "word": "sacerdotes",
+   "start": 19.84,
+   "end": 20.46
+  },
+  {
+   "word": "e",
+   "start": 20.46,
+   "end": 20.6
+  },
+  {
+   "word": "os",
+   "start": 20.6,
+   "end": 20.72
+  },
+  {
+   "word": "mestres",
+   "start": 20.72,
+   "end": 21.12
+  },
+  {
+   "word": "da",
+   "start": 21.12,
+   "end": 21.36
+  },
+  {
+   "word": "lei",
+   "start": 21.36,
+   "end": 21.5
+  },
+  {
+   "word": "e",
+   "start": 21.5,
+   "end": 21.88
+  },
+  {
+   "word": "pergunta",
+   "start": 21.88,
+   "end": 22.24
+  },
+  {
+   "word": "onde",
+   "start": 22.24,
+   "end": 22.96
+  },
+  {
+   "word": "o",
+   "start": 22.96,
+   "end": 23.12
+  },
+  {
+   "word": "messias",
+   "start": 23.12,
+   "end": 23.58
+  },
+  {
+   "word": "ia",
+   "start": 23.58,
+   "end": 23.78
+  },
+  {
+   "word": "nascer,",
+   "start": 23.78,
+   "end": 24.24
+  },
+  {
+   "word": "e",
+   "start": 24.52,
+   "end": 24.56
+  },
+  {
+   "word": "eles",
+   "start": 24.56,
+   "end": 24.74
+  },
+  {
+   "word": "respondem:",
+   "start": 24.74,
+   "end": 25.36
+  },
+  {
+   "word": "\"em",
+   "start": 25.36,
+   "end": 25.66
+  },
+  {
+   "word": "belém,",
+   "start": 25.66,
+   "end": 26.02
+  },
+  {
+   "word": "porque",
+   "start": 26.26,
+   "end": 26.44
+  },
+  {
+   "word": "o",
+   "start": 26.44,
+   "end": 26.58
+  },
+  {
+   "word": "profeta",
+   "start": 26.58,
+   "end": 27.06
+  },
+  {
+   "word": "escreveu",
+   "start": 27.06,
+   "end": 27.6
+  },
+  {
+   "word": "isso.\"",
+   "start": 27.6,
+   "end": 27.86
+  },
+  {
+   "word": "aí",
+   "start": 28.08,
+   "end": 28.32
+  },
+  {
+   "word": "o",
+   "start": 28.32,
+   "end": 28.46
+  },
+  {
+   "word": "herodes",
+   "start": 28.46,
+   "end": 28.8
+  },
+  {
+   "word": "chama",
+   "start": 28.8,
+   "end": 29.22
+  },
+  {
+   "word": "os",
+   "start": 29.22,
+   "end": 29.42
+  },
+  {
+   "word": "magos",
+   "start": 29.42,
+   "end": 29.78
+  },
+  {
+   "word": "em",
+   "start": 29.78,
+   "end": 29.98
+  },
+  {
+   "word": "segredo,",
+   "start": 29.98,
+   "end": 30.48
+  },
+  {
+   "word": "descobre",
+   "start": 30.48,
+   "end": 31.1
+  },
+  {
+   "word": "direitinho",
+   "start": 31.1,
+   "end": 31.82
+  },
+  {
+   "word": "quando",
+   "start": 31.82,
+   "end": 32.24
+  },
+  {
+   "word": "a",
+   "start": 32.24,
+   "end": 32.5
+  },
+  {
+   "word": "estrela",
+   "start": 32.5,
+   "end": 32.86
+  },
+  {
+   "word": "apareceu",
+   "start": 32.86,
+   "end": 33.38
+  },
+  {
+   "word": "e",
+   "start": 33.38,
+   "end": 33.82
+  },
+  {
+   "word": "manda",
+   "start": 33.82,
+   "end": 34.28
+  },
+  {
+   "word": "eles",
+   "start": 34.28,
+   "end": 34.56
+  },
+  {
+   "word": "pra",
+   "start": 34.56,
+   "end": 34.74
+  },
+  {
+   "word": "belém,",
+   "start": 34.74,
+   "end": 35.08
+  },
+  {
+   "word": "tipo:",
+   "start": 35.3,
+   "end": 35.54
+  },
+  {
+   "word": "\"vão",
+   "start": 35.54,
+   "end": 36.06
+  },
+  {
+   "word": "lá,",
+   "start": 36.06,
+   "end": 36.32
+  },
+  {
+   "word": "procurem",
+   "start": 36.6,
+   "end": 36.82
+  },
+  {
+   "word": "o",
+   "start": 36.82,
+   "end": 37.12
+  },
+  {
+   "word": "menino",
+   "start": 37.12,
+   "end": 37.5
+  },
+  {
+   "word": "e",
+   "start": 37.5,
+   "end": 37.74
+  },
+  {
+   "word": "depois",
+   "start": 37.74,
+   "end": 38.1
+  },
+  {
+   "word": "me",
+   "start": 38.1,
+   "end": 38.28
+  },
+  {
+   "word": "avisem,",
+   "start": 38.28,
+   "end": 38.62
+  },
+  {
+   "word": "que",
+   "start": 38.62,
+   "end": 38.94
+  },
+  {
+   "word": "eu",
+   "start": 38.94,
+   "end": 39.06
+  },
+  {
+   "word": "também",
+   "start": 39.06,
+   "end": 39.42
+  },
+  {
+   "word": "quero",
+   "start": 39.42,
+   "end": 39.7
+  },
+  {
+   "word": "ir",
+   "start": 39.7,
+   "end": 39.9
+  },
+  {
+   "word": "adorar.\"",
+   "start": 39.9,
+   "end": 40.24
+  },
+  {
+   "word": "só",
+   "start": 40.52,
+   "end": 40.72
+  },
+  {
+   "word": "que",
+   "start": 40.72,
+   "end": 40.9
+  },
+  {
+   "word": "era",
+   "start": 40.9,
+   "end": 41.0
+  },
+  {
+   "word": "mentira.",
+   "start": 41.0,
+   "end": 41.54
+  },
+  {
+   "word": "os",
+   "start": 42.38,
+   "end": 42.94
+  },
+  {
+   "word": "magos",
+   "start": 42.94,
+   "end": 43.26
+  },
+  {
+   "word": "saem,",
+   "start": 43.26,
+   "end": 43.64
+  },
+  {
+   "word": "e",
+   "start": 43.64,
+   "end": 43.96
+  },
+  {
+   "word": "a",
+   "start": 43.96,
+   "end": 44.04
+  },
+  {
+   "word": "estrela",
+   "start": 44.04,
+   "end": 44.42
+  },
+  {
+   "word": "que",
+   "start": 44.42,
+   "end": 44.56
+  },
+  {
+   "word": "eles",
+   "start": 44.56,
+   "end": 44.74
+  },
+  {
+   "word": "tinham",
+   "start": 44.74,
+   "end": 44.96
+  },
+  {
+   "word": "visto",
+   "start": 44.96,
+   "end": 45.26
+  },
+  {
+   "word": "vai",
+   "start": 45.26,
+   "end": 45.84
+  },
+  {
+   "word": "na",
+   "start": 45.84,
+   "end": 45.98
+  },
+  {
+   "word": "frente",
+   "start": 45.98,
+   "end": 46.36
+  },
+  {
+   "word": "até",
+   "start": 46.36,
+   "end": 46.86
+  },
+  {
+   "word": "parar",
+   "start": 46.86,
+   "end": 47.16
+  },
+  {
+   "word": "em",
+   "start": 47.16,
+   "end": 47.3
+  },
+  {
+   "word": "cima",
+   "start": 47.3,
+   "end": 47.56
+  },
+  {
+   "word": "do",
+   "start": 47.56,
+   "end": 47.7
+  },
+  {
+   "word": "lugar",
+   "start": 47.7,
+   "end": 47.98
+  },
+  {
+   "word": "onde",
+   "start": 47.98,
+   "end": 48.4
+  },
+  {
+   "word": "o",
+   "start": 48.4,
+   "end": 48.48
+  },
+  {
+   "word": "menino",
+   "start": 48.48,
+   "end": 48.76
+  },
+  {
+   "word": "tá,",
+   "start": 48.76,
+   "end": 49.0
+  },
+  {
+   "word": "e",
+   "start": 49.18,
+   "end": 49.36
+  },
+  {
+   "word": "eles",
+   "start": 49.36,
+   "end": 49.54
+  },
+  {
+   "word": "ficam",
+   "start": 49.54,
+   "end": 49.94
+  },
+  {
+   "word": "com",
+   "start": 49.94,
+   "end": 50.12
+  },
+  {
+   "word": "uma",
+   "start": 50.12,
+   "end": 50.28
+  },
+  {
+   "word": "alegria",
+   "start": 50.28,
+   "end": 50.66
+  },
+  {
+   "word": "enorme.",
+   "start": 50.66,
+   "end": 51.12
+  },
+  {
+   "word": "entram",
+   "start": 51.3,
+   "end": 51.66
+  },
+  {
+   "word": "na",
+   "start": 51.66,
+   "end": 51.8
+  },
+  {
+   "word": "casa,",
+   "start": 51.8,
+   "end": 52.12
+  },
+  {
+   "word": "veem",
+   "start": 52.42,
+   "end": 52.6
+  },
+  {
+   "word": "o",
+   "start": 52.6,
+   "end": 52.74
+  },
+  {
+   "word": "menino",
+   "start": 52.74,
+   "end": 53.04
+  },
+  {
+   "word": "com",
+   "start": 53.04,
+   "end": 53.26
+  },
+  {
+   "word": "maria,",
+   "start": 53.26,
+   "end": 53.7
+  },
+  {
+   "word": "a",
+   "start": 53.7,
+   "end": 53.94
+  },
+  {
+   "word": "mãe",
+   "start": 53.94,
+   "end": 54.14
+  },
+  {
+   "word": "dele,",
+   "start": 54.14,
+   "end": 54.44
+  },
+  {
+   "word": "se",
+   "start": 54.7,
+   "end": 54.84
+  },
+  {
+   "word": "ajoelham",
+   "start": 54.84,
+   "end": 55.44
+  },
+  {
+   "word": "e",
+   "start": 55.44,
+   "end": 55.7
+  },
+  {
+   "word": "adoram,",
+   "start": 55.7,
+   "end": 56.34
+  },
+  {
+   "word": "e",
+   "start": 56.34,
+   "end": 56.5
+  },
+  {
+   "word": "abrem",
+   "start": 56.5,
+   "end": 56.84
+  },
+  {
+   "word": "os",
+   "start": 56.84,
+   "end": 56.98
+  },
+  {
+   "word": "tesouros:",
+   "start": 56.98,
+   "end": 57.62
+  },
+  {
+   "word": "ouro,",
+   "start": 57.82,
+   "end": 58.18
+  },
+  {
+   "word": "incenso",
+   "start": 58.38,
+   "end": 58.96
+  },
+  {
+   "word": "e",
+   "start": 58.96,
+   "end": 59.24
+  },
+  {
+   "word": "mirra.",
+   "start": 59.24,
+   "end": 59.62
+  },
+  {
+   "word": "depois,",
+   "start": 60.3,
+   "end": 60.3
+  },
+  {
+   "word": "avisados",
+   "start": 60.3,
+   "end": 61.16
+  },
+  {
+   "word": "em",
+   "start": 61.16,
+   "end": 61.36
+  },
+  {
+   "word": "sonho",
+   "start": 61.36,
+   "end": 61.78
+  },
+  {
+   "word": "pra",
+   "start": 61.78,
+   "end": 61.94
+  },
+  {
+   "word": "não",
+   "start": 61.94,
+   "end": 62.12
+  },
+  {
+   "word": "voltar",
+   "start": 62.12,
+   "end": 62.5
+  },
+  {
+   "word": "até",
+   "start": 62.5,
+   "end": 62.72
+  },
+  {
+   "word": "o",
+   "start": 62.72,
+   "end": 62.82
+  },
+  {
+   "word": "herodes,",
+   "start": 62.82,
+   "end": 63.3
+  },
+  {
+   "word": "eles",
+   "start": 63.54,
+   "end": 63.64
+  },
+  {
+   "word": "pegam",
+   "start": 63.64,
+   "end": 64.06
+  },
+  {
+   "word": "outro",
+   "start": 64.06,
+   "end": 64.34
+  },
+  {
+   "word": "caminho",
+   "start": 64.34,
+   "end": 64.68
+  },
+  {
+   "word": "e",
+   "start": 64.68,
+   "end": 65.18
+  },
+  {
+   "word": "voltam",
+   "start": 65.18,
+   "end": 65.54
+  },
+  {
+   "word": "pra",
+   "start": 65.54,
+   "end": 65.66
+  },
+  {
+   "word": "terra",
+   "start": 65.66,
+   "end": 65.9
+  },
+  {
+   "word": "deles.",
+   "start": 65.9,
+   "end": 66.22
+  }
+ ]
+}

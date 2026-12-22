@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -221,4 +221,10 @@ test('janela de limite: a sonda ocupada bem depois do envio é o Claude (liberou
   // Passada a hora, segue normal; uma janela nova (outro visto) volta a segurar.
   assert.equal(decidir({ agora: janela.ate, videos: paradas, janela }).acoes.length, 2);
   assert.deepEqual(decidir({ agora: T, videos: paradas, janela: { visto: T - 2 * MIN, ate: T + 60 * MIN }, janelaLiberada: janela.visto }).acoes, []);
+});
+
+test('cenário em 3D: história nova pede o estilo; a que começou no formato antigo termina nele', () => {
+  assert.equal(pede3D({}), true);
+  assert.equal(pede3D({ pasta: '174-x' }), false);
+  assert.equal(pede3D({ pasta: '183-y', codigo: "import * as M from './lib/mundo3d.js';" }), true);
 });

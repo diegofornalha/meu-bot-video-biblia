@@ -11,6 +11,8 @@ começa de `modelo/`.
 
 ## 1. O visual (não muda)
 - **Traço:** contorno ameixa `#241726` em tudo (personagens, adereços, cenário). Cores chapadas do toon de três tons.
+  Exceção: no estilo **cenário em 3D** (`CENARIO-3D.md`), o traço fica só nas pessoas e no que elas seguram; o cenário tem
+  relevo, luz e sombra e não leva contorno.
 - **Céu sempre colorido**, nunca cinza (regras 23/54): use os ambientes de `AMB` ou acrescente os seus. Transição
   entre tons opostos passa por uma parada clara (`mei`).
 - **Brilho médio do quadro ≤ 215 e variação ≤ 30 em 0,5 s**, inclusive atravessando cortes (regra 15).
