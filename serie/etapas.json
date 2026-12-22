@@ -41,8 +41,8 @@
  },
  "v185": {
   "etapa": "auditoria",
-  "nota": "maestro: audit r4 com 14 bloqueantes, construtor corrigindo",
-  "em": "2026-12-22T08:23:45.716Z"
+  "nota": "maestro: construtor 6 retoma audit completo + render",
+  "em": "2026-12-22T12:05:13.677Z"
  },
  "v189": {
   "etapa": "revisao",
