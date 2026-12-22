@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.9
+
+- Sai das opções do módulo a caixinha "Mostrar o Vídeo novo". Um clique nela trazia de volta o formulário "Vídeo novo"
+  para a página do Estúdio, que é só o andamento da série. Quem ficou com ela ligada volta a ver só o andamento
+  ao salvar as opções do módulo mais uma vez.
+
 ## 0.6.8
 
 - Corrige a importação do módulo pelo link: duas histórias tinham os atalhos `lib` e `vendor` apontando por fora da
