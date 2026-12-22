@@ -1,0 +1,2 @@
+quadros com céu medido 1832 de 1832 | azul: menor max−min 62.0 em 41.97 s faixa 40% lum 169 | dourado: menor max−min 80.0 em 52.80 s faixa 25% lum 170 | faixas cinza 0 | quadros com branco estourado junto ao céu (≥60 px) 0 | maior 22 px em 21.23 s [112,236,250,252,253,252]
+FRANJA NEUTRA em resolução cheia (corridas ≥ 3 px junto ao céu): quadros que acusam (≥ 1500 px) 0 de 1832 | maior 1416 px em 20.83 s, faixa [x0,y,largura] [608,518,102]

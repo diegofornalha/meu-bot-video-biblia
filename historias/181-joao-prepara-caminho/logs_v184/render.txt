@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/181-joao-prepara-caminho/out/video.mp4 1831 frames 38s
+video,61.066667,
+audio,61.040000
+→ /Users/meu-box/Desktop/vídeos/video/v184/180_joao-batista-prepara-o-caminho_cartoon.mp4
+exit=0

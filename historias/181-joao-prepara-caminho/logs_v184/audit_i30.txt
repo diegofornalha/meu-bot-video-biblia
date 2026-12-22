@@ -1,0 +1,83 @@
+01 deserto         0.00–2.20 (2.20 s)  [altura mín. 40%]
+   1º: joao[-0.40,0.40] alt 42%
+   últ: joao[-0.47,0.47] alt 49%
+02 simples         2.20–3.63 (1.43 s)  [altura mín. 28%]
+   1º: joao[-0.74,-0.12] alt 33%
+   últ: joao[0.12,0.74] alt 33%
+03 voz             3.63–6.90 (3.27 s)  [altura mín. 25%]
+   1º: joao[-0.25,0.25] alt 26% povo2[-0.94,-0.21] alt 38% fiel[0.21,0.94] alt 38%
+   últ: joao[-0.25,0.25] alt 26% povo2[-0.94,-0.21] alt 38% fiel[0.21,0.94] alt 38%
+04 caminho         6.90–8.63 (1.73 s)  [altura mín. 25%]
+   1º: joao[-0.68,0.04] alt 35%
+   últ: joao[-0.68,0.04] alt 35%
+05 chegada         8.63–10.57 (1.93 s)  [altura mín. 25%]
+   1º: jesus[-0.04,0.50] alt 28%
+   últ: jesus[-0.47,0.19] alt 35%
+06 profecia        10.57–14.07 (3.50 s)  [altura mín. 40%]
+   1º: sabio[-0.54,0.54] alt 57%
+   últ: sabio[-0.57,0.57] alt 61%
+07 mensageiro      14.07–16.30 (2.23 s)  [altura mín. 28%]
+   1º: joao[-0.27,0.27] alt 29%
+   últ: joao[0.42,0.97] alt 29%
+08 aparece         16.30–19.70 (3.40 s)  [altura mín. 25%]
+   1º: joao[-0.99,-0.43] alt 29%
+   últ: joao[-0.62,-0.06] alt 29%
+09 batiza          19.70–21.73 (2.03 s)  [altura mín. 25%]
+   1º: joao[-0.91,0.00] alt 47% fiel[-0.11,0.80] alt 47%
+   últ: joao[-0.91,0.00] alt 47% fiel[-0.11,0.80] alt 47%
+10 prega           21.73–24.70 (2.97 s)  [altura mín. 25%]
+   1º: joao[-0.88,-0.33] alt 29% homem[-0.29,0.27] alt 30% vizinha[0.34,0.90] alt 29%
+   últ: joao[-0.91,-0.34] alt 30% homem[-0.29,0.28] alt 30% vizinha[0.34,0.92] alt 30%
+11 povo            24.70–27.57 (2.87 s)  [altura mín. 25%]
+   1º: povo1[-0.41,0.20] alt 27% povo2[-0.95,-0.32] alt 27%
+   últ: povo1[0.32,0.95] alt 27% povo2[-0.20,0.41] alt 27%
+12 jordao          27.57–28.83 (1.27 s)  [altura mín. 25%]
+   1º: joao[0.39,0.91] alt 28% povo1[-0.46,0.11] alt 30% povo2[-0.98,-0.40] alt 31%
+   últ: joao[0.39,0.91] alt 28% povo1[-0.11,0.46] alt 30% povo2[-0.62,-0.05] alt 31%
+13 confessa        28.83–31.30 (2.47 s)  [altura mín. 25%]
+   1º: joao[-0.87,-0.27] alt 31% homem[0.24,0.94] alt 37%
+   últ: joao[-0.87,-0.27] alt 31% homem[-0.34,0.24] alt 30%
+14 figura          31.30–33.60 (2.30 s)  [altura mín. 45%]
+   1º: joao[-0.52,0.52] alt 56%
+   últ: joao[-0.56,0.56] alt 59%
+15 camelo          33.60–36.40 (2.80 s)  [altura mín. 30%]
+   1º: joao[-0.94,-0.32] alt 32%
+   últ: joao[-0.97,-0.33] alt 34%
+16 gafanhotos      36.40–37.80 (1.40 s)  [altura mín. 25%]
+   1º: joao[-0.72,0.17] alt 47%
+   últ: joao[-0.72,0.17] alt 47%
+17 mel             37.80–39.57 (1.77 s)  [altura mín. 45%]
+   1º: joao[-0.91,0.31] alt 65%
+   últ: joao[-0.91,0.31] alt 65%
+18 manda           39.57–40.50 (0.93 s)  [altura mín. 25%]
+   1º: joao[-0.94,-0.35] alt 31% homem[-0.28,0.30] alt 31% vizinha[0.32,0.88] alt 29%
+   últ: joao[-0.94,-0.35] alt 31% homem[-0.28,0.30] alt 31% vizinha[0.32,0.88] alt 29%
+19 depois          40.50–43.50 (3.00 s)  [altura mín. 25%]
+   1º: joao[-0.05,0.85] alt 47% jesus[-0.72,-0.24] alt 25%
+   últ: joao[-0.05,0.85] alt 47% jesus[-0.79,-0.26] alt 28%
+20 digno           43.50–45.40 (1.90 s)  [altura mín. 45%]
+   1º: joao[-0.69,0.69] alt 72%
+   últ: joao[-0.73,0.73] alt 76%
+21 sandalia        45.40–47.00 (1.60 s)  [altura mín. 25%]
+   1º: joao[-0.83,0.27] alt 57%
+   últ: joao[-0.83,0.27] alt 57%
+22 completa        47.00–49.17 (2.17 s)  [altura mín. 40%]
+   1º: joao[-0.54,0.54] alt 57%
+   últ: joao[-0.57,0.57] alt 61%
+23 agua            49.17–51.07 (1.90 s)  [altura mín. 25%]
+   1º: joao[-0.26,0.37] alt 33% povo2[0.36,0.99] alt 32% fiel[-0.80,-0.19] alt 32%
+   últ: joao[-0.26,0.37] alt 33% povo2[0.36,0.99] alt 32% fiel[-0.80,-0.19] alt 32%
+24 espirito        51.07–53.87 (2.80 s)  [altura mín. 25%]
+   1º: jesus[0.20,0.90] alt 33% povo1[-0.91,-0.26] alt 31%
+   últ: jesus[0.20,0.90] alt 33% povo1[-0.91,-0.26] alt 31%
+25 espera          53.87–58.00 (4.13 s)  [altura mín. 25%]
+   1º: joao[-0.94,-0.42] alt 27% povo1[-0.48,0.03] alt 27% povo2[-0.03,0.48] alt 27% homem[0.42,0.93] alt 27%
+   últ: joao[-0.97,-0.44] alt 28% povo1[-0.50,0.03] alt 28% povo2[-0.03,0.49] alt 28% homem[0.43,0.96] alt 28%
+26 estrada         58.00–61.07 (3.07 s)  [altura mín. 25%]
+   1º: joao[-0.56,0.50] alt 55%
+   últ: joao[-0.45,0.23] alt 34%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 15 camelo o camelo 41% | 16 gafanhotos os gafanhotos 12% | 17 mel o favo de mel 12% | 21 sandalia as sandálias 17%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+rc=0
