@@ -35,9 +35,9 @@
   "em": "2026-12-22T15:23:16.075Z"
  },
  "v185": {
-  "etapa": "conferencias",
-  "nota": "construtor r3: audit 0 erros, testes 147 ok, render, decode, med, dips, ceu ok",
-  "em": "2026-12-22T15:57:25.260Z"
+  "etapa": "revisao",
+  "nota": "construtor r3 pronto: aguarda revisor",
+  "em": "2026-12-22T15:57:34.969Z"
  },
  "v189": {
   "etapa": "correcao",
