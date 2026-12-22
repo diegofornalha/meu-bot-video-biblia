@@ -45,9 +45,9 @@
   "em": "2026-12-22T02:08:51.072Z"
  },
  "v186": {
-  "etapa": "render",
-  "nota": "construtor: auditoria 1/30 OK, render",
-  "em": "2026-12-22T06:47:22.371Z"
+  "etapa": "conferencias",
+  "nota": "construtor: render ok, conferências",
+  "em": "2026-12-22T06:57:24.939Z"
  },
  "v187": {
   "etapa": "construindo",
