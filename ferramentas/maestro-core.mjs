@@ -8,13 +8,15 @@ export const ORDEM_ETAPA = ['aprovado', 'revisao', 'correcao', 'conferencias', '
 export const CFG = {
   vagas: 4,                // conversas de vídeo ao mesmo tempo
   vagasComLegado: 0,       // enquanto a conversa grande antiga trabalha, não abre outras
-  maxAcoes: 2,             // envios por rodada (cada envio mexe na tela do app)
+  maxAcoes: 6,             // envios por rodada ("continue" em conversa aberta vai pelo id, sem mexer na tela)
+  maxAcoesGeral: 12,       // quando todas pararam juntas (o app foi reaberto): retoma todas na mesma rodada, até o teto de vagas
   esperaLimiteMs: 20 * 60e3,    // entre duas sondas quando as contas estão no limite
   sondaJanelaMs: 10 * 60e3,     // entre duas sondas dentro da janela de limite que o app anunciou
   provaClaudeMs: 8 * 60e3,      // conversa ainda ocupada tanto tempo depois do envio: é o Claude (a reserva responde ou desiste em 5 min)
   esperaContinuarMs: 15 * 60e3, // entre dois "continue" na mesma conversa
   respiroMs: 3 * 60e3,     // depois de um envio, tempo para a conversa aparecer como ocupada
   maxEnvios: 6,            // "continue" seguidos sem progresso antes de desistir do vídeo
+  maxCortes: 8,            // cortes de tempo do app seguidos na mesma etapa (2 h cada) antes de desistir do vídeo
   adiarMs: 20 * 60e3,      // quanto espera a pessoa largar a janela do app
   // Freio por folga medida (ver folga): acima disso o maestro não abre conversa nova.
   appMemPct: 80,           // memória do usuário do app, em % do teto de aperto dele
@@ -22,6 +24,14 @@ export const CFG = {
   macMemLivrePct: 10,      // memória livre deste computador, mínimo
   macCpuOciosoPct: 8,      // processador ocioso deste computador, mínimo
 };
+
+/**
+ * --ja: a pessoa diz que há conta livre e manda retomar agora. A configuração da rodada: mais envios de uma vez e sem
+ * os 15 min entre dois "continue" na mesma conversa (em 22 dez 2026 foi preciso rodar o --ja de novo depois da espera).
+ */
+export const cfgDaRodada = ({ vagas, ja = false } = {}, base = CFG) => ({ ...base, vagas: vagas || base.vagas, ...(ja ? { maxAcoes: Math.max(base.maxAcoes, 12), esperaContinuarMs: base.respiroMs } : {}) });
+/** --ja: o erro de limite e o envio sem resposta viram parada comum, retomada já. */
+export const classeComJa = (classe) => (classe === 'limite' || classe === 'falhou' ? 'fim' : classe);
 
 /**
  * Há folga para mais uma conversa? m: {app: {mb, apertoMb, pressao} | null | undefined, mac: {cpuOcioso, memLivre}}.
@@ -50,6 +60,9 @@ export function classificar(ultima) {
   const fim = ultima.texto.slice(-500);
   const m = /\[erro [^\]]*\]\s*$/.exec(fim);
   if (!m) return 'fim';
+  // O corte de tempo do app (backend-colima/limite-turno.js: "o trabalho passou de 2 h numa mensagem só e foi
+  // encerrado"): a conversa trabalhou até ser cortada. Não é limite de conta nem erro: é só seguir.
+  if (/passou de [^\]]{1,20} numa mensagem só/i.test(m[0])) return 'corte';
   return /limite|limit/i.test(m[0]) ? 'limite' : 'erro';
 }
 
@@ -120,21 +133,31 @@ export function ordenarFila(candidatos, etapas) {
 }
 
 /**
- * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios, reserva}] (os que o maestro acompanha;
- *         reserva = a resposta ao último envio veio do modelo de reserva, não do Claude)
+ * videos: [{v, conv, ocupada, pronto, travado, classe, ultimoEnvio, envios, cortes, reserva}] (os que o maestro
+ *         acompanha; reserva = a resposta ao último envio veio do modelo de reserva, não do Claude; cortes = cortes de
+ *         tempo do app seguidos na mesma etapa)
  * fila:   [vN] sem conversa, já em ordem
  * limite: {vistoEm, ultimaSonda} | null
  * freio:  null | {motivo, grave} (de folga): sem folga não abre conversa nova; se grave, também não manda "continue"
  * janela: {visto, ate} | null (de janelaDeLimite): o app anunciou a conta no limite até `ate`
  * janelaLiberada: o `visto` da janela que já se provou liberada antes da hora (a pessoa renovou o limite), ou null
- * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo, sonda?}], limite, janelaLiberada}
+ * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo, sonda?, corte?}], limite, janelaLiberada}
+ *
+ * O que conta como limite de conta: o erro de limite na própria conversa (classe 'limite') ou a janela anunciada
+ * pelo app. Conversa cuja última mensagem é o nosso envio (classe 'falhou') NÃO conta: é o que sobra quando o app é
+ * fechado ou reaberto no meio de um envio, e tratá-la como limite segurava todas as outras numa sonda a cada 20 min
+ * (22 dez 2026: sete conversas paradas 17 min depois de o app reabrir). Ela é reenviada como parada comum, logo nas
+ * duas primeiras vezes e depois devagar, e nunca trava o vídeo: se for mesmo a conta sem resposta, volta sozinha.
  */
 export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null, freio = null, janela = null, janelaLiberada = null }) {
   const acoes = [];
-  const cabe = () => !(freio && freio.grave) && acoes.filter((a) => a.tipo !== 'travar').length < cfg.maxAcoes;
   const ativos = videos.filter((x) => x.conv && !x.pronto && !x.travado);
   const parados = ativos.filter((x) => !x.ocupada && agora - (x.ultimoEnvio || 0) >= cfg.respiroMs);
-  const emLimite = parados.filter((x) => x.classe === 'limite' || x.classe === 'falhou');
+  // Parada geral: todas pararam juntas (o app foi fechado ou reaberto). Retoma todas nesta rodada, até o teto de vagas.
+  const geral = parados.length >= 3 && parados.length === ativos.length;
+  const maxAcoes = geral ? Math.max(cfg.maxAcoes, cfg.maxAcoesGeral || 0) : cfg.maxAcoes;
+  const cabe = () => !(freio && freio.grave) && acoes.filter((a) => a.tipo !== 'travar').length < maxAcoes;
+  const emLimite = parados.filter((x) => x.classe === 'limite');
   // Quantas respondem agora (ou acabaram de receber envio). O teto de vagas vale também para os "continue": a máquina do app
   // tem memória contada, e retomar todas de uma vez (depois de um reinício) a faz travar.
   let trabalhando = ativos.filter((x) => x.ocupada || agora - (x.ultimoEnvio || 0) < cfg.respiroMs).length;
@@ -182,7 +205,25 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
 
   for (const x of parados) {
     if (acoes.some((a) => a.conv === x.conv)) continue;
-    if (agora - (x.ultimoEnvio || 0) < cfg.esperaContinuarMs) continue;
+    const desde = agora - (x.ultimoEnvio || 0);
+    if (x.classe === 'corte') {
+      // Cortada pelo tempo do app: trabalhou até o corte, então segue já (o respiro já passou) e não conta como
+      // "continue" sem progresso. O que a segura é o teto de cortes seguidos na mesma etapa.
+      if ((x.cortes || 0) >= (cfg.maxCortes || Infinity)) { acoes.push({ tipo: 'travar', v: x.v, conv: x.conv, motivo: `${x.cortes} cortes de tempo seguidos na mesma etapa` }); continue; }
+      if (!cabe() || trabalhando >= teto) continue;
+      acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o app cortou a resposta pelo tempo', corte: true }); trabalhando += 1;
+      continue;
+    }
+    if (x.classe === 'falhou') {
+      // O envio não virou resposta: reenvia logo nas duas primeiras vezes, depois no passo do "continue" e, passado
+      // o teto, no passo da sonda de limite. Não trava: pode ser a conta sem resposta, e aí o vídeo tem de voltar sozinho.
+      const n = x.envios || 0;
+      if (desde < (n < 2 ? cfg.respiroMs : n < cfg.maxEnvios ? cfg.esperaContinuarMs : cfg.esperaLimiteMs)) continue;
+      if (!cabe() || trabalhando >= teto) continue;
+      acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'o envio não virou resposta' }); trabalhando += 1;
+      continue;
+    }
+    if (desde < cfg.esperaContinuarMs) continue;
     if ((x.envios || 0) >= cfg.maxEnvios) { acoes.push({ tipo: 'travar', v: x.v, conv: x.conv, motivo: `${x.envios} envios sem progresso` }); continue; }
     if (!cabe() || trabalhando >= teto) continue;
     acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: x.classe === 'erro' ? 'parou com erro' : 'parou sem terminar' }); trabalhando += 1;

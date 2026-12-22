@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog, feitosDeSempre } from './maestro-core.mjs';
+import { CFG, cfgDaRodada, classeComJa, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog, feitosDeSempre } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -13,6 +13,10 @@ test('classificar', () => {
   assert.equal(classificar({ de: 'agente', texto: 'x [erro agente: todas as contas do Claude estão no limite; a próxima volta às 08:20]\n' }), 'limite');
   assert.equal(classificar({ de: 'agente', texto: 'x\n[erro agente: a CLI caiu]' }), 'erro');
   assert.equal(classificar({ de: 'agente', texto: 'Terminei o plano 3. [erro antigo] e segui.' }), 'fim');
+  // O corte de tempo do app (texto do backend-colima/limite-turno.js) não é limite de conta nem erro comum.
+  assert.equal(classificar({ de: 'agente', texto: 'Rodando a auditoria…\n\n[erro agente: o trabalho passou de 2 h numa mensagem só e foi encerrado. Mande "continua" para eu seguir de onde parei.]' }), 'corte');
+  assert.equal(classificar({ de: 'agente', texto: 'x\n[erro agente: o trabalho passou de 1 h 30 min numa mensagem só e foi encerrado. Mande "continua" para eu seguir de onde parei.]' }), 'corte');
+  assert.equal(classificar({ de: 'agente', texto: 'x\n[erro agente: o Claude Code ficou 15 min sem dar sinal e foi encerrado. Mande "continua" para eu seguir de onde parei.]' }), 'erro');
 });
 
 test('ocupada: não mexe', () => {
@@ -55,8 +59,7 @@ test('limite: a sonda está respondendo, então libera as outras', () => {
     v({ v: 'v167', conv: 'b', classe: 'limite' }), v({ v: 'v168', conv: 'c', classe: 'limite' }), v({ v: 'v172', conv: 'd', classe: 'limite' }),
   ];
   const r = decidir({ agora: T, videos: vs, limite: { vistoEm: T - 30 * MIN, ultimaSonda: T - 5 * MIN } });
-  assert.equal(r.acoes.length, CFG.maxAcoes);
-  assert.ok(r.acoes.every((a) => a.tipo === 'continuar'));
+  assert.deepEqual(r.acoes.map((a) => `${a.tipo} ${a.v} ${a.motivo}`), ['continuar v167 o limite liberou', 'continuar v168 o limite liberou', 'continuar v172 o limite liberou']);
 });
 
 test('sem conversa em limite, o registro de limite some', () => {
@@ -210,10 +213,10 @@ test('janela de limite: a sonda ocupada bem depois do envio é o Claude (liberou
   // 4 min depois da sonda e ainda ocupada: pode ser a reserva. Espera.
   const cedo = decidir({ agora: T, videos: [v({ v: 'v162', conv: 'b', ocupada: true, ultimoEnvio: T - 4 * MIN }), ...paradas], fila: ['v182'], janela, limite: lim });
   assert.deepEqual(cedo.acoes, []); assert.equal(cedo.janelaLiberada, null);
-  // 8 min e ocupada: liberou. As paradas voltam (duas por rodada) e a marca fica para as rodadas seguintes.
+  // 8 min e ocupada: liberou. As paradas voltam, a vaga que sobra abre o próximo e a marca fica para as rodadas seguintes.
   const r = decidir({ agora: T, videos: [v({ v: 'v162', conv: 'b', ocupada: true, ultimoEnvio: T - 8 * MIN }), ...paradas], fila: ['v182'], janela, limite: lim });
   assert.equal(r.janelaLiberada, janela.visto);
-  assert.deepEqual(r.acoes.map((a) => [a.tipo, a.v, a.sonda]), [['continuar', 'v164', undefined], ['continuar', 'v169', undefined]]);
+  assert.deepEqual(r.acoes.map((a) => [a.tipo, a.v, a.sonda]), [['continuar', 'v164', undefined], ['continuar', 'v169', undefined], ['abrir', 'v182', undefined]]);
   // Conversa ocupada desde antes da janela (um turno que já corria) não prova nada.
   assert.equal(decidir({ agora: T, videos: [v({ v: 'v174', conv: 'e', ocupada: true, ultimoEnvio: T - 90 * MIN }), ...paradas], janela, limite: lim }).janelaLiberada, null);
   // Com a marca, a janela não segura mais, mesmo sem nenhuma ocupada.
@@ -233,4 +236,56 @@ test('feito uma vez, feito para sempre: commit, postado ou mp4 antigo; quem est�
   assert.deepEqual(feitosDeSempre({ antes: ['v7'], commits: ['v66', 'v7'], postados: ['v5', 'v6', 'lixo'], comMp4: ['v120', 'v141'], etapas: { v141: { etapa: 'construindo' } } }), ['v5', 'v6', 'v7', 'v66', 'v120']);
   assert.deepEqual(feitosDeSempre(), []);
   assert.deepEqual(feitosDeSempre({ antes: ['v9'], etapas: null }), ['v9'], 'a lista só cresce');
+});
+
+test('o envio que não virou resposta (falhou) não é limite: reenvia já, não segura as outras e nunca trava', () => {
+  // Uma falhou e uma parada comum: antes, a falhou punha tudo em "limite" (uma sonda a cada 20 min).
+  const r = decidir({ agora: T, videos: [v({ v: 'v163', conv: 'a', classe: 'falhou', ultimoEnvio: T - 4 * MIN, envios: 1 }), v({ v: 'v171', conv: 'b' })], fila: [] });
+  assert.equal(r.limite, null);
+  assert.deepEqual(r.acoes.map((a) => `${a.tipo} ${a.v} ${a.motivo}`), ['continuar v163 o envio não virou resposta', 'continuar v171 parou sem terminar']);
+  assert.ok(r.acoes.every((a) => !a.sonda && !a.corte), 'conta como tentativa');
+  // Depois de duas tentativas seguidas, o passo do "continue" (15 min); passado o teto, o passo da sonda (20 min), sem travar.
+  const f = (envios, min) => decidir({ agora: T, videos: [v({ classe: 'falhou', ultimoEnvio: T - min * MIN, envios })] }).acoes.map((a) => a.tipo);
+  assert.deepEqual([f(2, 5), f(2, 15), f(CFG.maxEnvios, 15), f(CFG.maxEnvios, 20), f(CFG.maxEnvios + 9, 20)], [[], ['continuar'], [], ['continuar'], ['continuar']]);
+  // Com o erro de limite de verdade em outra conversa, continua valendo o modo limite: uma sonda, e a falhou espera.
+  const lim = decidir({ agora: T, videos: [v({ v: 'v163', conv: 'a', classe: 'falhou', ultimoEnvio: T - 4 * MIN }), v({ v: 'v171', conv: 'b', classe: 'limite' })] });
+  assert.deepEqual(lim.acoes.map((a) => [a.v, a.sonda]), [['v171', true]]);
+});
+
+test('parada geral (o app reabriu): as sete paradas de 22/12 às 17:33 voltam na mesma rodada', () => {
+  const cfg = { ...CFG, vagas: 11 };
+  // Cinco com o nosso "continue" por último (o app fechou no meio) e duas com a resposta interrompida.
+  const paradas = ['v157', 'v163', 'v171', 'v175', 'v179'].map((n, i) => v({ v: n, conv: `c${i}`, classe: 'falhou', ultimoEnvio: T - 4 * MIN, envios: 1 }))
+    .concat(['v183', 'v188'].map((n, i) => v({ v: n, conv: `d${i}`, classe: 'fim' })));
+  const r = decidir({ agora: T, cfg, videos: paradas, fila: [] });
+  assert.equal(r.limite, null);
+  assert.deepEqual(r.acoes.map((a) => a.tipo), Array(7).fill('continuar'), 'as sete, mais que o maxAcoes de uma rodada comum');
+  assert.ok(7 > CFG.maxAcoes);
+  // Com uma trabalhando não é parada geral: vale o teto comum de envios por rodada.
+  const comum = decidir({ agora: T, cfg, videos: [v({ v: 'v141', conv: 'z', ocupada: true }), ...paradas], fila: [] });
+  assert.equal(comum.acoes.length, CFG.maxAcoes);
+  // O teto de vagas e o freio grave (memória do app) continuam valendo na parada geral.
+  assert.equal(decidir({ agora: T, cfg: { ...CFG, vagas: 4 }, videos: paradas }).acoes.length, 4);
+  assert.deepEqual(decidir({ agora: T, cfg, videos: paradas, freio: { motivo: 'memória do app', grave: true } }).acoes, []);
+});
+
+test('corte de tempo do app: "continue" já, sem contar como tentativa; muitos cortes seguidos na mesma etapa travam', () => {
+  // Recebeu o envio há 2 h, trabalhou e foi cortada: não espera os 15 min nem olha os envios (mesmo no teto).
+  const r = decidir({ agora: T, videos: [v({ classe: 'corte', ultimoEnvio: T - 121 * MIN, envios: CFG.maxEnvios })] });
+  assert.deepEqual(r.acoes.map((a) => [a.tipo, a.motivo, a.corte]), [['continuar', 'o app cortou a resposta pelo tempo', true]]);
+  assert.equal(r.limite, null);
+  assert.deepEqual(decidir({ agora: T, videos: [v({ classe: 'corte', cortes: CFG.maxCortes })] }).acoes.map((a) => [a.tipo, a.motivo]), [['travar', `${CFG.maxCortes} cortes de tempo seguidos na mesma etapa`]]);
+  // Dentro do respiro do último envio ela ainda não é julgada.
+  assert.deepEqual(decidir({ agora: T, videos: [v({ classe: 'corte', ultimoEnvio: T - 1 * MIN })] }).acoes, []);
+});
+
+test('--ja: limite e falhou viram parada comum, sem os 15 min entre dois "continue" e com mais envios por rodada', () => {
+  assert.deepEqual(['limite', 'falhou', 'fim', 'erro', 'corte', 'vazia'].map(classeComJa), ['fim', 'fim', 'fim', 'erro', 'corte', 'vazia']);
+  const cfg = cfgDaRodada({ vagas: 11, ja: true });
+  assert.deepEqual([cfg.vagas, cfg.maxAcoes, cfg.esperaContinuarMs], [11, 12, CFG.respiroMs]);
+  assert.deepEqual(cfgDaRodada({}), CFG);
+  // A v175 de 22/12: recebeu um "continue" há 5 min e não respondeu. Com o --ja ela é retomada nesta rodada.
+  const parada = [v({ v: 'v175', classe: classeComJa('falhou'), ultimoEnvio: T - 5 * MIN, envios: 3 })];
+  assert.deepEqual(decidir({ agora: T, cfg, videos: parada }).acoes.map((a) => a.tipo), ['continuar']);
+  assert.deepEqual(decidir({ agora: T, videos: [v({ v: 'v175', ultimoEnvio: T - 5 * MIN, envios: 3 })] }).acoes, [], 'sem o --ja, a parada comum espera os 15 min');
 });

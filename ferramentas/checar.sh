@@ -18,6 +18,7 @@ node -e "for (const m of require('$RAIZ/modulos.json').modulos) console.log(m.id
   git rev-parse -q --verify "refs/tags/$ID-v$V" >/dev/null 2>&1 && echo "ok   marca $ID-v$V no git" || echo "aviso falta a marca $ID-v$V no git (criar ao mesclar)"
 done || ERROS=$((ERROS+1))
 # Os testes: unidade, o contrato do manifesto, o Estúdio sem o Claude, o tema da página e uma instalação de verdade numa pasta temporária.
-if node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs tests/tema.test.mjs >/tmp/checar-testes.$$ 2>&1; then echo "ok   testes (node --test)"; else echo "ERRO testes:"; tail -n 40 /tmp/checar-testes.$$; ERROS=$((ERROS+1)); fi
+# E os do maestro da série (ferramentas/maestro.test.mjs): a decisão de retomar, abrir e travar conversas.
+if node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs tests/tema.test.mjs ferramentas/maestro.test.mjs >/tmp/checar-testes.$$ 2>&1; then echo "ok   testes (node --test)"; else echo "ERRO testes:"; tail -n 40 /tmp/checar-testes.$$; ERROS=$((ERROS+1)); fi
 rm -f /tmp/checar-testes.$$
 echo "erros: $ERROS"; [ $ERROS -eq 0 ]

@@ -25,7 +25,7 @@ import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { CFG, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
+import { CFG, cfgDaRodada, classeComJa, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -236,13 +236,13 @@ async function rodada() {
   const JA = arg('--ja');
   if (JA) { st.limite = null; log('--ja: retomo agora as conversas paradas (limite dado como acabado)'); }
   const id = process.argv.indexOf('--destravar');
-  if (id >= 0) for (const v of process.argv.slice(id + 1)) { if (!/^v\d+$/.test(v)) break; const x = st.videos[v]; if (x && x.travado) { x.travado = false; x.envios = 0; log(`${v}: destravado (volto a tentar)`); } }
+  if (id >= 0) for (const v of process.argv.slice(id + 1)) { if (!/^v\d+$/.test(v)) break; const x = st.videos[v]; if (x && x.travado) { x.travado = false; x.envios = 0; x.cortes = 0; log(`${v}: destravado (volto a tentar)`); } }
   // --vagas N: quantas conversas de vídeo ao mesmo tempo (fica gravado; sem isso vale o padrão do maestro-core).
   const iv = process.argv.indexOf('--vagas');
   if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 20) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 20'); process.exit(1); } }
   const im = process.argv.indexOf('--maquina');
   if (im >= 0) { const n = process.argv[im + 1]; if (!n || !/^[\w.@-]+$/.test(n)) { console.log('--maquina pede o atalho de ssh da máquina do app (ou "nenhuma")'); process.exit(1); } st.maquina = n === 'nenhuma' ? null : n; log(st.maquina ? 'a máquina do app passa a ser medida a cada rodada' : 'a máquina do app deixa de ser medida'); }
-  const cfg = { ...CFG, vagas: st.vagas || CFG.vagas, ...(JA ? { maxAcoes: 12 } : {}) };
+  const cfg = cfgDaRodada({ vagas: st.vagas, ja: Boolean(JA) });
   const gravar = () => { if (!SECO) { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(st, null, 1)); } };
 
   let ponte; let lista;
@@ -281,7 +281,7 @@ async function rodada() {
     if (x.conv && !porId.has(x.conv)) { if (!feitos.has(v)) log(`${v}: a conversa ${x.conv} sumiu da lista; o vídeo volta para a fila`); x.conv = null; }
     const pronto = feitos.has(v);
     if (pronto && !x.pronto) { x.pronto = true; log(`${v}: pronto (commit feito)`); }
-    if (etapas[v] && etapas[v].em !== x.etapaEm) { x.etapaEm = etapas[v].em; x.envios = 0; }
+    if (etapas[v] && etapas[v].em !== x.etapaEm) { x.etapaEm = etapas[v].em; x.envios = 0; x.cortes = 0; }
     if (!x.conv || pronto || x.travado) { videos.push({ v, conv: x.conv, pronto, travado: Boolean(x.travado), ocupada: false }); continue; }
     const c = porId.get(x.conv);
     // O app recusou o último envio ("ainda está respondendo", com a conversa parada: botão de envio preso). Por 30 min ela
@@ -296,9 +296,10 @@ async function rodada() {
     if (daReserva && x.reservaVista !== r0.em) { x.reservaVista = r0.em; x.envios = Math.max(0, (x.envios || 0) - 1); log(`${v}: a resposta veio do modelo de reserva (${r0.limite ? 'conta do Claude no limite; espero o limite liberar' : 'o Claude foi cortado antes; sigo com o "continue"'})`); }
     if (!c.ocupada) {
       try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
-      if (JA && classe === 'limite') classe = 'fim';
+      // --ja: a pessoa diz que há conta livre. O erro de limite e o envio sem resposta viram parada comum, retomada já.
+      if (JA) classe = classeComJa(classe);
     }
-    videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0, reserva });
+    videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0, cortes: x.cortes || 0, reserva });
   }
 
   // A fila: o que tem áudio, não está pronto, e ainda não tem conversa.
@@ -411,7 +412,8 @@ async function rodada() {
           }
         }
         // A sonda do limite não conta como tentativa: quem responde a ela, quase sempre, é o modelo de reserva.
-        x.ultimoEnvio = Date.now(); if (!a.sonda) x.envios = (x.envios || 0) + 1; x.recusadaEm = null;
+        // O "continue" depois do corte de tempo também não: a conversa trabalhou até o corte. Ele tem a contagem própria.
+        x.ultimoEnvio = Date.now(); if (a.corte) x.cortes = (x.cortes || 0) + 1; else if (!a.sonda) x.envios = (x.envios || 0) + 1; x.recusadaEm = null;
         await pausa(2500);
         const c = ((await app('conversas_listar')).conversas || []).find((k) => k.id === a.conv);
         const r = c && !c.ocupada ? await app('conversa_ler', { id: a.conv, ultimas: 1 }) : null;
