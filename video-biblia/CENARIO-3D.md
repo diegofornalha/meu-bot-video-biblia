@@ -7,9 +7,9 @@ O estilo dos vídeos novos da série: **o mundo tem volume, luz e sombra de verd
 Modelo completo: `historias/182-magos-cenario3d/cena.js` (6 lugares: rua à noite, muralha ao pôr do sol, palácio,
 deserto, acampamento, casa por dentro). Copie a estrutura e as peças, nunca a história nem os mesmos lugares.
 
-**O modelo é um piloto e ainda não passa limpo na auditoria.** Não copie dele: saltos de brilho de ~40 em alguns cortes
-(o limite é 30), gente cortada na borda ao entrar, gerais com a pessoa pequena demais (`alt` abaixo de 0,25), reflexo forte de
-luz no piso polido e a falta de `extras`/`teste` próprios. O seu vídeo precisa cumprir tudo isso.
+**O modelo é um piloto, ainda sem revisor.** O brilho e o céu dele já passam no `med.mjs`. Não copie dele: gerais com a pessoa
+pequena demais (`alt` abaixo de 0,25), reflexo forte de luz no piso polido, a cena dos presentes (ajoelhados e closes, que a
+auditoria ainda aponta) e a falta de `extras`/`teste` próprios. O seu vídeo precisa cumprir tudo isso.
 
 ## Como começar
 1. Crie `historias/<n>-<slug>/` com o `index.html` de `modelo/` e o `_timestamps.json` da narração. Os links `lib` e
