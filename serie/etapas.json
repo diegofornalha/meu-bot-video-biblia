@@ -15,9 +15,9 @@
   "em": "2026-12-22T19:52:23.948Z"
  },
  "v175": {
-  "etapa": "auditoria",
+  "etapa": "render",
   "nota": "construtor",
-  "em": "2026-12-22T19:51:42.935Z"
+  "em": "2026-12-22T19:59:00.768Z"
  },
  "v179": {
   "etapa": "correcao",
@@ -25,9 +25,9 @@
   "em": "2026-12-22T19:44:03.383Z"
  },
  "v183": {
-  "etapa": "render",
-  "nota": "rodada 4: plano 24 corrigido; cadeia final rodando em v183/r8 (ver ESTADO-HANDOFF); depois, revisão 4",
-  "em": "2026-12-22T19:53:50.151Z"
+  "etapa": "correcao",
+  "nota": "rodada 4: o plano 24 lê como poucas pessoas, não exército; retângulos claros em 58,95; faixa na borda do 25/27",
+  "em": "2026-12-22T20:00:54.037Z"
  },
  "v188": {
   "etapa": "revisao",
