@@ -1,8 +1,8 @@
 {
  "v157": {
-  "etapa": "conferencias",
-  "nota": "construtor r4: decode 0 erros, med OK, 0 isolados; pronto para revisão",
-  "em": "2026-12-22T17:03:58.514Z"
+  "etapa": "revisao",
+  "nota": "maestro: revisão da rodada 4",
+  "em": "2026-12-22T17:04:23.513Z"
  },
  "v163": {
   "etapa": "correcao",
