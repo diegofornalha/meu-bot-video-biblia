@@ -1,0 +1,79 @@
+01 lidera          0.00–2.47 (2.47 s)  [altura mín. 25%]
+   1º: moises[0.10,0.60] alt 26% povo1[-0.43,0.07] alt 26% povo2[-0.93,-0.43] alt 26%
+   últ: moises[0.33,0.83] alt 26% povo1[-0.19,0.30] alt 26% povo2[-0.70,-0.19] alt 26%
+02 regras          2.47–6.67 (4.20 s)  [altura mín. 25%]
+   1º: moises[0.26,0.89] alt 34% povo1[-0.36,0.24] alt 32% povo2[-0.93,-0.33] alt 31%
+   últ: moises[0.27,0.92] alt 34% povo1[-0.38,0.25] alt 33% povo2[-0.96,-0.35] alt 32%
+03 senhor          6.67–9.27 (2.60 s)  [altura mín. 30%]
+   1º: moises[-0.40,0.40] alt 39%
+   últ: moises[-0.41,0.41] alt 40%
+04 estrangeiro     9.27–11.73 (2.47 s)  [altura mín. 25%]
+   1º: estr[-0.96,-0.34] alt 33% jovem[0.36,0.97] alt 32%
+   últ: estr[-0.34,0.27] alt 32% jovem[0.36,0.97] alt 32%
+05 egito           11.73–14.37 (2.63 s)  [altura mín. 25%]
+   1º: povo1[-0.49,0.09] alt 27% povo2[-0.99,-0.40] alt 27%
+   últ: povo1[0.29,0.87] alt 27% povo2[-0.20,0.38] alt 27%
+06 sabem           14.37–15.80 (1.43 s)  [altura mín. 30%]
+   1º: jovem[0.04,0.85] alt 43% estr[-0.80,-0.04] alt 40%
+   últ: jovem[0.05,0.88] alt 44% estr[-0.84,-0.05] alt 42%
+07 emenda          15.80–18.20 (2.40 s)  [altura mín. 30%]
+   1º: moises[-0.43,0.43] alt 41%
+   últ: moises[-0.44,0.44] alt 43%
+08 viuva           18.20–20.43 (2.23 s)  [altura mín. 30%]
+   1º: viuva[-0.86,0.10] alt 51% orfao[0.16,0.87] alt 37%
+   últ: viuva[-0.88,0.11] alt 52% orfao[0.16,0.90] alt 38%
+09 fazmal          20.43–21.70 (1.27 s)  [altura mín. 25%]
+   1º: rico[-0.86,-0.23] alt 33% viuva[-0.21,0.44] alt 34% orfao[0.45,0.94] alt 25%
+   últ: rico[-0.86,-0.23] alt 33% viuva[-0.21,0.44] alt 34% orfao[0.45,0.94] alt 25%
+10 clamam          21.70–22.80 (1.10 s)  [altura mín. 30%]
+   1º: viuva[-0.96,0.11] alt 56% orfao[0.09,0.92] alt 44%
+   últ: viuva[-0.98,0.11] alt 57% orfao[0.09,0.94] alt 45%
+11 ouvir           22.80–24.27 (1.47 s)  [altura mín. 25%]
+   1º: viuva[-0.79,0.03] alt 42% orfao[0.08,0.68] alt 30%
+   últ: viuva[-0.81,0.03] alt 43% orfao[0.08,0.69] alt 31%
+12 ira             24.27–26.00 (1.73 s)  [altura mín. 35%]
+   1º: rico[-0.43,0.43] alt 45%
+   últ: rico[-0.44,0.44] alt 47%
+13 pesada          26.00–28.53 (2.53 s)  [altura mín. 30%]
+   1º: rico[-0.51,0.23] alt 39%
+   últ: rico[-0.53,0.23] alt 40%
+14 agir            28.53–30.70 (2.17 s)  [altura mín. 30%]
+   1º: moises[-0.43,0.43] alt 41%
+   últ: moises[-0.44,0.44] alt 43%
+15 avesso          30.70–34.00 (3.30 s)  [altura mín. 25%]
+   1º: rico[-0.55,0.02] alt 30%
+   últ: rico[-0.58,0.02] alt 31%
+16 outrolado       34.00–37.20 (3.20 s)  [altura mín. 25%]
+   1º: viuva[-0.75,0.03] alt 41% orfao[0.08,0.64] alt 30%
+   últ: viuva[-0.77,0.03] alt 42% orfao[0.08,0.66] alt 31%
+17 dinheiro        37.20–40.23 (3.03 s)  [altura mín. 45%]
+   1º: jovem[-0.78,0.55] alt 70%
+   últ: jovem[-0.81,0.56] alt 72%
+18 empresta        40.23–42.40 (2.17 s)  [altura mín. 40%]
+   1º: jovem[-0.96,0.03] alt 51% pobre[-0.03,0.94] alt 50%
+   últ: jovem[-0.98,0.03] alt 53% pobre[-0.03,0.97] alt 52%
+19 juros           42.40–45.40 (3.00 s)  [altura mín. 45%]
+   1º: jovem[-0.69,0.49] alt 62%
+   últ: jovem[-0.71,0.50] alt 64%
+20 garantia        45.40–47.90 (2.50 s)  [altura mín. 40%]
+   1º: jovem[-0.94,0.05] alt 52% pobre[-0.05,0.94] alt 52%
+   últ: jovem[-0.97,0.05] alt 53% pobre[-0.05,0.97] alt 53%
+21 devolve         47.90–50.73 (2.83 s)  [altura mín. 35%]
+   1º: jovem[-0.68,0.02] alt 37% pobre[-0.02,0.69] alt 38%
+   últ: jovem[-0.71,0.02] alt 38% pobre[-0.02,0.71] alt 39%
+22 dormir          50.73–54.23 (3.50 s)
+   1º: 
+   últ: 
+23 fecha           54.23–55.40 (1.17 s)  [altura mín. 30%]
+   1º: moises[-0.43,0.43] alt 41%
+   últ: moises[-0.44,0.44] alt 42%
+24 ouco            55.40–57.40 (2.00 s)  [altura mín. 30%]
+   1º: pobre[-0.40,0.40] alt 42%
+   últ: pobre[-0.42,0.42] alt 43%
+25 misericordia    57.40–60.97 (3.57 s)  [altura mín. 25%]
+   1º: estr[-0.96,-0.41] alt 28% viuva[-0.45,0.09] alt 28% orfao[-0.02,0.47] alt 26% pobre[0.41,0.96] alt 28%
+   últ: estr[-0.97,-0.42] alt 29% viuva[-0.45,0.09] alt 29% orfao[-0.02,0.48] alt 26% pobre[0.42,0.97] alt 29%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 22 dormir o catre 39%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

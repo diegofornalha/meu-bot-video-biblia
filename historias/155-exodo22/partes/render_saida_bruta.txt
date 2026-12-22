@@ -1,0 +1,8 @@
+Mon Dec 21 03:20:34 -03 2026
+done /Users/meu-box/Desktop/vídeos/motor/historias/155-exodo22/out/video.mp4 1829 frames 102s
+video,60.966667,
+audio,60.960000
+→ /Users/meu-box/Desktop/vídeos/video/v158/154_livro-do-exodo-22-20-26_cartoon.mp4
+sh render.sh 155-exodo22    341.67s user 36.78s system 53% cpu 11:50.76 total
+exit 0
+Mon Dec 21 03:32:25 -03 2026

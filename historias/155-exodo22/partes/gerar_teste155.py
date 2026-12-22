@@ -1,0 +1,107 @@
+# python3 partes/gerar_teste155.py → partes/p_teste155.js: os casos HERDADOS de 148 (p_teste148.js, intacto) REMAPEADOS para os planos da 155 + os casos [155] (p_teste155_proprios.js)
+#   O corpo sozinho (Ps): o RICO no 13 (26,00–28,53); o corte com a MESMA pessoa: 12 → 13 (o rico, 26,00); a luz atrás de alguém: a VIÚVA no 16 (L1/W11) e no 11 (L5);
+#   o "não" de cabeça: o JOVEM no 19 (NAO19 44,24–44,98); dois lado a lado (mãos dadas): o estrangeiro e o jovem no 06; a moldura: o 05 (o Egito); a copa atrás da cabeça: povo1 no 02.
+#   Retirados por falta de cena: AL (apontar longe), E9 (Jesus), o "não acreditaram" do 20 — as regras ficam na AUDIT, sem cena
+import os
+D = os.path.dirname(os.path.abspath(__file__)) + '/'
+s = open(D + 'p_teste148.js').read()
+def rep(a, b, n=None):
+    global s
+    assert a in s, a[:90]
+    s = s.replace(a, b) if n is None else s.replace(a, b, n)
+i = s.index('// ═════════ [148] os casos das regras próprias'); j = s.index('// um cartão posto só para um teste')
+s = s[:i] + open(D + 'p_teste155_proprios.js').read() + '\n' + s[j:]
+rep('testeQuebra148(T, t, em);', 'testeQuebra155(T, t, em);')
+rep("const Ps = _pose.f2, Pr = _pose.jesus;", "const Ps = _pose.rico, Pr = _pose.rico;   // [155] o corpo: o RICO SOZINHO no 13 (26,00–28,53); o corte com a MESMA pessoa: 12 → 13 (o rico, 26,00)")
+# o corpo sozinho: '26' (f2, 51,45–53,95) → '13' (rico); os tempos 52,x → 27,x; os quadros 1560.. → 810..
+# [155 rev 1] a FATIA: no 13 novo o rico não fica no MEIO do quadro (câmera pela direita, do alto): o figurante vai para a borda de lado medida a partir do EIXO da câmera, na profundidade do rico
+rep("if (T === 'fatia' && em('26')) { const Rt = V3(1, 0, 0).applyQuaternion(cam.quaternion), d = cam.position.distanceTo(cards.f2.m.position), hw = d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect; P_teste('fiel', cards.f2.m.position.x - Rt.x * (hw + 0.05), cards.f2.m.position.z - Rt.z * (hw + 0.05)); }",
+    "if (T === 'fatia' && em('26')) { const Rt = V3(1, 0, 0).applyQuaternion(cam.quaternion), Fw = cam.getWorldDirection(V3(0, 0, 0)), d = cards.f2.m.position.clone().sub(cam.position).dot(Fw), hw = d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, C = cam.position.clone().addScaledVector(Fw, d); P_teste('fiel', C.x - Rt.x * (hw + 0.05), C.z - Rt.z * (hw + 0.05)); }")
+rep("em('26')", "em('13')")
+rep("cards.f2.", "cards.rico.")
+rep("ELENCO.f2", "ELENCO.rico")
+rep("poseCartao('f2'", "poseCartao('rico'")
+rep("camAt([F2P[0], 0.6, F2P[1] + 2.2], [F2P[0], 0.45, F2P[1] - 1], 40, false)", "camAt([RI[0], 0.6, RI[1] + 2.2], [RI[0], 0.45, RI[1] - 1], 40, false)")
+rep("rostoCartao('f2')", "rostoCartao('rico')")
+rep("cabeca('f2')", "cabeca('rico')")
+rep("t > 52.0", "t > 27.0"); rep("t < 53.0", "t < 28.0")
+rep("Math.round(t * 30) >= 1561", "Math.round(t * 30) >= 811")
+rep("f >= 1560 && f <= 1563", "f >= 810 && f <= 813")
+rep("ease(t, 52.0, 52.3)", "ease(t, 27.0, 27.3)")
+# o corte com a MESMA pessoa: 13 → 14 (Jesus 27,60) → 12 → 13 (o rico 26,00): a câmera do INÍCIO do 13
+rep("const AL9 = [JE3[0], 1.15, JE3[1]], CAM9_0 = () => pos(AL9, -10, 3.8, -0.15);", "const AL9 = A13, CAM9_0 = () => pos(AL9, Y13[0], D13[0], DY13);   // [155 rev 1] a câmera do INÍCIO do 13 (o rico, pela esquerda e mais alto), o corte 12 → 13 (26,00)")
+rep("if (T === 'tingeCorte' && em('14')) cards.jesus.", "if (T === 'tingeCorte' && em('13')) cards.rico.")
+rep("if (T === 'jumpCut' && em('13'))", "if (T === 'jumpCut' && em('12'))")
+rep("const F = V3(JE3[0], 0.9, JE3[1])", "const F = V3(RI[0], 0.9, RI[1])")
+rep("if (T === 'jumpCut14' && em('13'))", "if (T === 'jumpCut14' && em('12'))")
+rep("if (T === 'jumpCutAngulo' && em('13'))", "if (T === 'jumpCutAngulo' && em('12'))")
+rep("if (T === 'jumpCutAnguloLimite' && em('13'))", "if (T === 'jumpCutAnguloLimite' && em('12'))")
+rep("if (T === 'exprCorte' && em('14') && Pr && t < 28.0) Pr.e = 'sad';", "if (T === 'exprCorte' && em('13') && Pr && t < 26.4) Pr.e = 'alegre';   // [155] (o rico já está triste no corte: a família que salta é a alegre)")
+rep("if (em('13')) Pr.e = 'serenoSorri'; if (em('14') && t < 28.0) Pr.e = 'alegre';", "if (em('12')) Pr.e = 'serenoSorri'; if (em('13') && t < 26.4) Pr.e = 'alegre';")
+rep("if (T === 'olhoCorte' && em('13') && Pr)", "if (T === 'olhoCorte' && em('12') && Pr)")
+rep("if (em('13') && t > 27.2) Object.assign(Pr.arms, ikRamo(-1, 200, 450, -1)); if (em('14') && t < 27.9)", "if (em('12') && t > 25.6) Object.assign(Pr.arms, ikRamo(-1, 200, 450, -1)); if (em('13') && t < 26.3)")
+rep("if (em('13') && t > 27.2) Object.assign(Pr.arms, ikRamo(-1, 200, 540, -1)); if (em('14') && t < 27.9)", "if (em('12') && t > 25.6) Object.assign(Pr.arms, ikRamo(-1, 200, 540, -1)); if (em('13') && t < 26.3)")
+rep("if (em('13') && t > 27.2) Object.assign(Pr.arms, ikRamo(-1, 190, 640, -1)); if (em('14') && t < 27.9)", "if (em('12') && t > 25.6) Object.assign(Pr.arms, ikRamo(-1, 190, 640, -1)); if (em('13') && t < 26.3)")
+# o 01: Moisés
+rep("if (T === 'piscaChave' && em('01') && _pose.jesus && Math.abs(t - 0.2) < 0.05) _pose.jesus.blink = true;", "if (T === 'piscaChave' && em('01') && _pose.moises && Math.abs(t - 0.2) < 0.05) _pose.moises.blink = true;")
+rep("if (T === 'letra' && em('01') && _pose.jesus) _pose.jesus.perg = true;", "if (T === 'letra' && em('01') && _pose.moises) _pose.moises.perg = true;")
+# a luz atrás de alguém: '17' (povo1) → '16' (a viúva)
+rep("if (T === 'brilhoLonge' && em('17')) { brilha('povo1', 0.4); GLOWS.forEach(g => { if (g.userData.dono === 'povo1')", "if (T === 'brilhoLonge' && em('16')) { brilha('viuva', 0.4); GLOWS.forEach(g => { if (g.userData.dono === 'viuva')")
+rep("if (T === 'luzFrente' && em('17')) { const R0 = rostoCartao('povo1')", "if (T === 'luzFrente' && em('16')) { const R0 = rostoCartao('viuva')")
+rep("if (T === 'luzMenteFraca' && em('17') && _luzMente)", "if (T === 'luzMenteFraca' && em('16') && _luzMente)")
+rep("if (T === 'luzMenteLimite' && em('17') && _luzMente) luzLim('povo1');", "if (T === 'luzMenteLimite' && em('16') && _luzMente) luzLim('viuva');")
+# a copa atrás da cabeça: o sacerdote no 02 → povo1 no 02
+rep("const F0 = rostoCartao('sac'), dir", "const F0 = rostoCartao('povo1'), dir")
+rep("copaFolga128('sac', m)", "copaFolga128('povo1', m)")
+# mãos dadas: o 2º filho e o pai no 10 → o estrangeiro (à esquerda) e o jovem (à direita) no 06
+rep("const Ph = _pose.f2, Pv = _pose.pai;", "const Ph = _pose.estr, Pv = _pose.jovem;   // [155] o estrangeiro (à esquerda) e o jovem (à direita) no 06")
+rep("if (T === 'maosDadas' && em('10') && Ph && Pv && t > 20.9) { const M = cards.rico.m.position.clone().lerp(cards.pai.m.position, 0.5); M.y = (1000 - 560) * 0.002 * cards.rico.m.scale.x;", "if (T === 'maosDadas' && em('06') && Ph && Pv && t > 15.0) { const M = cards.estr.m.position.clone().lerp(cards.jovem.m.position, 0.5); M.y = (1000 - 560) * 0.002 * cards.estr.m.scale.x;")
+rep("const [u1, v1] = noDesenho('f2', M, 0, 0), [u2, v2] = noDesenho('pai', M, 0, 0);", "const [u1, v1] = noDesenho('estr', M, 0, 0), [u2, v2] = noDesenho('jovem', M, 0, 0);")
+rep("for (const k of ['f2', 'pai'])", "for (const k of ['estr', 'jovem'])")
+# L5 a luz no chão: o 21 (povo1) → o 11 (a viúva)
+rep("if (em('21') && (T === 'glowChao' || T === 'glowChaoLimite')) { const kl = 1; POOLS.p.forEach(m => { m.visible = false; }); _gi.p = 0; luzAtras('povo1', 0.47 * kl); contraluzDe('povo1', 0.39 * kl);", "if (em('11') && (T === 'glowChao' || T === 'glowChaoLimite')) { const kl = 1; POOLS.p.forEach(m => { m.visible = false; }); _gi.p = 0; luzAtras('viuva', 0.47 * kl); contraluzDe('viuva', 0.39 * kl);")
+rep("P = cards.povo1.m.position.clone().addScaledVector(Rt, 0.45), m = glowT('p', P.x, 0.25, P.z, 0.9, 0.5 * kl, 1.4); if (m) m.userData.luzDe = 'povo1';", "P = cards.viuva.m.position.clone().addScaledVector(Rt, 0.45), m = glowT('p', P.x, 0.25, P.z, 0.9, 0.5 * kl, 1.4); if (m) m.userData.luzDe = 'viuva';")
+# 137: o NÃO (07, f1) → o 19 (o jovem); os quadros 435..441 (14,50–14,70) → 1330..1336 (44,33–44,53); o glow na parede da rua (19) → o 19 (a rua)
+rep("const Pf = _pose.f1;\n  // N2", "const Pf = _pose.jovem;\n  // N2")
+rep("if (T === 'naoCinto' && em('07') && Pf && t > 14.5)", "if (T === 'naoCinto' && em('19') && Pf && t > 44.35)")
+rep("if (T === 'naoCintoLimite' && em('07') && Pf) { const f = Math.round(t * 30); if (f >= 435 && f <= 441)", "if (T === 'naoCintoLimite' && em('19') && Pf) { const f = Math.round(t * 30); if (f >= 1330 && f <= 1336)")
+rep("if (T === 'naoCinto6' && em('07') && Pf) { const f = Math.round(t * 30); if (f >= 435 && f <= 440)", "if (T === 'naoCinto6' && em('19') && Pf) { const f = Math.round(t * 30); if (f >= 1330 && f <= 1335)")
+rep("if (T === 'raivaFilho' && em('07') && Pf)", "if (T === 'raivaFilho' && em('19') && Pf)")
+# 139
+rep("const Pp = _pose.pai, Pj = _pose.jesus, Pf = _pose.f1;", "const Pp = null, Pj = null, Pf = _pose.jovem;   // [155] o \"não\" do jovem no 19 (não há apontar longe nem Jesus)")
+rep("const emNao = em('07') && Pf && t > 14.5 && t < 14.7;", "const emNao = em('19') && Pf && t > 44.35 && t < 44.55;")
+rep("const emNg = em('07') && Pf && _nao139", "const emNg = em('19') && Pf && _nao139")
+rep("if (T === 'jesusMoldura' && em('04')) P_teste('jesus', VX - 3.0, 5.2);", "if (T === 'jesusMoldura' && em('05')) P_teste('jesus', MW - 1.2, 1.6);")
+rep("if ((T === 'peleServo' || T === 'peleServoLimite') && em('13'))", "if ((T === 'peleServo' || T === 'peleServoLimite') && em('13'))")
+rep("if (T === 'jumpCut' && em('12')) camAt(CAM9_0(), AL9, 36, false);", "if (T === 'jumpCut' && em('12')) camAt(CAM9_0(), AL9, 38, false);   // [155] a lente do 13 (38)")
+rep("camAt([C.x, C.y, C.z], [L.x, L.y, L.z], 36, false); if (dd)", "camAt([C.x, C.y, C.z], [L.x, L.y, L.z], 38, false); if (dd)")
+rep("C.addScaledVector(Rt, dd); L.addScaledVector(Rt, dd); camAt([C.x, C.y, C.z], [L.x, L.y, L.z], 36, false); } };", "C.addScaledVector(Rt, dd); L.addScaledVector(Rt, dd); camAt([C.x, C.y, C.z], [L.x, L.y, L.z], 38, false); } };")
+rep("if (T === 'jumpCut14' && em('12')) orbita(0, 0.86, 0);", "if (T === 'jumpCut14' && em('12')) orbita(0, 0.855, 0);   // [155] ~14% de tamanho (a 6,2 m do rico)")
+rep("if (T === 'jumpCutAngulo' && em('12')) orbita(0, 1, -0.17);", "if (T === 'jumpCutAngulo' && em('12')) orbita(0, 1, JC_DD);")
+rep("if (T === 'jumpCutAnguloLimite' && em('12')) orbita(14.9, 1, -0.17);", "if (T === 'jumpCutAnguloLimite' && em('12')) orbita(14.9, 1, JC_DD);")
+# [155 rev 1] o 13 novo usa a lente 40 (os testes de corte 12 → 13 com a câmera do INÍCIO do 13 usam a MESMA lente); o jumpCut14 a ~14% com a lente certa (k = 1/1,14);
+#   a MÃO SALTA no LIMITE medida contra a mão do quadro ANTERIOR com a câmera do quadro anterior (a câmera do 13 anda: a mesma conta da AUDIT B1)
+rep("camAt(CAM9_0(), AL9, 38, false);   // [155] a lente do 13 (38)", "camAt(CAM9_0(), AL9, FOV13, false);   // [155 rev 2] a lente do 13 (FOV13)")
+rep("[L.x, L.y, L.z], 38, false)", "[L.x, L.y, L.z], FOV13, false)")
+rep("if (T === 'jumpCut14' && em('12')) orbita(0, 0.855, 0);   // [155] ~14% de tamanho (a 6,2 m do rico)", "if (T === 'jumpCut14' && em('12')) orbita(0, 0.862, 0);   // [155 rev 1] ~14% de tamanho (medido)")
+rep("q0 = q(SOLTO_O), dd = k =>", "q0 = (() => { if (!_camSpec) return q(SOLTO_O); const p = cam.position.clone(), qq = cam.quaternion.clone(), fv = cam.fov; _camSpec.f(t - 1 / 30); const r = q(SOLTO_O); cam.position.copy(p); cam.quaternion.copy(qq); cam.fov = fv; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return r; })(), dd = k =>")
+# [155 rev 3 · B1] o 12 e o 13 viraram UM plano ('12 ira', 24,25–28,53: um movimento contínuo de câmera, sem o corte de 26,00). O corpo sozinho (Ps) continua o RICO, agora no '12' (27,x);
+#   os testes de CORTE com a MESMA pessoa (Pr) vão para o corte 17 → 18 (o JOVEM dos dois lados, 40,22 s): a câmera do INÍCIO do 18 (lente 36)
+rep("const Ps = _pose.rico, Pr = _pose.rico;", "const Ps = _pose.rico, Pr = _pose.jovem;   // [155 rev 3] o corte com a MESMA pessoa: 17 → 18 (o jovem, 40,22)")
+rep("const AL9 = A13, CAM9_0 = () => pos(AL9, Y13[0], D13[0], DY13);", "const AL9 = [(J17[0] + PO[0]) / 2, 1.05, 0.5], CAM9_0 = () => pos(AL9, -6, 5.1, 0.3);   // [155 rev 3] a câmera do INÍCIO do 18 (o corte 17 → 18, o jovem, 40,22)")
+rep("if (T === 'tingeCorte' && em('13')) cards.rico.", "if (T === 'tingeCorte' && em('18')) cards.jovem.")
+rep("if (T === 'jumpCut' && em('12')) camAt(CAM9_0(), AL9, FOV13, false);", "if (T === 'jumpCut' && em('17')) camAt(CAM9_0(), AL9, 36, false);")
+rep("const F = V3(RI[0], 0.9, RI[1])", "const F = V3(J17[0], 0.9, J17[1])")
+rep("[L.x, L.y, L.z], FOV13, false)", "[L.x, L.y, L.z], 36, false)")
+rep("if (T === 'jumpCut14' && em('12')) orbita(0, 0.862, 0);", "if (T === 'jumpCut14' && em('17')) orbita(0, K14_3, 0);")
+rep("if (T === 'jumpCutAngulo' && em('12'))", "if (T === 'jumpCutAngulo' && em('17'))")
+rep("if (T === 'jumpCutAnguloLimite' && em('12'))", "if (T === 'jumpCutAnguloLimite' && em('17'))")
+rep("if (T === 'exprCorte' && em('13') && Pr && t < 26.4) Pr.e = 'alegre';", "if (T === 'exprCorte' && em('18') && Pr && t < 40.6) Pr.e = 'alegre';")
+rep("if (em('12')) Pr.e = 'serenoSorri'; if (em('13') && t < 26.4) Pr.e = 'alegre';", "if (em('17')) Pr.e = 'serenoSorri'; if (em('18') && t < 40.6) Pr.e = 'alegre';")
+rep("if (T === 'olhoCorte' && em('12') && Pr)", "if (T === 'olhoCorte' && em('17') && Pr)")
+rep("if (em('12') && t > 25.6) Object.assign(Pr.arms", "if (em('17') && t > 39.82) Object.assign(Pr.arms")
+rep("if (em('13') && t < 26.3) Object.assign(Pr.arms", "if (em('18') && t < 40.52) Object.assign(Pr.arms")
+rep("em('13')", "em('12')")
+s = "const K14_3 = 0.862, JC_DD3 = -0.22;   // [155 rev 3] o jumpCut14 (14% de tamanho, medido) e o deslize do jumpCutAngulo (deslocamento 12%, medido: entre 10% e 15%) no corte 17 → 18, com o jovem\n" + s
+open(D + 'p_teste155.js', 'w').write(s)
+print('ok', len(s.split('\n')))
