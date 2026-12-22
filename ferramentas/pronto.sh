@@ -26,6 +26,11 @@ checar)
   ffmpeg -v error -y -i "$F" -vf "fps=1/3,scale=216:384,tile=6x4" -frames:v 1 "$S/sheet_$v.png"
   echo "folha: $S/sheet_$v.png  (OLHE antes do commit)"
   cd "$M"
+  # Atalho que sai da pasta do repositório (../../../…) trava a importação do módulo no app: lib e vendor vão por dentro.
+  for a in "historias/$h/lib" "historias/$h/vendor"; do
+    [ -L "$a" ] || continue
+    case "$(readlink "$a")" in ../../video-biblia/*|../../lib|../../vendor) ;; *) ln -sfn "../../video-biblia/$(basename "$a")" "$a"; echo "atalho refeito por dentro do repositório: $a";; esac
+  done
   git add "historias/$h"
   git diff --cached --name-only | grep -iE '\.(png|jpe?g|mp3|mp4|m4a|wav)$|\.env' | xargs -r git reset -q --
   n=$(git diff --cached | grep -icE '(api[_-]?key|secret|password|sk-[a-z0-9]{10,}|@[a-z0-9-]+\.(com|br))' || true)

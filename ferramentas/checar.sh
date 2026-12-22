@@ -8,6 +8,9 @@ for f in video-biblia/*.sh video-biblia/tools/*.sh ferramentas/*.sh; do
   [ -f "$f" ] || continue; sh -n "$f" 2>/dev/null && echo "ok   sh    $f" || { echo "ERRO sh    $f"; ERROS=$((ERROS+1)); }; done
 python3 -c "import ast,sys; ast.parse(open('video-biblia/voz.py').read())" 2>/dev/null && echo "ok   py    video-biblia/voz.py" || { echo "ERRO py    video-biblia/voz.py"; ERROS=$((ERROS+1)); }
 node -e "JSON.parse(require('fs').readFileSync('modulos.json','utf8'))" 2>/dev/null && echo "ok   json  modulos.json" || { echo "ERRO json  modulos.json"; ERROS=$((ERROS+1)); }
+# Os atalhos: a importação do módulo no app só aceita atalho que aponta para dentro do repositório.
+FORA=$(node -e "const fs=require('fs'),p=require('path');const o=require('child_process').execFileSync('git',['ls-files','-s','-z'],{encoding:'utf8',maxBuffer:64e6});for(const l of o.split('\\0')){const m=/^120000 \\S+ \\d+\\t(.+)\$/.exec(l);if(!m)continue;let t;try{t=fs.readlinkSync(m[1])}catch{continue}if(p.isAbsolute(t)||p.normalize(p.join(p.dirname(m[1]),t)).startsWith('..'))console.log(m[1]+' -> '+t)}" 2>/dev/null)
+[ -z "$FORA" ] && echo "ok   atalhos todos para dentro do repositório" || { echo "ERRO atalho que sai do repositório (a importação do módulo recusa):"; echo "$FORA"; ERROS=$((ERROS+1)); }
 # A versão de cada módulo: o modulos.json e a seção de cima do CHANGELOG.md da pasta dele andam juntos.
 node -e "for (const m of require('$RAIZ/modulos.json').modulos) console.log(m.id, m.pasta || m.id, m.versao)" 2>/dev/null | while read -r ID PASTA V; do
   C=$(sed -n 's/^## \([0-9][0-9.]*\).*/\1/p' "$PASTA/CHANGELOG.md" 2>/dev/null | head -1)

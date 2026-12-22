@@ -3,6 +3,12 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.8
+
+- Corrige a importação do módulo pelo link: duas histórias tinham os atalhos `lib` e `vendor` apontando por fora da
+  pasta do repositório, e o app recusava ("um módulo importado só aceita atalhos para dentro dele"). Os atalhos foram
+  refeitos por dentro; o fechamento de cada vídeo passa a corrigir isso sozinho e a prova do repositório acusa se voltar.
+
 ## 0.6.7
 
 - O "Andamento da série" mostra quanto falta ir para o YouTube: três números (postados, prontos para programar e o
