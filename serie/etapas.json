@@ -40,9 +40,9 @@
   "em": "2026-12-22T08:59:17.769Z"
  },
  "v185": {
-  "etapa": "auditoria",
-  "nota": "maestro: construtor 6 retoma audit completo + render",
-  "em": "2026-12-22T12:05:13.677Z"
+  "etapa": "conferencias",
+  "nota": "maestro: render ok, audit 0, testes 0",
+  "em": "2026-12-22T12:15:30.288Z"
  },
  "v189": {
   "etapa": "revisao",
