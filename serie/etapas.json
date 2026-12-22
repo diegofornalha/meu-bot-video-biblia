@@ -30,8 +30,8 @@
   "em": "2026-12-22T18:03:08.776Z"
  },
  "v188": {
-  "etapa": "render",
-  "nota": "construtor: mp4 novo, 67,9 s (audio 67,1 + 0,8 de respiro)",
-  "em": "2026-12-22T18:53:10.580Z"
+  "etapa": "conferencias",
+  "nota": "construtor: decode ok, med ok, quadros do mp4 final olhados",
+  "em": "2026-12-22T19:00:08.922Z"
  }
 }
