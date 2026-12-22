@@ -1,0 +1,740 @@
+{
+ "title": "O Fariseu e o Publicano",
+ "timestamps": [
+  {
+   "word": "jesus",
+   "start": 0.081,
+   "end": 0.401
+  },
+  {
+   "word": "tá",
+   "start": 0.481,
+   "end": 0.561
+  },
+  {
+   "word": "falando",
+   "start": 0.641,
+   "end": 0.881
+  },
+  {
+   "word": "com",
+   "start": 0.921,
+   "end": 0.961
+  },
+  {
+   "word": "um",
+   "start": 1.041,
+   "end": 1.121
+  },
+  {
+   "word": "pessoal",
+   "start": 1.228,
+   "end": 1.521
+  },
+  {
+   "word": "que",
+   "start": 1.601,
+   "end": 1.641
+  },
+  {
+   "word": "se",
+   "start": 1.681,
+   "end": 1.761
+  },
+  {
+   "word": "acha",
+   "start": 1.921,
+   "end": 2.081
+  },
+  {
+   "word": "muito",
+   "start": 2.241,
+   "end": 2.641
+  },
+  {
+   "word": "certo",
+   "start": 2.801,
+   "end": 3.161
+  },
+  {
+   "word": "e",
+   "start": 3.201,
+   "end": 3.281
+  },
+  {
+   "word": "fica",
+   "start": 3.321,
+   "end": 3.441
+  },
+  {
+   "word": "olhando",
+   "start": 3.521,
+   "end": 3.761
+  },
+  {
+   "word": "os",
+   "start": 3.841,
+   "end": 3.921
+  },
+  {
+   "word": "outros",
+   "start": 4.001,
+   "end": 4.161
+  },
+  {
+   "word": "de",
+   "start": 4.241,
+   "end": 4.401
+  },
+  {
+   "word": "cima.",
+   "start": 4.508,
+   "end": 5.001
+  },
+  {
+   "word": "aí",
+   "start": 5.281,
+   "end": 5.441
+  },
+  {
+   "word": "ele",
+   "start": 5.521,
+   "end": 5.601
+  },
+  {
+   "word": "manda",
+   "start": 5.681,
+   "end": 5.761
+  },
+  {
+   "word": "uma",
+   "start": 5.841,
+   "end": 5.921
+  },
+  {
+   "word": "história:",
+   "start": 6.001,
+   "end": 6.881
+  },
+  {
+   "word": "dois",
+   "start": 6.961,
+   "end": 7.121
+  },
+  {
+   "word": "homens",
+   "start": 7.201,
+   "end": 7.601
+  },
+  {
+   "word": "sobem",
+   "start": 7.641,
+   "end": 7.921
+  },
+  {
+   "word": "no",
+   "start": 8.001,
+   "end": 8.081
+  },
+  {
+   "word": "templo",
+   "start": 8.201,
+   "end": 8.401
+  },
+  {
+   "word": "pra",
+   "start": 8.481,
+   "end": 8.561
+  },
+  {
+   "word": "orar,",
+   "start": 8.641,
+   "end": 9.121
+  },
+  {
+   "word": "um",
+   "start": 9.161,
+   "end": 9.201
+  },
+  {
+   "word": "fariseu",
+   "start": 9.281,
+   "end": 9.921
+  },
+  {
+   "word": "e",
+   "start": 9.961,
+   "end": 10.001
+  },
+  {
+   "word": "um",
+   "start": 10.041,
+   "end": 10.081
+  },
+  {
+   "word": "publicano.",
+   "start": 10.161,
+   "end": 11.201
+  },
+  {
+   "word": "o",
+   "start": 11.241,
+   "end": 11.281
+  },
+  {
+   "word": "fariseu",
+   "start": 11.361,
+   "end": 11.681
+  },
+  {
+   "word": "fica",
+   "start": 11.761,
+   "end": 11.841
+  },
+  {
+   "word": "em",
+   "start": 11.921,
+   "end": 12.081
+  },
+  {
+   "word": "pé,",
+   "start": 12.201,
+   "end": 12.561
+  },
+  {
+   "word": "bem",
+   "start": 12.601,
+   "end": 12.801
+  },
+  {
+   "word": "seguro",
+   "start": 12.881,
+   "end": 13.201
+  },
+  {
+   "word": "de",
+   "start": 13.281,
+   "end": 13.441
+  },
+  {
+   "word": "si,",
+   "start": 13.521,
+   "end": 13.734
+  },
+  {
+   "word": "e",
+   "start": 13.788,
+   "end": 13.841
+  },
+  {
+   "word": "solta:",
+   "start": 13.921,
+   "end": 14.721
+  },
+  {
+   "word": "\"deus,",
+   "start": 14.761,
+   "end": 15.441
+  },
+  {
+   "word": "valeu",
+   "start": 15.601,
+   "end": 15.841
+  },
+  {
+   "word": "porque",
+   "start": 15.921,
+   "end": 16.081
+  },
+  {
+   "word": "eu",
+   "start": 16.161,
+   "end": 16.241
+  },
+  {
+   "word": "não",
+   "start": 16.321,
+   "end": 16.481
+  },
+  {
+   "word": "sou",
+   "start": 16.561,
+   "end": 16.641
+  },
+  {
+   "word": "como",
+   "start": 16.721,
+   "end": 16.881
+  },
+  {
+   "word": "o",
+   "start": 16.921,
+   "end": 16.961
+  },
+  {
+   "word": "resto:",
+   "start": 17.121,
+   "end": 17.681
+  },
+  {
+   "word": "ladrão,",
+   "start": 17.721,
+   "end": 18.481
+  },
+  {
+   "word": "injusto,",
+   "start": 18.601,
+   "end": 19.361
+  },
+  {
+   "word": "adúltero...",
+   "start": 19.521,
+   "end": 20.561
+  },
+  {
+   "word": "nem",
+   "start": 20.601,
+   "end": 20.721
+  },
+  {
+   "word": "como",
+   "start": 20.801,
+   "end": 20.881
+  },
+  {
+   "word": "esse",
+   "start": 20.961,
+   "end": 21.041
+  },
+  {
+   "word": "publicano",
+   "start": 21.201,
+   "end": 21.601
+  },
+  {
+   "word": "aí;",
+   "start": 21.641,
+   "end": 22.241
+  },
+  {
+   "word": "eu",
+   "start": 22.321,
+   "end": 22.401
+  },
+  {
+   "word": "jejuo",
+   "start": 22.481,
+   "end": 22.961
+  },
+  {
+   "word": "duas",
+   "start": 23.041,
+   "end": 23.281
+  },
+  {
+   "word": "vezes",
+   "start": 23.361,
+   "end": 23.681
+  },
+  {
+   "word": "por",
+   "start": 23.721,
+   "end": 23.761
+  },
+  {
+   "word": "semana",
+   "start": 23.841,
+   "end": 24.241
+  },
+  {
+   "word": "e",
+   "start": 24.281,
+   "end": 24.321
+  },
+  {
+   "word": "dou",
+   "start": 24.401,
+   "end": 24.561
+  },
+  {
+   "word": "dízimo",
+   "start": 24.641,
+   "end": 24.961
+  },
+  {
+   "word": "de",
+   "start": 25.041,
+   "end": 25.121
+  },
+  {
+   "word": "tudo\".",
+   "start": 25.281,
+   "end": 26.161
+  },
+  {
+   "word": "do",
+   "start": 26.241,
+   "end": 26.281
+  },
+  {
+   "word": "outro",
+   "start": 26.321,
+   "end": 26.521
+  },
+  {
+   "word": "lado,",
+   "start": 26.561,
+   "end": 27.041
+  },
+  {
+   "word": "o",
+   "start": 27.081,
+   "end": 27.121
+  },
+  {
+   "word": "publicano",
+   "start": 27.281,
+   "end": 27.601
+  },
+  {
+   "word": "fica",
+   "start": 27.641,
+   "end": 27.841
+  },
+  {
+   "word": "lá",
+   "start": 27.921,
+   "end": 28.001
+  },
+  {
+   "word": "atrás,",
+   "start": 28.161,
+   "end": 28.801
+  },
+  {
+   "word": "nem",
+   "start": 28.841,
+   "end": 28.961
+  },
+  {
+   "word": "levanta",
+   "start": 29.081,
+   "end": 29.361
+  },
+  {
+   "word": "os",
+   "start": 29.441,
+   "end": 29.521
+  },
+  {
+   "word": "olhos,",
+   "start": 29.601,
+   "end": 30.161
+  },
+  {
+   "word": "bate",
+   "start": 30.321,
+   "end": 30.481
+  },
+  {
+   "word": "no",
+   "start": 30.561,
+   "end": 30.641
+  },
+  {
+   "word": "peito",
+   "start": 30.721,
+   "end": 30.961
+  },
+  {
+   "word": "e",
+   "start": 31.001,
+   "end": 31.041
+  },
+  {
+   "word": "só",
+   "start": 31.081,
+   "end": 31.281
+  },
+  {
+   "word": "fala:",
+   "start": 31.321,
+   "end": 32.161
+  },
+  {
+   "word": "\"deus,",
+   "start": 32.201,
+   "end": 32.961
+  },
+  {
+   "word": "tem",
+   "start": 33.041,
+   "end": 33.121
+  },
+  {
+   "word": "misericórdia",
+   "start": 33.201,
+   "end": 33.841
+  },
+  {
+   "word": "de",
+   "start": 33.881,
+   "end": 33.921
+  },
+  {
+   "word": "mim,",
+   "start": 34.001,
+   "end": 34.561
+  },
+  {
+   "word": "eu",
+   "start": 34.641,
+   "end": 34.721
+  },
+  {
+   "word": "sou",
+   "start": 34.801,
+   "end": 34.881
+  },
+  {
+   "word": "pecador\".",
+   "start": 34.961,
+   "end": 36.081
+  },
+  {
+   "word": "e",
+   "start": 36.121,
+   "end": 36.161
+  },
+  {
+   "word": "jesus",
+   "start": 36.241,
+   "end": 36.561
+  },
+  {
+   "word": "vira",
+   "start": 36.641,
+   "end": 36.881
+  },
+  {
+   "word": "e",
+   "start": 36.961,
+   "end": 37.041
+  },
+  {
+   "word": "crava:",
+   "start": 37.121,
+   "end": 37.921
+  },
+  {
+   "word": "\"quem",
+   "start": 37.948,
+   "end": 38.081
+  },
+  {
+   "word": "sai",
+   "start": 38.161,
+   "end": 38.321
+  },
+  {
+   "word": "daqui",
+   "start": 38.401,
+   "end": 38.561
+  },
+  {
+   "word": "justificado",
+   "start": 38.641,
+   "end": 39.441
+  },
+  {
+   "word": "é",
+   "start": 39.521,
+   "end": 39.681
+  },
+  {
+   "word": "esse",
+   "start": 39.801,
+   "end": 39.921
+  },
+  {
+   "word": "publicano,",
+   "start": 40.001,
+   "end": 40.801
+  },
+  {
+   "word": "não",
+   "start": 40.881,
+   "end": 41.041
+  },
+  {
+   "word": "o",
+   "start": 41.081,
+   "end": 41.121
+  },
+  {
+   "word": "outro\".",
+   "start": 41.201,
+   "end": 41.921
+  },
+  {
+   "word": "porque",
+   "start": 41.961,
+   "end": 42.081
+  },
+  {
+   "word": "no",
+   "start": 42.161,
+   "end": 42.321
+  },
+  {
+   "word": "fim,",
+   "start": 42.361,
+   "end": 42.881
+  },
+  {
+   "word": "quem",
+   "start": 42.934,
+   "end": 43.041
+  },
+  {
+   "word": "se",
+   "start": 43.121,
+   "end": 43.201
+  },
+  {
+   "word": "exalta",
+   "start": 43.321,
+   "end": 43.761
+  },
+  {
+   "word": "cai,",
+   "start": 43.921,
+   "end": 44.481
+  },
+  {
+   "word": "e",
+   "start": 44.521,
+   "end": 44.561
+  },
+  {
+   "word": "quem",
+   "start": 44.601,
+   "end": 44.721
+  },
+  {
+   "word": "se",
+   "start": 44.801,
+   "end": 44.881
+  },
+  {
+   "word": "humilha",
+   "start": 44.961,
+   "end": 45.361
+  },
+  {
+   "word": "é",
+   "start": 45.521,
+   "end": 45.601
+  },
+  {
+   "word": "levantado.",
+   "start": 45.801,
+   "end": 46.321
+  },
+  {
+   "word": "fica",
+   "start": 47.028,
+   "end": 47.121
+  },
+  {
+   "word": "aquele",
+   "start": 47.201,
+   "end": 47.441
+  },
+  {
+   "word": "silêncio",
+   "start": 47.521,
+   "end": 48.001
+  },
+  {
+   "word": "interno",
+   "start": 48.121,
+   "end": 48.561
+  },
+  {
+   "word": "que",
+   "start": 48.641,
+   "end": 48.721
+  },
+  {
+   "word": "dá",
+   "start": 48.801,
+   "end": 48.961
+  },
+  {
+   "word": "quando",
+   "start": 49.121,
+   "end": 49.281
+  },
+  {
+   "word": "a",
+   "start": 49.321,
+   "end": 49.361
+  },
+  {
+   "word": "gente",
+   "start": 49.441,
+   "end": 49.601
+  },
+  {
+   "word": "percebe",
+   "start": 49.681,
+   "end": 50.081
+  },
+  {
+   "word": "que",
+   "start": 50.121,
+   "end": 50.161
+  },
+  {
+   "word": "a",
+   "start": 50.201,
+   "end": 50.241
+  },
+  {
+   "word": "comparação",
+   "start": 50.321,
+   "end": 50.961
+  },
+  {
+   "word": "entrega",
+   "start": 51.041,
+   "end": 51.441
+  },
+  {
+   "word": "mais",
+   "start": 51.521,
+   "end": 51.841
+  },
+  {
+   "word": "do",
+   "start": 51.881,
+   "end": 51.921
+  },
+  {
+   "word": "que",
+   "start": 52.001,
+   "end": 52.041
+  },
+  {
+   "word": "a",
+   "start": 52.081,
+   "end": 52.121
+  },
+  {
+   "word": "oração.",
+   "start": 52.161,
+   "end": 52.961
+  }
+ ]
+}
