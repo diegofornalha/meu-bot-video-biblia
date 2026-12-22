@@ -15,9 +15,9 @@
   "em": "2026-12-22T19:17:39.267Z"
  },
  "v175": {
-  "etapa": "correcao",
+  "etapa": "auditoria",
   "nota": "construtor",
-  "em": "2026-12-22T18:45:19.234Z"
+  "em": "2026-12-22T19:38:19.986Z"
  },
  "v179": {
   "etapa": "revisao",
@@ -25,9 +25,9 @@
   "em": "2026-12-22T19:19:01.971Z"
  },
  "v183": {
-  "etapa": "revisao",
-  "nota": "rodada 3: revisor independente (chat do app)",
-  "em": "2026-12-22T19:16:07.177Z"
+  "etapa": "correcao",
+  "nota": "reprovado na rodada 3: no 24 o homem de azul parece em pé na cabeça do de amarelo",
+  "em": "2026-12-22T19:38:47.065Z"
  },
  "v188": {
   "etapa": "revisao",
