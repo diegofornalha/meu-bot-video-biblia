@@ -135,8 +135,10 @@ export function lerSerie(dir, deps = {}) {
     const mp4s = lista(path.join(D, 'video', v)).filter(a => a.endsWith('.mp4')), mp4 = mp4s.length > 0;
     for (const a of mp4s) { try { const t = fs.statSync(path.join(D, 'video', v, a)).mtimeMs; if (maisVelho === null || t < maisVelho) maisVelho = t; } catch {} }
     const a = andam.get(v), titulo = prontos.get(v);
-    const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 ? 'com-video' : 'fila';
-    const p = postados.get(v), youtube = p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agoraYt ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
+    // Postado é feito: depois de ir para o YouTube a pasta do mp4 pode ser movida ou apagada sem o vídeo voltar para a fila.
+    const p = postados.get(v);
+    const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 || p ? 'com-video' : 'fila';
+    const youtube = p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agoraYt ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
     let producao = null;
     if (titulo === undefined && (a || etapas.has(v))) {
       const e = etapas.get(v), mt = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
@@ -146,7 +148,7 @@ export function lerSerie(dir, deps = {}) {
     }
     itens.push({ audio: n, video: v, slug: x[2], mp4, estado: producao && estado !== 'andamento' ? 'andamento' : estado, producao, titulo: titulo ?? null, historia: a?.historia ?? null, handoff: a ? a.texto.slice(0, 1500) : null, youtube });
   }
-  // o maior pronto e os buracos abaixo dele (sem commit e sem mp4, ou em andamento); "com-video" são os feitos antes do registro por commit
+  // o maior pronto e os buracos abaixo dele (sem commit, sem mp4 e não postado, ou em andamento); "com-video" são os feitos antes do registro por commit
   const ps = itens.filter(i => i.estado === 'pronto'), topo = ps.length ? itens.indexOf(ps[ps.length - 1]) : -1;
   const buracos = itens.slice(itens.indexOf(ps[0] ?? itens[0]), topo + 1).filter(i => i.estado === 'andamento' || i.estado === 'fila').map(i => i.video);
   const conta = e => itens.filter(i => i.estado === e).length;

@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -302,7 +302,10 @@ async function rodada() {
 
   // A fila: o que tem áudio, não está pronto, e ainda não tem conversa.
   const comConversa = new Set(videos.filter((x) => x.conv).map((x) => x.v));
-  const candidatos = Object.keys(aud).filter((v) => !feitos.has(v) && !comConversa.has(v) && !(st.videos[v] && st.videos[v].travado) && (etapas[v] || !temMp4(v)));
+  // Feito uma vez, feito para sempre: sem o mp4 na pasta (movido ou apagado depois de postado) o vídeo não volta sozinho.
+  st.feitos = feitosDeSempre({ antes: st.feitos || [], commits: [...feitos], postados: Object.keys(lerJson(path.join(M, 'serie', 'postados.json'), {})), comMp4: Object.keys(aud).filter(temMp4), etapas });
+  const deSempre = new Set(st.feitos);
+  const candidatos = Object.keys(aud).filter((v) => !feitos.has(v) && !comConversa.has(v) && !(st.videos[v] && st.videos[v].travado) && (etapas[v] || (!temMp4(v) && !deSempre.has(v))));
   const fila = ordenarFila(candidatos, etapas);
 
   // Folga das duas máquinas: sem ela não se abre conversa nova (e, com a memória do app apertada, nem "continue").

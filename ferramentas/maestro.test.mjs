@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog, feitosDeSempre } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -227,4 +227,10 @@ test('cenário em 3D: história nova pede o estilo; a que começou no formato an
   assert.equal(pede3D({}), true);
   assert.equal(pede3D({ pasta: '174-x' }), false);
   assert.equal(pede3D({ pasta: '183-y', codigo: "import * as M from './lib/mundo3d.js';" }), true);
+});
+
+test('feito uma vez, feito para sempre: commit, postado ou mp4 antigo; quem está em produção com mp4 ainda não', () => {
+  assert.deepEqual(feitosDeSempre({ antes: ['v7'], commits: ['v66', 'v7'], postados: ['v5', 'v6', 'lixo'], comMp4: ['v120', 'v141'], etapas: { v141: { etapa: 'construindo' } } }), ['v5', 'v6', 'v7', 'v66', 'v120']);
+  assert.deepEqual(feitosDeSempre(), []);
+  assert.deepEqual(feitosDeSempre({ antes: ['v9'], etapas: null }), ['v9'], 'a lista só cresce');
 });

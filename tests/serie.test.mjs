@@ -71,6 +71,18 @@ test('ritmo: sem pronto na semana não há previsão', () => {
   assert.deepEqual(ritmo(ds, 20, new Date('2026-01-10T00:00:00Z')), { ultimos7: 13, porDia: 1.9, diasParaAcabar: 11 });
 });
 
+test('postado é feito: sem o mp4 na pasta, o vídeo que já foi para o YouTube não volta para a fila', () => {
+  const { d } = serieFalsa();
+  fs.rmSync(path.join(d, 'video', 'v14'), { recursive: true });
+  const historico = { inicio: '2026-01-01T00:00:00Z', datas: new Map() }, agora = new Date('2026-01-10T12:00:00Z');
+  const sem = lerSerie(d, { prontos: new Map(), historico, agora });
+  assert.equal(sem.itens[0].estado, 'fila', 'sem mp4 e sem registro: fila');
+  const postados = new Map([['v14', { quando: '2026-01-08T15:00:00.000Z', estado: 'publicado', historico: [] }], ['v17', { quando: '2026-02-01T15:00:00.000Z', estado: 'removido', historico: [] }]]);
+  const com = lerSerie(d, { prontos: new Map(), historico, agora, postados });
+  assert.deepEqual(com.itens.map(i => [i.video, i.estado, i.mp4]), [['v14', 'com-video', false], ['v15', 'fila', false], ['v16', 'andamento', false], ['v17', 'com-video', false], ['v18', 'com-video', true]]);
+  assert.equal(com.resumo.feitos, 3);
+});
+
 test('postados: programar, publicar sozinho na data, remover e programar de novo (com histórico)', () => {
   const { d, motor } = serieFalsa(), agora = new Date(2026, 0, 10, 15, 0);
   marcarPostado(motor, 'v15', '2026-01-08 12:00', 'programado', agora);   // já passou: conta como publicado

@@ -96,6 +96,17 @@ export function janelaDeLimite(texto) {
   return j;
 }
 
+/**
+ * Os vídeos que a série já deu por feitos, para sempre: quem tem commit "vN:", quem está no registro de postados e
+ * quem já tinha o mp4 sem estar em produção. A lista só cresce e fica gravada no estado: depois de postado, a pasta do
+ * mp4 pode ser movida ou apagada sem o vídeo voltar para a fila (22 dez 2026: as pastas v5 a v110 saíram de video/ e o
+ * maestro abriu uma conversa para refazer o v5). Refazer de propósito continua possível: basta o vídeo ter etapa.
+ */
+export function feitosDeSempre({ antes = [], commits = [], postados = [], comMp4 = [], etapas = {} } = {}) {
+  const s = new Set([...antes, ...commits, ...postados, ...comMp4.filter((v) => !(etapas || {})[v])]);
+  return [...s].filter((v) => /^v\d+$/.test(v)).sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+}
+
 /** Ordena a fila: em andamento (mais perto do fim primeiro), depois os novos em ordem, repetidos por último. */
 export function ordenarFila(candidatos, etapas) {
   const num = (v) => Number(v.slice(1));
