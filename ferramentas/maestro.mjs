@@ -196,7 +196,7 @@ function msgInicial(v, info, etapa, audio) {
   for (const r of REGRAS) l.push(`- ${r}`);
   return l.join('\n');
 }
-const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) em PRIMEIRO plano (Agent com \`run_in_background: false\`) e siga até o \`pronto.sh commit\`. Não termine a resposta esperando ajudante em segundo plano: ele é cortado 10 minutos depois que a resposta termina. Se retomar um ajudante antigo com SendMessage, fique na mesma resposta até ele reportar. Não abra imagens no Navegador do app (toma a tela da pessoa): a regra está no fim do ~/.cache/videos-biblia-chat/brief_comum.md e vale também para os ajudantes.`;
+const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) em PRIMEIRO plano (Agent com \`run_in_background: false\`) e siga até o \`pronto.sh commit\`. Não termine a resposta esperando ajudante em segundo plano: ele é cortado 10 minutos depois que a resposta termina. Se retomar um ajudante antigo com SendMessage, fique na mesma resposta até ele reportar. Leia de novo o fim do ~/.cache/videos-biblia-chat/brief_comum.md e repasse aos ajudantes: não se abre imagem no Navegador do app (toma a tela da pessoa; os olhos estão em ~/.cache/videos-biblia-chat/olhos) e, da rodada 3 em diante, vale o fechamento (só bloqueia o que está descrito lá).`;
 
 /* ---------- launchd ---------- */
 function instalar() {
