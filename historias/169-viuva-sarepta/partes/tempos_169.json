@@ -1,0 +1,1193 @@
+{
+"timestamps": [
+{
+"word": "a",
+"start": 0.26,
+"json": 0.26,
+"end": 0.293,
+"whisper": 0.09
+},
+{
+"word": "viúva",
+"start": 0.293,
+"json": 0.293,
+"end": 0.533
+},
+{
+"word": "de",
+"start": 0.533,
+"json": 0.533,
+"end": 0.704,
+"whisper": 0.54
+},
+{
+"word": "sarepta",
+"start": 0.704,
+"json": 0.704,
+"end": 1.333
+},
+{
+"word": "tá",
+"start": 1.333,
+"json": 1.333,
+"end": 1.493
+},
+{
+"word": "no",
+"start": 1.493,
+"json": 1.493,
+"end": 1.691,
+"whisper": 1.72
+},
+{
+"word": "limite:",
+"start": 1.691,
+"json": 1.691,
+"end": 2.374,
+"whisper": 1.9
+},
+{
+"word": "seca",
+"start": 3.169,
+"json": 2.987,
+"end": 3.66
+},
+{
+"word": "pegando",
+"start": 3.66,
+"json": 3.66,
+"end": 4.187
+},
+{
+"word": "forte,",
+"start": 4.187,
+"json": 4.187,
+"end": 4.844,
+"whisper": 4.52
+},
+{
+"word": "ela",
+"start": 5.289,
+"json": 5.28,
+"end": 5.56,
+"whisper": 5.2
+},
+{
+"word": "e",
+"start": 5.56,
+"json": 5.56,
+"end": 5.64,
+"whisper": 5.61
+},
+{
+"word": "o",
+"start": 5.64,
+"json": 5.64,
+"end": 5.773,
+"whisper": 5.75
+},
+{
+"word": "filho",
+"start": 5.773,
+"json": 5.773,
+"end": 6.132,
+"whisper": 6.25
+},
+{
+"word": "com",
+"start": 6.132,
+"json": 6.38,
+"end": 6.252,
+"whisper": 6.63
+},
+{
+"word": "praticamente",
+"start": 6.869,
+"json": 6.869,
+"end": 6.897,
+"whisper": 6.96
+},
+{
+"word": "nada",
+"start": 7.872,
+"json": 7.872,
+"end": 8.36,
+"whisper": 8.39
+},
+{
+"word": "pra",
+"start": 8.36,
+"json": 8.36,
+"end": 8.547
+},
+{
+"word": "comer.",
+"start": 8.547,
+"json": 8.547,
+"end": 8.959,
+"whisper": 9.78
+},
+{
+"word": "aí",
+"start": 10.071,
+"json": 9.56,
+"end": 10.28,
+"whisper": 9.96
+},
+{
+"word": "o",
+"start": 10.28,
+"json": 10.28,
+"end": 10.373,
+"whisper": 10.14
+},
+{
+"word": "elias",
+"start": 10.373,
+"json": 10.373,
+"end": 10.76
+},
+{
+"word": "chega",
+"start": 10.76,
+"json": 10.76,
+"end": 11.013,
+"whisper": 10.76
+},
+{
+"word": "na",
+"start": 11.013,
+"json": 11.013,
+"end": 11.173,
+"whisper": 11.2
+},
+{
+"word": "porta",
+"start": 11.173,
+"json": 11.173,
+"end": 11.467,
+"whisper": 11.29
+},
+{
+"word": "da",
+"start": 11.467,
+"json": 11.467,
+"end": 11.6,
+"whisper": 11.73
+},
+{
+"word": "cidade",
+"start": 11.6,
+"json": 11.6,
+"end": 12.32,
+"whisper": 11.91
+},
+{
+"word": "e",
+"start": 12.32,
+"json": 12.32,
+"end": 12.428,
+"whisper": 12.44
+},
+{
+"word": "vê",
+"start": 12.6,
+"json": 12.6,
+"end": 12.78,
+"whisper": 12.58
+},
+{
+"word": "ela",
+"start": 12.78,
+"json": 12.78,
+"end": 13.02,
+"whisper": 12.78
+},
+{
+"word": "catando",
+"start": 13.02,
+"json": 13.02,
+"end": 13.5
+},
+{
+"word": "lenha,",
+"start": 13.5,
+"json": 13.5,
+"end": 13.893
+},
+{
+"word": "e",
+"start": 14.399,
+"json": 14.12,
+"end": 14.44,
+"whisper": 14.3
+},
+{
+"word": "manda",
+"start": 14.44,
+"json": 14.44,
+"end": 14.8
+},
+{
+"word": "na",
+"start": 14.8,
+"json": 14.8,
+"end": 15.053,
+"whisper": 15.25
+},
+{
+"word": "maior",
+"start": 15.053,
+"json": 15.053,
+"end": 15.62,
+"whisper": 15.51
+},
+{
+"word": "calma:",
+"start": 15.62,
+"json": 15.62,
+"end": 16.19
+},
+{
+"word": "“me",
+"start": 17.199,
+"json": 16.64,
+"end": 17.253
+},
+{
+"word": "traz",
+"start": 17.253,
+"json": 17.253,
+"end": 17.547,
+"whisper": 17.32
+},
+{
+"word": "um",
+"start": 17.547,
+"json": 17.547,
+"end": 17.64,
+"whisper": 17.65
+},
+{
+"word": "pouco",
+"start": 17.64,
+"json": 17.64,
+"end": 17.893,
+"whisper": 17.88
+},
+{
+"word": "de",
+"start": 17.893,
+"json": 17.893,
+"end": 18.08,
+"whisper": 18.32
+},
+{
+"word": "água",
+"start": 18.08,
+"json": 18.08,
+"end": 18.36,
+"whisper": 18.39
+},
+{
+"word": "pra",
+"start": 18.36,
+"json": 18.36,
+"end": 18.507
+},
+{
+"word": "eu",
+"start": 18.507,
+"json": 18.507,
+"end": 18.587,
+"whisper": 19.05
+},
+{
+"word": "beber?”.",
+"start": 18.587,
+"json": 18.587,
+"end": 19.08,
+"whisper": 19.2
+},
+{
+"word": "quando",
+"start": 20.14,
+"json": 19.726,
+"end": 20.28,
+"whisper": 20.04
+},
+{
+"word": "ela",
+"start": 20.28,
+"json": 20.28,
+"end": 20.5,
+"whisper": 20.7
+},
+{
+"word": "vai,",
+"start": 20.5,
+"json": 20.5,
+"end": 20.918,
+"whisper": 21.03
+},
+{
+"word": "ele",
+"start": 21.176,
+"json": 21.1,
+"end": 21.32,
+"whisper": 21.58
+},
+{
+"word": "ainda",
+"start": 21.32,
+"json": 21.32,
+"end": 21.6,
+"whisper": 21.91
+},
+{
+"word": "puxa:",
+"start": 21.6,
+"json": 21.6,
+"end": 22.133
+},
+{
+"word": "“e",
+"start": 23.06,
+"json": 22.56,
+"end": 23.093,
+"whisper": 22.96
+},
+{
+"word": "traz",
+"start": 23.093,
+"json": 23.093,
+"end": 23.44,
+"whisper": 23.07
+},
+{
+"word": "também",
+"start": 23.44,
+"json": 23.44,
+"end": 23.973,
+"whisper": 23.53
+},
+{
+"word": "um",
+"start": 23.973,
+"json": 23.973,
+"end": 24.14,
+"whisper": 24.22
+},
+{
+"word": "pedaço",
+"start": 24.14,
+"json": 24.14,
+"end": 24.587
+},
+{
+"word": "de",
+"start": 24.587,
+"json": 24.587,
+"end": 24.72,
+"whisper": 25.13
+},
+{
+"word": "pão”.",
+"start": 24.72,
+"json": 24.72,
+"end": 25.112
+},
+{
+"word": "ela",
+"start": 26.178,
+"json": 25.42,
+"end": 26.4,
+"whisper": 26.08
+},
+{
+"word": "vira",
+"start": 26.4,
+"json": 26.4,
+"end": 26.713
+},
+{
+"word": "e",
+"start": 26.713,
+"json": 26.88,
+"end": 26.833,
+"whisper": 26.88
+},
+{
+"word": "solta",
+"start": 27.1,
+"json": 27.1,
+"end": 27.46
+},
+{
+"word": "a",
+"start": 27.46,
+"json": 27.46,
+"end": 27.6
+},
+{
+"word": "real,",
+"start": 27.6,
+"json": 27.6,
+"end": 27.867,
+"whisper": 27.54
+},
+{
+"word": "sem",
+"start": 28.049,
+"json": 27.88,
+"end": 28.32,
+"whisper": 28.2
+},
+{
+"word": "rodeio:",
+"start": 28.32,
+"json": 28.32,
+"end": 28.89
+},
+{
+"word": "“não",
+"start": 29.707,
+"json": 29.28,
+"end": 29.84
+},
+{
+"word": "tenho",
+"start": 29.84,
+"json": 29.84,
+"end": 30.24,
+"whisper": 29.98
+},
+{
+"word": "pão,",
+"start": 30.24,
+"json": 30.24,
+"end": 30.605
+},
+{
+"word": "só",
+"start": 31.262,
+"json": 30.853,
+"end": 31.467,
+"whisper": 30.94
+},
+{
+"word": "um",
+"start": 31.467,
+"json": 31.467,
+"end": 31.56,
+"whisper": 31.13
+},
+{
+"word": "punhado",
+"start": 31.56,
+"json": 31.56,
+"end": 32.027
+},
+{
+"word": "de",
+"start": 32.027,
+"json": 32.027,
+"end": 32.14,
+"whisper": 32.18
+},
+{
+"word": "farinha",
+"start": 32.14,
+"json": 32.14,
+"end": 32.64
+},
+{
+"word": "e",
+"start": 32.64,
+"json": 32.64,
+"end": 32.747,
+"whisper": 32.95
+},
+{
+"word": "um",
+"start": 32.747,
+"json": 32.747,
+"end": 32.84,
+"whisper": 32.95
+},
+{
+"word": "pouco",
+"start": 32.84,
+"json": 32.84,
+"end": 33.093,
+"whisper": 33.15
+},
+{
+"word": "de",
+"start": 33.093,
+"json": 33.093,
+"end": 33.24,
+"whisper": 33.63
+},
+{
+"word": "azeite…",
+"start": 33.24,
+"json": 33.24,
+"end": 33.905
+},
+{
+"word": "tô",
+"start": 34.695,
+"json": 34.187,
+"end": 34.76
+},
+{
+"word": "pegando",
+"start": 34.76,
+"json": 34.76,
+"end": 35.12
+},
+{
+"word": "lenha",
+"start": 35.12,
+"json": 35.12,
+"end": 35.48
+},
+{
+"word": "pra",
+"start": 35.48,
+"json": 35.48,
+"end": 35.653
+},
+{
+"word": "fazer",
+"start": 35.653,
+"json": 35.653,
+"end": 35.96,
+"whisper": 35.91
+},
+{
+"word": "a",
+"start": 35.96,
+"json": 35.96,
+"end": 36.057,
+"whisper": 36.27
+},
+{
+"word": "última",
+"start": 36.057,
+"json": 36.057,
+"end": 36.469,
+"whisper": 36.34
+},
+{
+"word": "comida",
+"start": 36.469,
+"json": 36.469,
+"end": 36.94,
+"whisper": 36.76
+},
+{
+"word": "pra",
+"start": 36.94,
+"json": 36.94,
+"end": 37.18
+},
+{
+"word": "mim",
+"start": 37.18,
+"json": 37.18,
+"end": 37.48,
+"whisper": 37.49
+},
+{
+"word": "e",
+"start": 37.48,
+"json": 37.48,
+"end": 37.64,
+"whisper": 37.77
+},
+{
+"word": "pro",
+"start": 37.64,
+"json": 37.64,
+"end": 37.8
+},
+{
+"word": "meu",
+"start": 37.8,
+"json": 37.8,
+"end": 37.987,
+"whisper": 38.19
+},
+{
+"word": "filho,",
+"start": 37.987,
+"json": 37.987,
+"end": 38.429,
+"whisper": 38.41
+},
+{
+"word": "e",
+"start": 39.067,
+"json": 38.72,
+"end": 39.097,
+"whisper": 39.0
+},
+{
+"word": "depois",
+"start": 39.097,
+"json": 39.097,
+"end": 39.48,
+"whisper": 39.13
+},
+{
+"word": "é",
+"start": 39.48,
+"json": 39.48,
+"end": 39.6,
+"whisper": 39.9
+},
+{
+"word": "isso”.",
+"start": 39.6,
+"json": 39.6,
+"end": 40.063,
+"whisper": 40.03
+},
+{
+"word": "e",
+"start": 41.153,
+"json": 40.6,
+"end": 41.28,
+"whisper": 41.08
+},
+{
+"word": "ele:",
+"start": 41.28,
+"json": 41.28,
+"end": 41.655,
+"whisper": 41.39
+},
+{
+"word": "“não",
+"start": 42.458,
+"json": 42.04,
+"end": 42.544
+},
+{
+"word": "fica",
+"start": 42.544,
+"json": 42.544,
+"end": 42.84,
+"whisper": 42.68
+},
+{
+"word": "com",
+"start": 42.84,
+"json": 42.84,
+"end": 43.02,
+"whisper": 43.04
+},
+{
+"word": "medo;",
+"start": 43.02,
+"json": 43.02,
+"end": 43.42,
+"whisper": 43.31
+},
+{
+"word": "faz",
+"start": 43.96,
+"json": 43.56,
+"end": 44.213,
+"whisper": 43.85
+},
+{
+"word": "do",
+"start": 44.213,
+"json": 44.213,
+"end": 44.4,
+"whisper": 44.22
+},
+{
+"word": "jeito",
+"start": 44.4,
+"json": 44.4,
+"end": 44.76,
+"whisper": 44.43
+},
+{
+"word": "que",
+"start": 44.76,
+"json": 44.76,
+"end": 44.928,
+"whisper": 44.85
+},
+{
+"word": "você",
+"start": 44.928,
+"json": 44.928,
+"end": 45.18,
+"whisper": 45.02
+},
+{
+"word": "falou,",
+"start": 45.18,
+"json": 45.18,
+"end": 45.647,
+"whisper": 45.38
+},
+{
+"word": "só",
+"start": 46.188,
+"json": 45.813,
+"end": 46.28,
+"whisper": 46.12
+},
+{
+"word": "que",
+"start": 46.28,
+"json": 46.28,
+"end": 46.462,
+"whisper": 46.27
+},
+{
+"word": "primeiro",
+"start": 46.462,
+"json": 46.462,
+"end": 47.04,
+"whisper": 46.5
+},
+{
+"word": "faz",
+"start": 47.04,
+"json": 47.04,
+"end": 47.054,
+"whisper": 47.13
+},
+{
+"word": "um",
+"start": 47.307,
+"json": 47.307,
+"end": 47.42,
+"whisper": 47.36
+},
+{
+"word": "bolinho",
+"start": 47.42,
+"json": 47.42,
+"end": 47.82
+},
+{
+"word": "pra",
+"start": 47.82,
+"json": 47.82,
+"end": 48.06
+},
+{
+"word": "mim…",
+"start": 48.06,
+"json": 48.06,
+"end": 48.368,
+"whisper": 48.35
+},
+{
+"word": "depois",
+"start": 48.943,
+"json": 48.526,
+"end": 49.328,
+"whisper": 48.88
+},
+{
+"word": "você",
+"start": 49.328,
+"json": 49.328,
+"end": 49.56,
+"whisper": 49.37
+},
+{
+"word": "faz",
+"start": 49.56,
+"json": 49.56,
+"end": 49.72,
+"whisper": 49.7
+},
+{
+"word": "pra",
+"start": 49.72,
+"json": 49.72,
+"end": 49.92
+},
+{
+"word": "vocês,",
+"start": 49.92,
+"json": 49.92,
+"end": 50.456,
+"whisper": 50.32
+},
+{
+"word": "porque",
+"start": 50.947,
+"json": 50.766,
+"end": 51.12,
+"whisper": 50.88
+},
+{
+"word": "a",
+"start": 51.12,
+"json": 51.12,
+"end": 51.24,
+"whisper": 51.39
+},
+{
+"word": "farinha",
+"start": 51.24,
+"json": 51.24,
+"end": 51.56
+},
+{
+"word": "não",
+"start": 51.56,
+"json": 51.56,
+"end": 51.74,
+"whisper": 52.03
+},
+{
+"word": "vai",
+"start": 51.74,
+"json": 51.74,
+"end": 51.984,
+"whisper": 52.23
+},
+{
+"word": "acabar",
+"start": 51.984,
+"json": 51.984,
+"end": 52.378,
+"whisper": 52.34
+},
+{
+"word": "e",
+"start": 52.378,
+"json": 52.68,
+"end": 52.498,
+"whisper": 52.8
+},
+{
+"word": "o",
+"start": 52.92,
+"json": 52.92,
+"end": 53,
+"whisper": 52.89
+},
+{
+"word": "azeite",
+"start": 53,
+"json": 53,
+"end": 53.5
+},
+{
+"word": "não",
+"start": 53.5,
+"json": 53.5,
+"end": 53.72,
+"whisper": 53.52
+},
+{
+"word": "vai",
+"start": 53.72,
+"json": 53.72,
+"end": 53.92,
+"whisper": 53.72
+},
+{
+"word": "faltar",
+"start": 53.92,
+"json": 53.92,
+"end": 54.46
+},
+{
+"word": "até",
+"start": 54.46,
+"json": 54.46,
+"end": 54.697,
+"whisper": 54.52
+},
+{
+"word": "voltar",
+"start": 54.944,
+"json": 54.944,
+"end": 55.32,
+"whisper": 54.91
+},
+{
+"word": "a",
+"start": 55.32,
+"json": 55.32,
+"end": 55.387,
+"whisper": 55.76
+},
+{
+"word": "chover”.",
+"start": 55.387,
+"json": 55.387,
+"end": 55.846
+},
+{
+"word": "do",
+"start": 57.077,
+"json": 56.293,
+"end": 57.28,
+"whisper": 57.27
+},
+{
+"word": "nada",
+"start": 57.28,
+"json": 57.28,
+"end": 57.68,
+"whisper": 57.39
+},
+{
+"word": "ela",
+"start": 57.68,
+"json": 57.68,
+"end": 57.96,
+"whisper": 58.08
+},
+{
+"word": "acredita",
+"start": 57.96,
+"json": 57.96,
+"end": 58.64
+},
+{
+"word": "e",
+"start": 58.64,
+"json": 58.64,
+"end": 58.86,
+"whisper": 59.35
+},
+{
+"word": "faz,",
+"start": 58.86,
+"json": 58.86,
+"end": 59.255,
+"whisper": 59.46
+},
+{
+"word": "e",
+"start": 60.238,
+"json": 59.84,
+"end": 60.28,
+"whisper": 60.2
+},
+{
+"word": "aí",
+"start": 60.28,
+"json": 60.28,
+"end": 60.453,
+"whisper": 60.31
+},
+{
+"word": "os",
+"start": 60.453,
+"json": 60.453,
+"end": 60.608,
+"whisper": 60.44
+},
+{
+"word": "dias",
+"start": 60.608,
+"json": 60.608,
+"end": 60.84,
+"whisper": 60.6
+},
+{
+"word": "vão",
+"start": 60.84,
+"json": 60.84,
+"end": 61.008,
+"whisper": 61.0
+},
+{
+"word": "passando",
+"start": 61.008,
+"json": 61.008,
+"end": 61.615
+},
+{
+"word": "e",
+"start": 61.615,
+"json": 61.76,
+"end": 61.735,
+"whisper": 61.84
+},
+{
+"word": "a",
+"start": 61.97,
+"json": 61.96,
+"end": 62.08,
+"whisper": 61.92
+},
+{
+"word": "panela",
+"start": 62.08,
+"json": 62.08,
+"end": 62.791
+},
+{
+"word": "continua",
+"start": 62.791,
+"json": 62.791,
+"end": 63.08,
+"whisper": 62.49
+},
+{
+"word": "com",
+"start": 63.08,
+"json": 63.08,
+"end": 63.26,
+"whisper": 63.15
+},
+{
+"word": "farinha,",
+"start": 63.26,
+"json": 63.26,
+"end": 63.849
+},
+{
+"word": "a",
+"start": 64.231,
+"json": 64.16,
+"end": 64.32,
+"whisper": 64.2
+},
+{
+"word": "botija",
+"start": 64.32,
+"json": 64.32,
+"end": 64.942
+},
+{
+"word": "continua",
+"start": 64.942,
+"json": 64.942,
+"end": 65.48,
+"whisper": 64.91
+},
+{
+"word": "com",
+"start": 65.48,
+"json": 65.48,
+"end": 65.68,
+"whisper": 65.71
+},
+{
+"word": "azeite,",
+"start": 65.68,
+"json": 65.68,
+"end": 66.287
+},
+{
+"word": "e",
+"start": 66.688,
+"json": 66.44,
+"end": 66.72,
+"whisper": 66.64
+},
+{
+"word": "os",
+"start": 66.72,
+"json": 66.72,
+"end": 66.96,
+"whisper": 66.76
+},
+{
+"word": "três",
+"start": 66.96,
+"json": 66.96,
+"end": 67.36,
+"whisper": 67.0
+},
+{
+"word": "comem",
+"start": 67.36,
+"json": 67.36,
+"end": 67.8
+},
+{
+"word": "por",
+"start": 67.8,
+"json": 67.8,
+"end": 68.027,
+"whisper": 68.08
+},
+{
+"word": "muito",
+"start": 68.027,
+"json": 68.027,
+"end": 68.653,
+"whisper": 68.44
+},
+{
+"word": "tempo.",
+"start": 68.653,
+"json": 68.653,
+"end": 69.193,
+"whisper": 69.04
+},
+{
+"word": "no",
+"start": 70.066,
+"json": 69.493,
+"end": 70.16,
+"whisper": 70.04
+},
+{
+"word": "começo",
+"start": 70.16,
+"json": 70.16,
+"end": 70.78,
+"whisper": 70.23
+},
+{
+"word": "era",
+"start": 70.78,
+"json": 70.78,
+"end": 71.02,
+"whisper": 70.84
+},
+{
+"word": "despedida,",
+"start": 71.02,
+"json": 71.02,
+"end": 71.848
+},
+{
+"word": "mas",
+"start": 72.304,
+"json": 72.24,
+"end": 72.52,
+"whisper": 72.17
+},
+{
+"word": "vira",
+"start": 72.52,
+"json": 72.52,
+"end": 72.8
+},
+{
+"word": "sustento",
+"start": 72.8,
+"json": 72.8,
+"end": 73.547
+},
+{
+"word": "diário.",
+"start": 73.547,
+"json": 73.547,
+"end": 74.16
+}
+]
+}
