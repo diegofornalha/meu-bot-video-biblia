@@ -1,0 +1,904 @@
+{
+ "timestamps": [
+  {
+   "word": "o",
+   "start": 0.0,
+   "end": 0.103
+  },
+  {
+   "word": "zaqueu",
+   "start": 0.103,
+   "end": 0.463
+  },
+  {
+   "word": "tá",
+   "start": 0.463,
+   "end": 0.617
+  },
+  {
+   "word": "lá",
+   "start": 0.617,
+   "end": 0.771
+  },
+  {
+   "word": "em",
+   "start": 0.771,
+   "end": 0.925
+  },
+  {
+   "word": "jericó,",
+   "start": 0.925,
+   "end": 1.336
+  },
+  {
+   "word": "chefe",
+   "start": 1.336,
+   "end": 1.645
+  },
+  {
+   "word": "dos",
+   "start": 1.645,
+   "end": 1.85
+  },
+  {
+   "word": "cobradores",
+   "start": 1.85,
+   "end": 2.416
+  },
+  {
+   "word": "de",
+   "start": 2.416,
+   "end": 2.57
+  },
+  {
+   "word": "imposto,",
+   "start": 2.57,
+   "end": 3.033
+  },
+  {
+   "word": "muito",
+   "start": 3.033,
+   "end": 3.341
+  },
+  {
+   "word": "rico,",
+   "start": 3.341,
+   "end": 3.649
+  },
+  {
+   "word": "e",
+   "start": 3.649,
+   "end": 3.752
+  },
+  {
+   "word": "geral",
+   "start": 3.752,
+   "end": 4.061
+  },
+  {
+   "word": "já",
+   "start": 4.061,
+   "end": 4.215
+  },
+  {
+   "word": "olha",
+   "start": 4.215,
+   "end": 4.472
+  },
+  {
+   "word": "torto",
+   "start": 4.472,
+   "end": 4.78
+  },
+  {
+   "word": "pra",
+   "start": 4.78,
+   "end": 4.986
+  },
+  {
+   "word": "ele.",
+   "start": 4.986,
+   "end": 5.243
+  },
+  {
+   "word": "jesus",
+   "start": 5.243,
+   "end": 5.551
+  },
+  {
+   "word": "tá",
+   "start": 5.551,
+   "end": 5.705
+  },
+  {
+   "word": "atravessando",
+   "start": 5.705,
+   "end": 6.374
+  },
+  {
+   "word": "a",
+   "start": 6.374,
+   "end": 6.476
+  },
+  {
+   "word": "cidade",
+   "start": 6.476,
+   "end": 6.836
+  },
+  {
+   "word": "com",
+   "start": 6.836,
+   "end": 7.042
+  },
+  {
+   "word": "aquela",
+   "start": 7.042,
+   "end": 7.402
+  },
+  {
+   "word": "multidão",
+   "start": 7.402,
+   "end": 7.864
+  },
+  {
+   "word": "colada,",
+   "start": 7.864,
+   "end": 8.275
+  },
+  {
+   "word": "e",
+   "start": 8.275,
+   "end": 8.378
+  },
+  {
+   "word": "o",
+   "start": 8.378,
+   "end": 8.481
+  },
+  {
+   "word": "zaqueu",
+   "start": 8.481,
+   "end": 8.841
+  },
+  {
+   "word": "querendo",
+   "start": 8.841,
+   "end": 9.303
+  },
+  {
+   "word": "ver",
+   "start": 9.303,
+   "end": 9.509
+  },
+  {
+   "word": "quem",
+   "start": 9.509,
+   "end": 9.766
+  },
+  {
+   "word": "ele",
+   "start": 9.766,
+   "end": 9.972
+  },
+  {
+   "word": "é,",
+   "start": 9.972,
+   "end": 10.126
+  },
+  {
+   "word": "só",
+   "start": 10.126,
+   "end": 10.28
+  },
+  {
+   "word": "que",
+   "start": 10.28,
+   "end": 10.88
+  },
+  {
+   "word": "não",
+   "start": 10.88,
+   "end": 11.48
+  },
+  {
+   "word": "enxerga",
+   "start": 11.48,
+   "end": 12.86
+  },
+  {
+   "word": "nada",
+   "start": 12.86,
+   "end": 13.24
+  },
+  {
+   "word": "por",
+   "start": 13.24,
+   "end": 13.5
+  },
+  {
+   "word": "causa",
+   "start": 13.5,
+   "end": 13.66
+  },
+  {
+   "word": "do",
+   "start": 13.66,
+   "end": 13.86
+  },
+  {
+   "word": "povo",
+   "start": 13.86,
+   "end": 14.26
+  },
+  {
+   "word": "e",
+   "start": 14.26,
+   "end": 14.7
+  },
+  {
+   "word": "porque",
+   "start": 14.7,
+   "end": 14.92
+  },
+  {
+   "word": "ele",
+   "start": 14.92,
+   "end": 15.02
+  },
+  {
+   "word": "é",
+   "start": 15.02,
+   "end": 15.12
+  },
+  {
+   "word": "baixinho,",
+   "start": 15.12,
+   "end": 15.56
+  },
+  {
+   "word": "aí",
+   "start": 15.78,
+   "end": 16.02
+  },
+  {
+   "word": "ele",
+   "start": 16.02,
+   "end": 16.16
+  },
+  {
+   "word": "sai",
+   "start": 16.16,
+   "end": 16.4
+  },
+  {
+   "word": "correndo",
+   "start": 16.4,
+   "end": 16.86
+  },
+  {
+   "word": "na",
+   "start": 16.86,
+   "end": 17.08
+  },
+  {
+   "word": "frente",
+   "start": 17.08,
+   "end": 17.42
+  },
+  {
+   "word": "e",
+   "start": 17.42,
+   "end": 17.9
+  },
+  {
+   "word": "sobe",
+   "start": 17.9,
+   "end": 18.24
+  },
+  {
+   "word": "numa",
+   "start": 18.24,
+   "end": 18.38
+  },
+  {
+   "word": "figueira",
+   "start": 18.38,
+   "end": 18.82
+  },
+  {
+   "word": "brava.",
+   "start": 18.82,
+   "end": 19.28
+  },
+  {
+   "word": "quando",
+   "start": 19.52,
+   "end": 19.74
+  },
+  {
+   "word": "jesus",
+   "start": 19.74,
+   "end": 20.02
+  },
+  {
+   "word": "chega",
+   "start": 20.02,
+   "end": 20.32
+  },
+  {
+   "word": "bem",
+   "start": 20.32,
+   "end": 20.64
+  },
+  {
+   "word": "embaixo,",
+   "start": 20.64,
+   "end": 21.14
+  },
+  {
+   "word": "ele",
+   "start": 21.42,
+   "end": 21.62
+  },
+  {
+   "word": "para,",
+   "start": 21.62,
+   "end": 22.04
+  },
+  {
+   "word": "olha",
+   "start": 22.4,
+   "end": 22.76
+  },
+  {
+   "word": "pra",
+   "start": 22.76,
+   "end": 22.96
+  },
+  {
+   "word": "cima",
+   "start": 22.96,
+   "end": 23.4
+  },
+  {
+   "word": "e",
+   "start": 23.4,
+   "end": 23.88
+  },
+  {
+   "word": "manda:",
+   "start": 23.88,
+   "end": 24.32
+  },
+  {
+   "word": "\"zaqueu,",
+   "start": 24.6,
+   "end": 25.18
+  },
+  {
+   "word": "desce",
+   "start": 25.52,
+   "end": 25.92
+  },
+  {
+   "word": "depressa,",
+   "start": 25.92,
+   "end": 26.62
+  },
+  {
+   "word": "hoje",
+   "start": 26.88,
+   "end": 27.06
+  },
+  {
+   "word": "eu",
+   "start": 27.06,
+   "end": 27.18
+  },
+  {
+   "word": "preciso",
+   "start": 27.18,
+   "end": 27.66
+  },
+  {
+   "word": "ficar",
+   "start": 27.66,
+   "end": 28.06
+  },
+  {
+   "word": "na",
+   "start": 28.06,
+   "end": 28.22
+  },
+  {
+   "word": "tua",
+   "start": 28.22,
+   "end": 28.36
+  },
+  {
+   "word": "casa.\"",
+   "start": 28.36,
+   "end": 28.74
+  },
+  {
+   "word": "o",
+   "start": 29.14,
+   "end": 29.3
+  },
+  {
+   "word": "zaqueu",
+   "start": 29.3,
+   "end": 29.6
+  },
+  {
+   "word": "desce",
+   "start": 29.6,
+   "end": 29.9
+  },
+  {
+   "word": "rapidão,",
+   "start": 29.98,
+   "end": 30.52
+  },
+  {
+   "word": "todo",
+   "start": 30.78,
+   "end": 30.96
+  },
+  {
+   "word": "feliz,",
+   "start": 30.96,
+   "end": 31.36
+  },
+  {
+   "word": "e",
+   "start": 31.36,
+   "end": 31.86
+  },
+  {
+   "word": "recebe",
+   "start": 31.86,
+   "end": 32.28
+  },
+  {
+   "word": "jesus",
+   "start": 32.28,
+   "end": 32.58
+  },
+  {
+   "word": "com",
+   "start": 32.58,
+   "end": 32.8
+  },
+  {
+   "word": "alegria,",
+   "start": 32.8,
+   "end": 33.3
+  },
+  {
+   "word": "só",
+   "start": 33.54,
+   "end": 33.74
+  },
+  {
+   "word": "que",
+   "start": 33.74,
+   "end": 33.9
+  },
+  {
+   "word": "do",
+   "start": 33.9,
+   "end": 34.04
+  },
+  {
+   "word": "nada",
+   "start": 34.04,
+   "end": 34.36
+  },
+  {
+   "word": "o",
+   "start": 34.36,
+   "end": 34.62
+  },
+  {
+   "word": "povo",
+   "start": 34.62,
+   "end": 34.76
+  },
+  {
+   "word": "começa",
+   "start": 34.76,
+   "end": 35.1
+  },
+  {
+   "word": "a",
+   "start": 35.1,
+   "end": 35.26
+  },
+  {
+   "word": "cochichar,",
+   "start": 35.26,
+   "end": 35.7
+  },
+  {
+   "word": "tipo:",
+   "start": 36.0,
+   "end": 36.34
+  },
+  {
+   "word": "\"sério",
+   "start": 36.6,
+   "end": 37.04
+  },
+  {
+   "word": "que",
+   "start": 37.04,
+   "end": 37.18
+  },
+  {
+   "word": "ele",
+   "start": 37.18,
+   "end": 37.28
+  },
+  {
+   "word": "vai",
+   "start": 37.28,
+   "end": 37.42
+  },
+  {
+   "word": "se",
+   "start": 37.42,
+   "end": 37.54
+  },
+  {
+   "word": "hospedar",
+   "start": 37.54,
+   "end": 37.88
+  },
+  {
+   "word": "na",
+   "start": 37.88,
+   "end": 38.04
+  },
+  {
+   "word": "casa",
+   "start": 38.04,
+   "end": 38.34
+  },
+  {
+   "word": "de",
+   "start": 38.34,
+   "end": 38.5
+  },
+  {
+   "word": "pecador?\"",
+   "start": 38.5,
+   "end": 39.0
+  },
+  {
+   "word": "aí",
+   "start": 39.8,
+   "end": 40.34
+  },
+  {
+   "word": "o",
+   "start": 40.34,
+   "end": 40.48
+  },
+  {
+   "word": "zaqueu",
+   "start": 40.48,
+   "end": 40.8
+  },
+  {
+   "word": "se",
+   "start": 40.8,
+   "end": 40.92
+  },
+  {
+   "word": "levanta",
+   "start": 40.92,
+   "end": 41.56
+  },
+  {
+   "word": "e",
+   "start": 41.56,
+   "end": 41.76
+  },
+  {
+   "word": "solta,",
+   "start": 41.76,
+   "end": 42.24
+  },
+  {
+   "word": "na",
+   "start": 42.38,
+   "end": 42.52
+  },
+  {
+   "word": "cara",
+   "start": 42.52,
+   "end": 42.82
+  },
+  {
+   "word": "dura:",
+   "start": 42.82,
+   "end": 43.08
+  },
+  {
+   "word": "\"senhor,",
+   "start": 43.56,
+   "end": 43.78
+  },
+  {
+   "word": "vou",
+   "start": 44.2,
+   "end": 44.42
+  },
+  {
+   "word": "dar",
+   "start": 44.42,
+   "end": 44.58
+  },
+  {
+   "word": "metade",
+   "start": 44.58,
+   "end": 45.12
+  },
+  {
+   "word": "dos",
+   "start": 45.12,
+   "end": 45.36
+  },
+  {
+   "word": "meus",
+   "start": 45.36,
+   "end": 45.5
+  },
+  {
+   "word": "bens",
+   "start": 45.5,
+   "end": 45.8
+  },
+  {
+   "word": "pros",
+   "start": 45.8,
+   "end": 45.98
+  },
+  {
+   "word": "pobres,",
+   "start": 45.98,
+   "end": 46.44
+  },
+  {
+   "word": "e",
+   "start": 46.92,
+   "end": 47.04
+  },
+  {
+   "word": "se",
+   "start": 47.04,
+   "end": 47.14
+  },
+  {
+   "word": "eu",
+   "start": 47.14,
+   "end": 47.24
+  },
+  {
+   "word": "prejudiquei",
+   "start": 47.24,
+   "end": 47.8
+  },
+  {
+   "word": "alguém,",
+   "start": 47.8,
+   "end": 48.04
+  },
+  {
+   "word": "vou",
+   "start": 48.46,
+   "end": 48.54
+  },
+  {
+   "word": "devolver",
+   "start": 48.54,
+   "end": 49.02
+  },
+  {
+   "word": "quatro",
+   "start": 49.02,
+   "end": 49.56
+  },
+  {
+   "word": "vezes",
+   "start": 49.56,
+   "end": 50.06
+  },
+  {
+   "word": "mais.\"",
+   "start": 50.06,
+   "end": 50.36
+  },
+  {
+   "word": "e",
+   "start": 50.88,
+   "end": 51.04
+  },
+  {
+   "word": "jesus",
+   "start": 51.04,
+   "end": 51.32
+  },
+  {
+   "word": "responde:",
+   "start": 51.32,
+   "end": 52.08
+  },
+  {
+   "word": "\"hoje",
+   "start": 52.26,
+   "end": 52.52
+  },
+  {
+   "word": "chegou",
+   "start": 52.52,
+   "end": 53.06
+  },
+  {
+   "word": "salvação",
+   "start": 53.06,
+   "end": 53.8
+  },
+  {
+   "word": "nessa",
+   "start": 53.8,
+   "end": 54.0
+  },
+  {
+   "word": "casa...",
+   "start": 54.0,
+   "end": 54.4
+  },
+  {
+   "word": "eu",
+   "start": 54.72,
+   "end": 54.82
+  },
+  {
+   "word": "vim",
+   "start": 54.82,
+   "end": 54.98
+  },
+  {
+   "word": "buscar",
+   "start": 54.98,
+   "end": 55.4
+  },
+  {
+   "word": "e",
+   "start": 55.4,
+   "end": 55.82
+  },
+  {
+   "word": "salvar",
+   "start": 55.82,
+   "end": 56.28
+  },
+  {
+   "word": "o",
+   "start": 56.28,
+   "end": 56.48
+  },
+  {
+   "word": "que",
+   "start": 56.48,
+   "end": 56.56
+  },
+  {
+   "word": "tava",
+   "start": 56.56,
+   "end": 56.74
+  },
+  {
+   "word": "perdido.\"",
+   "start": 56.74,
+   "end": 57.3
+  },
+  {
+   "word": "e",
+   "start": 57.3,
+   "end": 57.7
+  },
+  {
+   "word": "fica",
+   "start": 57.7,
+   "end": 57.96
+  },
+  {
+   "word": "aquele",
+   "start": 57.96,
+   "end": 58.18
+  },
+  {
+   "word": "silêncio",
+   "start": 58.18,
+   "end": 58.76
+  },
+  {
+   "word": "pesado",
+   "start": 58.98,
+   "end": 59.58
+  },
+  {
+   "word": "no",
+   "start": 59.58,
+   "end": 59.76
+  },
+  {
+   "word": "ar,",
+   "start": 59.76,
+   "end": 59.98
+  },
+  {
+   "word": "porque",
+   "start": 60.14,
+   "end": 60.48
+  },
+  {
+   "word": "ninguém",
+   "start": 60.48,
+   "end": 60.8
+  },
+  {
+   "word": "tava",
+   "start": 60.8,
+   "end": 61.14
+  },
+  {
+   "word": "pronto",
+   "start": 61.14,
+   "end": 61.6
+  },
+  {
+   "word": "pra",
+   "start": 61.6,
+   "end": 62.02
+  },
+  {
+   "word": "ver",
+   "start": 62.02,
+   "end": 62.18
+  },
+  {
+   "word": "essa",
+   "start": 62.18,
+   "end": 62.4
+  },
+  {
+   "word": "virada",
+   "start": 62.4,
+   "end": 63.0
+  },
+  {
+   "word": "acontecendo",
+   "start": 63.0,
+   "end": 63.54
+  },
+  {
+   "word": "assim,",
+   "start": 63.54,
+   "end": 64.08
+  },
+  {
+   "word": "ao",
+   "start": 64.4,
+   "end": 64.54
+  },
+  {
+   "word": "vivo.",
+   "start": 64.54,
+   "end": 64.78
+  }
+ ]
+}
