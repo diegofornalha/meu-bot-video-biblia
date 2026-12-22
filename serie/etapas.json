@@ -1,8 +1,8 @@
 {
  "v157": {
-  "etapa": "render",
-  "nota": "construtor r4: render 1080x1920 2009 quadros",
-  "em": "2026-12-22T17:03:55.429Z"
+  "etapa": "conferencias",
+  "nota": "construtor r4: decode 0 erros, med OK, 0 isolados; pronto para revisão",
+  "em": "2026-12-22T17:03:58.514Z"
  },
  "v163": {
   "etapa": "correcao",
