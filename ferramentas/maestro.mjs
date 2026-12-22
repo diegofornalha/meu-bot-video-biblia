@@ -55,12 +55,15 @@ function notificar(texto) {
 /* ---------- medidas ---------- */
 const sai = (cmd, args, ms) => new Promise((r) => execFile(cmd, args, { timeout: ms, encoding: 'utf8' }, (e, o) => r(e ? '' : String(o))));
 // Memória do usuário do app, lida do cgroup dele na máquina dele. Só leitura. null: não respondeu.
+// A memória que conta é a própria (a do cgroup menos o cache de arquivos): o cache o sistema devolve sozinho quando falta,
+// e o modelo de reserva do app, mapeado de um arquivo de 2 GB, entrava na conta e segurava os envios sem haver aperto.
 async function medirApp(maquina) {
-  const remoto = 's=/sys/fs/cgroup/user.slice/user-$(id -u).slice; echo "$(cat $s/memory.current) $(cat $s/memory.high) $(sed -n "s/^some avg10=\\([0-9]*\\).*/\\1/p" $s/memory.pressure) $(pgrep -u $(id -u) -fc "claude -p")"';
+  const remoto = 's=/sys/fs/cgroup/user.slice/user-$(id -u).slice; echo "$(cat $s/memory.current) $(cat $s/memory.high) $(sed -n "s/^some avg10=\\([0-9]*\\).*/\\1/p" $s/memory.pressure) $(pgrep -u $(id -u) -fc "claude -p") $(sed -n "s/^file \\([0-9]*\\)$/\\1/p" $s/memory.stat)"';
   const o = (await sai('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', maquina, remoto], 25000)).trim().split(/\s+/);
   if (o.length < 4 || !/^\d+$/.test(o[0])) return null;
   const mb = (x) => Math.round(Number(x) / 1048576);
-  return { mb: mb(o[0]), apertoMb: /^\d+$/.test(o[1]) ? mb(o[1]) : 0, pressao: Number(o[2]) || 0, processos: Number(o[3]) || 0 };
+  const cache = /^\d+$/.test(o[4] || '') ? Number(o[4]) : 0;
+  return { mb: mb(Math.max(0, Number(o[0]) - cache)), totalMb: mb(o[0]), apertoMb: /^\d+$/.test(o[1]) ? mb(o[1]) : 0, pressao: Number(o[2]) || 0, processos: Number(o[3]) || 0 };
 }
 // O processador ocioso é a média de 6 s: o render ocupa todos os núcleos em rajadas, e 1 s de amostra dava de 0% a 80%.
 async function medirMac() {
@@ -328,7 +331,7 @@ async function rodada() {
     console.log(`conversa antiga: ${st.legado ? (legadoAtivo ? 'trabalhando' : 'encerrada') : 'não há'} · limite: ${naJanela ? `sim, até ${hm(janela.ate)}` : limite ? 'sim' : 'não'} · pausado: ${st.pausado ? 'sim' : 'não'} · vagas: ${cfg.vagas}`);
     for (const x of videos) console.log(`  ${x.v}  ${x.pronto ? 'pronto' : x.travado ? 'travado' : !x.conv ? 'sem conversa' : x.ocupada ? 'trabalhando' : `parado (${x.classe})`}  ${x.conv || ''}`);
     console.log(`fila (${fila.length}): ${fila.slice(0, 12).join(' ')}${fila.length > 12 ? ' …' : ''}`);
-    console.log(`medida: app ${mApp ? `${mApp.mb} de ${mApp.apertoMb} MB, espera por memória ${mApp.pressao}%, ${mApp.processos} processo(s)` : mApp === null ? 'não respondeu' : 'não medido (--maquina)'} · este computador ${mMac.cpuOcioso}% de processador ocioso, ${mMac.memLivre}% de memória livre · folga: ${freio ? `não (${freio.motivo})` : 'sim'}`);
+    console.log(`medida: app ${mApp ? `${mApp.mb} de ${mApp.apertoMb} MB próprios (${mApp.totalMb} com o cache de arquivos), espera por memória ${mApp.pressao}%, ${mApp.processos} processo(s)` : mApp === null ? 'não respondeu' : 'não medido (--maquina)'} · este computador ${mMac.cpuOcioso}% de processador ocioso, ${mMac.memLivre}% de memória livre · folga: ${freio ? `não (${freio.motivo})` : 'sim'}`);
     console.log(`ações: ${acoes.length === 0 ? 'nenhuma' : acoes.map((a) => `${a.tipo} ${a.v} (${a.motivo})`).join('; ')}`);
     if (arg('--estado')) return;
   }
