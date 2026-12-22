@@ -120,6 +120,9 @@ troca o `ESTADO-FILA.md` da pasta da série por um novo (o antigo vira `ESTADO-F
 no áudio seguinte ao último (o painel diz qual), porque `vN` é único para sempre nos commits, nas pastas de história e
 no registro do YouTube, e os horários já programados continuam ocupados para a agenda da rodada nova.
 
+O tempo da rodada nova fica parado no zero e só corre quando o primeiro vídeo entra em produção (a primeira
+`pronto.sh etapa vN …`, que grava `producaoDesde` no `serie/rodada.json`).
+
 Numa máquina que só vê a cópia publicada (o Estúdio instalado pelo app, sem a pasta da série), o botão põe o pedido na
 caixa do chat do app; quem fecha a rodada é o computador da série.
 
