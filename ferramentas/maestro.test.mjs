@@ -139,17 +139,23 @@ test('sem folga: não abre conversa nova, mas manda "continue"; com a memória d
   assert.deepEqual(preso.acoes.map((a) => a.tipo), ['travar']);
 });
 
-test('reserva: o log do app diz quais respostas vieram do modelo de reserva, em linhas ou em JSON', () => {
+test('reserva: o log do app diz quais respostas vieram do modelo de reserva e se foi por limite, em linhas ou em JSON', () => {
   const linha = (hora, conv, para = 'ollama-local') => `${hora} fallback ${conv}: agente falhou (o Claude Code Global está no limite até 22:20; quem tem conta própria segue por ela); respondendo com ${para}`;
-  const log = [linha('2026-12-21T22:08:34.044Z', 'c1'), '2026-12-21T22:09:00.000Z [depuracao] terminal /log ok 13 ms: leu o log · 7 linha(s) com "fallback"', linha('2026-12-21T22:16:20.065Z', 'c2'), linha('2026-12-21T22:20:21.136Z', 'c1')];
+  const corte = (hora, conv) => `${hora} fallback ${conv}: agente falhou (o trabalho passou de 2 h numa mensagem só e foi encerrado. Mande "continua" para eu seguir de onde parei.); respondendo com ollama-local`;
+  const log = [linha('2026-12-21T22:08:34.044Z', 'c1'), '2026-12-21T22:09:00.000Z [depuracao] terminal /log ok 13 ms: leu o log · 7 linha(s) com "fallback"', linha('2026-12-21T22:16:20.065Z', 'c2'), linha('2026-12-21T22:20:21.136Z', 'c1'), corte('2026-12-22T00:22:22.888Z', 'c3')];
   const r = reservasDoLog(log.join('\n'));
-  assert.deepEqual([...r.keys()].sort(), ['c1', 'c2']);
-  assert.equal(r.get('c1'), Date.parse('2026-12-21T22:20:21.136Z')); // a mais recente de cada conversa
-  // O mesmo log vindo como JSON (lista ou texto separado por vírgula).
-  assert.equal(reservasDoLog(JSON.stringify({ linhas: log })).get('c2'), Date.parse('2026-12-21T22:16:20.065Z'));
-  assert.equal(reservasDoLog(JSON.stringify(log.join(','))).size, 2);
-  // Troca de conta (a conversa segue no Claude) e log vazio não são reserva.
-  assert.equal(reservasDoLog('2026-12-21T22:08:34.044Z fallback c9: conta "A" no limite de uso; a conversa continua na conta "B"').size, 0);
+  assert.deepEqual([...r.keys()].sort(), ['c1', 'c2', 'c3']);
+  assert.deepEqual(r.get('c1'), { em: Date.parse('2026-12-21T22:20:21.136Z'), limite: true }); // a mais recente de cada conversa
+  // O corte de 2 h (motivo com aspas) também é resposta de reserva, mas não é limite de uso.
+  assert.deepEqual(r.get('c3'), { em: Date.parse('2026-12-22T00:22:22.888Z'), limite: false });
+  // O mesmo log vindo como JSON (lista, ou texto separado por vírgula): as aspas chegam escapadas.
+  const j = reservasDoLog(JSON.stringify({ linhas: log }));
+  assert.equal(j.get('c2').em, Date.parse('2026-12-21T22:16:20.065Z')); assert.deepEqual(j.get('c3'), r.get('c3'));
+  assert.equal(reservasDoLog(JSON.stringify(log.join(','))).size, 3);
+  // Uma linha sem "respondendo com" (troca de conta: a conversa segue no Claude) não empresta a da linha seguinte.
+  const troca = '2026-12-21T22:08:34.044Z fallback c9: conta "A" no limite de uso; a conversa continua na conta "B"';
+  assert.equal(reservasDoLog(troca).size, 0);
+  assert.deepEqual([...reservasDoLog([troca, linha('2026-12-21T22:10:00.000Z', 'c1')].join(',')).keys()], ['c1']);
   assert.equal(reservasDoLog('').size, 0); assert.equal(reservasDoLog(null).size, 0);
 });
 

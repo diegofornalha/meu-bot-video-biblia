@@ -52,17 +52,20 @@ export function classificar(ultima) {
 }
 
 /**
- * Respostas que vieram do modelo de reserva, pelo log do app. Quando a conta do Claude está no limite, o app não dá
- * erro: responde com outro provedor ("agente falhou (…); respondendo com ollama-local"), que escreve "vou continuar" e
- * não faz o vídeo. Na conversa isso parece uma resposta comum que parou sem terminar. Devolve Map(conversa -> hora, em
- * ms, da última resposta de reserva). `texto` é a saída do log, em qualquer formato (linhas ou JSON).
+ * Respostas que vieram do modelo de reserva, pelo log do app. Quando o Claude não responde, o app não dá erro na
+ * conversa: responde com outro provedor ("agente falhou (…); respondendo com ollama-local"), que escreve "vou
+ * continuar" e não faz o vídeo. Na conversa isso parece uma resposta comum que parou sem terminar. O motivo entre
+ * parênteses diz o que houve: a conta no limite de uso (aí é esperar) ou outra coisa, como o corte de 2 h por mensagem
+ * (aí é só mandar "continue"). Devolve Map(conversa -> {em: hora em ms da última resposta de reserva, limite: bool}).
+ * `texto` é a saída do log, em qualquer formato (linhas ou JSON).
  */
 export function reservasDoLog(texto) {
   const out = new Map();
-  const re = /(\d{4}-\d\d-\d\dT[\d:.]+Z) fallback (\S+?): [^\n"]*?respondendo com /g;
+  // O motivo pode ter aspas e vírgulas; o que não pode é atravessar para a linha seguinte (que começa por uma data).
+  const re = /(\d{4}-\d\d-\d\dT[\d:.]+Z) fallback (\S+?): ((?:(?!\d{4}-\d\d-\d\dT)[^\n])*?)respondendo com /g;
   for (const m of String(texto || '').matchAll(re)) {
-    const quando = Date.parse(m[1]);
-    if (Number.isFinite(quando) && quando > (out.get(m[2]) || 0)) out.set(m[2], quando);
+    const em = Date.parse(m[1]);
+    if (Number.isFinite(em) && em > ((out.get(m[2]) || {}).em || 0)) out.set(m[2], { em, limite: /no limite/i.test(m[3]) });
   }
   return out;
 }

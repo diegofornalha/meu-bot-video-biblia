@@ -273,9 +273,11 @@ async function rodada() {
     if (!c.ocupada && x.recusadaEm && agora - x.recusadaEm < 30 * 60e3) { videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: false, classe: 'fim', ultimoEnvio: x.recusadaEm, envios: x.envios || 0 }); continue; }
     let classe = 'fim';
     // A resposta ao nosso último envio veio do modelo de reserva: é limite, e aquele "continue" não foi uma tentativa de verdade.
-    const reservaEm = reservas.get(x.conv) || 0;
-    const reserva = reservaEm > 0 && reservaEm >= (x.ultimoEnvio || 0);
-    if (reserva && x.reservaVista !== reservaEm) { x.reservaVista = reservaEm; x.envios = Math.max(0, (x.envios || 0) - 1); log(`${v}: a resposta veio do modelo de reserva (conta do Claude no limite); espero o limite liberar`); }
+    // Só o limite de uso segura as outras; reserva por outro motivo (o corte de 2 h) segue pelo "continue" comum.
+    const r0 = reservas.get(x.conv);
+    const daReserva = Boolean(r0 && r0.em >= (x.ultimoEnvio || 0));
+    const reserva = daReserva && r0.limite;
+    if (daReserva && x.reservaVista !== r0.em) { x.reservaVista = r0.em; x.envios = Math.max(0, (x.envios || 0) - 1); log(`${v}: a resposta veio do modelo de reserva (${r0.limite ? 'conta do Claude no limite; espero o limite liberar' : 'o Claude foi cortado antes; sigo com o "continue"'})`); }
     if (!c.ocupada) {
       try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
       if (reserva && classe === 'fim') classe = 'limite';
