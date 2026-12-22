@@ -10,6 +10,8 @@ export const CFG = {
   vagasComLegado: 0,       // enquanto a conversa grande antiga trabalha, não abre outras
   maxAcoes: 2,             // envios por rodada (cada envio mexe na tela do app)
   esperaLimiteMs: 20 * 60e3,    // entre duas sondas quando as contas estão no limite
+  sondaJanelaMs: 10 * 60e3,     // entre duas sondas dentro da janela de limite que o app anunciou
+  provaClaudeMs: 8 * 60e3,      // conversa ainda ocupada tanto tempo depois do envio: é o Claude (a reserva responde ou desiste em 5 min)
   esperaContinuarMs: 15 * 60e3, // entre dois "continue" na mesma conversa
   respiroMs: 3 * 60e3,     // depois de um envio, tempo para a conversa aparecer como ocupada
   maxEnvios: 6,            // "continue" seguidos sem progresso antes de desistir do vídeo
@@ -70,6 +72,30 @@ export function reservasDoLog(texto) {
   return out;
 }
 
+/**
+ * A janela de limite que o app anunciou, pelo log: a linha mais recente "… no limite até HH:MM …; respondendo com".
+ * Dentro dela o app manda tudo direto para o modelo de reserva e não escreve outra linha por envio, então só a
+ * primeira resposta de cada leva aparece no log: quem diz que o limite continua é a hora, não a conversa.
+ * A hora vem no relógio da máquina do app (UTC). Sem hora na linha, vale 1 h.
+ * Devolve {visto, ate} em ms, ou null.
+ */
+export function janelaDeLimite(texto) {
+  let j = null;
+  const re = /(\d{4}-\d\d-\d\dT[\d:.]+Z) fallback \S+?: ((?:(?!\d{4}-\d\d-\d\dT)[^\n])*?)respondendo com /g;
+  for (const m of String(texto || '').matchAll(re)) {
+    const visto = Date.parse(m[1]);
+    if (!Number.isFinite(visto) || !/no limite/i.test(m[2]) || (j && visto <= j.visto)) continue;
+    const h = /no limite até (\d{1,2}):(\d\d)/i.exec(m[2]);
+    let ate = visto + 60 * 60e3;
+    if (h && Number(h[1]) < 24 && Number(h[2]) < 60) {
+      const d = new Date(visto); d.setUTCHours(Number(h[1]), Number(h[2]), 0, 0);
+      ate = d.getTime(); if (ate <= visto) ate += 24 * 60 * 60e3;
+    }
+    j = { visto, ate };
+  }
+  return j;
+}
+
 /** Ordena a fila: em andamento (mais perto do fim primeiro), depois os novos em ordem, repetidos por último. */
 export function ordenarFila(candidatos, etapas) {
   const num = (v) => Number(v.slice(1));
@@ -88,9 +114,11 @@ export function ordenarFila(candidatos, etapas) {
  * fila:   [vN] sem conversa, já em ordem
  * limite: {vistoEm, ultimaSonda} | null
  * freio:  null | {motivo, grave} (de folga): sem folga não abre conversa nova; se grave, também não manda "continue"
- * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo}], limite}
+ * janela: {visto, ate} | null (de janelaDeLimite): o app anunciou a conta no limite até `ate`
+ * janelaLiberada: o `visto` da janela que já se provou liberada antes da hora (a pessoa renovou o limite), ou null
+ * Devolve {acoes:[{tipo:'continuar'|'abrir'|'travar', v, conv?, motivo, sonda?}], limite, janelaLiberada}
  */
-export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null, freio = null }) {
+export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fila = [], limite = null, freio = null, janela = null, janelaLiberada = null }) {
   const acoes = [];
   const cabe = () => !(freio && freio.grave) && acoes.filter((a) => a.tipo !== 'travar').length < cfg.maxAcoes;
   const ativos = videos.filter((x) => x.conv && !x.pronto && !x.travado);
@@ -100,6 +128,24 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
   // tem memória contada, e retomar todas de uma vez (depois de um reinício) a faz travar.
   let trabalhando = ativos.filter((x) => x.ocupada || agora - (x.ultimoEnvio || 0) < cfg.respiroMs).length;
   const teto = legadoAtivo ? cfg.vagasComLegado : cfg.vagas;
+
+  // Janela de limite anunciada pelo app: dentro dela não sai "continue" (a resposta viria do modelo de reserva, que não
+  // faz o vídeo, e contaria como tentativa sem progresso) nem conversa nova. Sai só uma sonda de tempos em tempos, que não
+  // conta como tentativa: se a conversa sondada segue ocupada bem depois do envio, é o Claude, e o limite liberou antes da hora.
+  let liberada = janelaLiberada;
+  if (janela && agora < janela.ate && liberada !== janela.visto) {
+    const provou = ativos.some((x) => x.ocupada && (x.ultimoEnvio || 0) > janela.visto && agora - x.ultimoEnvio >= cfg.provaClaudeMs);
+    if (provou) liberada = janela.visto;
+    else {
+      let lj = limite && limite.vistoEm === janela.visto ? limite : { vistoEm: janela.visto, ultimaSonda: janela.visto };
+      const x = [...parados].sort((a, b) => (a.ultimoEnvio || 0) - (b.ultimoEnvio || 0))[0];
+      if (x && !(freio && freio.grave) && agora - lj.ultimaSonda >= cfg.sondaJanelaMs) {
+        acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou', sonda: true });
+        lj = { ...lj, ultimaSonda: agora };
+      }
+      return { acoes, limite: lj, janelaLiberada: liberada };
+    }
+  }
 
   let lim = limite;
   if (emLimite.length === 0) lim = null;
@@ -116,10 +162,10 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
     } else {
       if (!(freio && freio.grave) && agora - lim.ultimaSonda >= cfg.esperaLimiteMs) {
         const x = maisAntigo[0];
-        acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou' });
+        acoes.push({ tipo: 'continuar', v: x.v, conv: x.conv, motivo: 'sonda: ver se o limite liberou', sonda: true });
         lim = { ...lim, ultimaSonda: agora };
       }
-      return { acoes, limite: lim }; // no limite, não abre conversa nova nem insiste nas outras
+      return { acoes, limite: lim, janelaLiberada: liberada }; // no limite, não abre conversa nova nem insiste nas outras
     }
   }
 
@@ -133,5 +179,5 @@ export function decidir({ agora, cfg = CFG, legadoAtivo = false, videos = [], fi
 
   const vagas = teto - ativos.length;
   if (!freio && vagas > 0 && trabalhando < teto && fila.length > 0 && cabe()) acoes.push({ tipo: 'abrir', v: fila[0], motivo: 'há vaga' });
-  return { acoes, limite: lim };
+  return { acoes, limite: lim, janelaLiberada: liberada };
 }

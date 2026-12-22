@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CFG, classificar, decidir, folga, ordenarFila, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, reservasDoLog } from './maestro-core.mjs';
 
 const MIN = 60e3;
 const T = 1e12;
@@ -171,4 +171,54 @@ test('reserva: resposta do modelo de reserva é limite, e uma conversa ocupada c
   // Respondida pelo Claude: liberou, e a outra recebe o "continue".
   const liberada = [v({ v: 'v162', conv: 'c1', ocupada: true, reserva: false, ultimoEnvio: T + 60e3 }), videos[1]];
   assert.deepEqual(decidir({ agora: T + 3 * 60e3, videos: liberada, fila: [], limite: r1.limite }).acoes.map((a) => [a.tipo, a.v, a.motivo]), [['continuar', 'v164', 'o limite liberou']]);
+});
+
+test('janela de limite: o log diz até que hora (UTC) a conta está no limite; vale a linha mais recente', () => {
+  const l = (hora, ate) => `${hora} fallback c1: agente falhou (o Claude Code Global está no limite até ${ate}; quem tem conta própria segue por ela); respondendo com ollama-local`;
+  assert.deepEqual(janelaDeLimite(l('2026-12-21T22:10:45.930Z', '22:20')), { visto: Date.parse('2026-12-21T22:10:45.930Z'), ate: Date.parse('2026-12-21T22:20:00Z') });
+  // Hora menor que a da linha: é a do dia seguinte.
+  assert.equal(janelaDeLimite(l('2026-12-21T23:41:34.344Z', '02:00')).ate, Date.parse('2026-12-22T02:00:00Z'));
+  const varias = [l('2026-12-21T22:10:45.930Z', '22:20'), l('2026-12-22T00:41:34.344Z', '02:00'),
+    '2026-12-22T00:50:00.000Z fallback c3: agente falhou (o trabalho passou de 2 h numa mensagem só e foi encerrado. Mande "continua" para eu seguir de onde parei.); respondendo com ollama-local',
+    '2026-12-22T00:41:33.301Z fallback c2: Opus falhou (limite de uso da conta; o Sonnet 5.5 segue por 60 min); respondendo com Sonnet 5.5'];
+  assert.deepEqual(janelaDeLimite(JSON.stringify({ linhas: varias })), { visto: Date.parse('2026-12-22T00:41:34.344Z'), ate: Date.parse('2026-12-22T02:00:00Z') });
+  // Sem a hora na linha, vale 1 h.
+  const semHora = '2026-12-22T00:41:34.000Z fallback c1: agente falhou (todas as contas estão no limite); respondendo com ollama-local';
+  assert.equal(janelaDeLimite(semHora).ate, Date.parse('2026-12-22T01:41:34.000Z'));
+  assert.equal(janelaDeLimite(varias[2]), null); assert.equal(janelaDeLimite(''), null); assert.equal(janelaDeLimite(null), null);
+});
+
+test('janela de limite: dentro dela não sai "continue", nem conversa nova, nem trava; só a sonda, que não conta', () => {
+  const janela = { visto: T - 30 * MIN, ate: T + 50 * MIN };
+  // Paradas há muito, com a resposta do modelo de reserva na conversa (parece "parou sem terminar" ou erro), uma já no teto de envios.
+  const videos = [v({ v: 'v161', conv: 'a', classe: 'erro', ultimoEnvio: T - 40 * MIN }), v({ v: 'v162', conv: 'b', classe: 'fim', ultimoEnvio: T - 60 * MIN, envios: CFG.maxEnvios }), v({ v: 'v164', conv: 'c', classe: 'fim', ultimoEnvio: T - 50 * MIN })];
+  // Antes de 10 min da abertura da janela: nada.
+  assert.deepEqual(decidir({ agora: janela.visto + 9 * MIN, videos, fila: ['v182'], janela }).acoes, []);
+  const r = decidir({ agora: T, videos, fila: ['v182'], janela });
+  assert.deepEqual(r.acoes, [{ tipo: 'continuar', v: 'v162', conv: 'b', motivo: 'sonda: ver se o limite liberou', sonda: true }]);
+  assert.deepEqual(r.limite, { vistoEm: janela.visto, ultimaSonda: T });
+  assert.deepEqual(decidir({ agora: T + 9 * MIN, videos, fila: ['v182'], janela, limite: r.limite }).acoes, []);
+  assert.equal(decidir({ agora: T + 10 * MIN, videos, fila: ['v182'], janela, limite: r.limite }).acoes.length, 1);
+  // Com a memória do app apertada, nem a sonda.
+  assert.deepEqual(decidir({ agora: T, videos, janela, freio: { motivo: 'x', grave: true } }).acoes, []);
+});
+
+test('janela de limite: a sonda ocupada bem depois do envio é o Claude (liberou antes da hora); a reserva, que responde logo, não libera', () => {
+  const janela = { visto: T - 30 * MIN, ate: T + 50 * MIN };
+  const paradas = [v({ v: 'v164', conv: 'c', classe: 'fim', ultimoEnvio: T - 50 * MIN }), v({ v: 'v169', conv: 'd', classe: 'erro', ultimoEnvio: T - 45 * MIN })];
+  const lim = { vistoEm: janela.visto, ultimaSonda: T - 4 * MIN };
+  // 4 min depois da sonda e ainda ocupada: pode ser a reserva. Espera.
+  const cedo = decidir({ agora: T, videos: [v({ v: 'v162', conv: 'b', ocupada: true, ultimoEnvio: T - 4 * MIN }), ...paradas], fila: ['v182'], janela, limite: lim });
+  assert.deepEqual(cedo.acoes, []); assert.equal(cedo.janelaLiberada, null);
+  // 8 min e ocupada: liberou. As paradas voltam (duas por rodada) e a marca fica para as rodadas seguintes.
+  const r = decidir({ agora: T, videos: [v({ v: 'v162', conv: 'b', ocupada: true, ultimoEnvio: T - 8 * MIN }), ...paradas], fila: ['v182'], janela, limite: lim });
+  assert.equal(r.janelaLiberada, janela.visto);
+  assert.deepEqual(r.acoes.map((a) => [a.tipo, a.v, a.sonda]), [['continuar', 'v164', undefined], ['continuar', 'v169', undefined]]);
+  // Conversa ocupada desde antes da janela (um turno que já corria) não prova nada.
+  assert.equal(decidir({ agora: T, videos: [v({ v: 'v174', conv: 'e', ocupada: true, ultimoEnvio: T - 90 * MIN }), ...paradas], janela, limite: lim }).janelaLiberada, null);
+  // Com a marca, a janela não segura mais, mesmo sem nenhuma ocupada.
+  assert.equal(decidir({ agora: T, videos: paradas, janela, janelaLiberada: janela.visto }).acoes.length, 2);
+  // Passada a hora, segue normal; uma janela nova (outro visto) volta a segurar.
+  assert.equal(decidir({ agora: janela.ate, videos: paradas, janela }).acoes.length, 2);
+  assert.deepEqual(decidir({ agora: T, videos: paradas, janela: { visto: T - 2 * MIN, ate: T + 60 * MIN }, janelaLiberada: janela.visto }).acoes, []);
 });

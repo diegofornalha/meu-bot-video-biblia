@@ -10,6 +10,7 @@
 //   node ferramentas/maestro.mjs --parar    desliga o launchd
 //   node ferramentas/maestro.mjs --retomar  tira a pausa depois de um erro de envio
 //   node ferramentas/maestro.mjs --ja       retoma agora as conversas paradas, até o teto de vagas: dá o limite como acabado e envia mesmo com a janela do app em uso
+//   node ferramentas/maestro.mjs --destravar vN [vM …]  volta a tentar vídeos que ele deu como travados (zera as tentativas) e faz uma rodada
 //   node ferramentas/maestro.mjs --vagas N  muda quantas conversas de vídeo rodam ao mesmo tempo (1 a 20) e faz uma rodada
 //   node ferramentas/maestro.mjs --maquina NOME  mede a memória da máquina do app por `ssh NOME` (o atalho do ~/.ssh/config; "nenhuma" desliga)
 //   node ferramentas/maestro.mjs --metricas resumo das medidas por número de conversas trabalhando
@@ -23,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CFG, classificar, decidir, folga, ordenarFila, reservasDoLog } from './maestro-core.mjs';
+import { CFG, classificar, decidir, folga, janelaDeLimite, ordenarFila, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -222,6 +223,8 @@ async function rodada() {
   // Trata o limite como acabado nesta rodada e retoma as paradas até o teto de vagas.
   const JA = arg('--ja');
   if (JA) { st.limite = null; log('--ja: retomo agora as conversas paradas (limite dado como acabado)'); }
+  const id = process.argv.indexOf('--destravar');
+  if (id >= 0) for (const v of process.argv.slice(id + 1)) { if (!/^v\d+$/.test(v)) break; const x = st.videos[v]; if (x && x.travado) { x.travado = false; x.envios = 0; log(`${v}: destravado (volto a tentar)`); } }
   // --vagas N: quantas conversas de vídeo ao mesmo tempo (fica gravado; sem isso vale o padrão do maestro-core).
   const iv = process.argv.indexOf('--vagas');
   if (iv >= 0) { const n = Number(process.argv[iv + 1]); if (Number.isInteger(n) && n >= 1 && n <= 20) { st.vagas = n; log(`vagas: ${n} conversas de vídeo ao mesmo tempo`); } else { console.log('--vagas pede um número de 1 a 20'); process.exit(1); } }
@@ -256,8 +259,9 @@ async function rodada() {
   const legadoAtivo = Boolean(st.legado && st.legado.ativo);
 
   // Respostas que vieram do modelo de reserva (a conta do Claude no limite): o log do app é quem diz.
-  let reservas = new Map();
-  try { const r = await app('log_ler', { linhas: 2000, filtro: 'fallback' }); reservas = reservasDoLog(typeof r === 'string' ? r : JSON.stringify(r)); } catch (e) { log(`não li o log do app (${e.message}): sigo sem saber das respostas de reserva`); }
+  // O mesmo log diz até que hora a conta está no limite: dentro dessa janela só sai a sonda (ver decidir).
+  let reservas = new Map(); let janela = null;
+  try { const r = await app('log_ler', { linhas: 2000, filtro: 'fallback' }); const t = typeof r === 'string' ? r : JSON.stringify(r); reservas = reservasDoLog(t); janela = janelaDeLimite(t); } catch (e) { log(`não li o log do app (${e.message}): sigo sem saber das respostas de reserva`); }
 
   // Situação de cada vídeo acompanhado.
   const videos = [];
@@ -272,15 +276,14 @@ async function rodada() {
     // conta como parada comum com envio recente: não segura as outras no modo limite e é tentada de novo depois.
     if (!c.ocupada && x.recusadaEm && agora - x.recusadaEm < 30 * 60e3) { videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: false, classe: 'fim', ultimoEnvio: x.recusadaEm, envios: x.envios || 0 }); continue; }
     let classe = 'fim';
-    // A resposta ao nosso último envio veio do modelo de reserva: é limite, e aquele "continue" não foi uma tentativa de verdade.
-    // Só o limite de uso segura as outras; reserva por outro motivo (o corte de 2 h) segue pelo "continue" comum.
+    // A resposta ao nosso último envio veio do modelo de reserva: aquele "continue" não foi uma tentativa de verdade.
+    // Quem segura as outras no limite de uso é a janela anunciada pelo app (janelaDeLimite), não esta marca.
     const r0 = reservas.get(x.conv);
     const daReserva = Boolean(r0 && r0.em >= (x.ultimoEnvio || 0));
     const reserva = daReserva && r0.limite;
     if (daReserva && x.reservaVista !== r0.em) { x.reservaVista = r0.em; x.envios = Math.max(0, (x.envios || 0) - 1); log(`${v}: a resposta veio do modelo de reserva (${r0.limite ? 'conta do Claude no limite; espero o limite liberar' : 'o Claude foi cortado antes; sigo com o "continue"'})`); }
     if (!c.ocupada) {
       try { const r = await app('conversa_ler', { id: x.conv, ultimas: 1 }); classe = classificar((r.ultimas || [])[0] || null); } catch (e) { log(`${v}: não li a conversa (${e.message})`); }
-      if (reserva && classe === 'fim') classe = 'limite';
       if (JA && classe === 'limite') classe = 'fim';
     }
     videos.push({ v, conv: x.conv, pronto, travado: false, ocupada: Boolean(c.ocupada), classe, ultimoEnvio: x.ultimoEnvio || 0, envios: x.envios || 0, reserva });
@@ -294,7 +297,17 @@ async function rodada() {
   // Folga das duas máquinas: sem ela não se abre conversa nova (e, com a memória do app apertada, nem "continue").
   const [mApp, mMac] = await Promise.all([st.maquina ? medirApp(st.maquina) : undefined, medirMac()]);
   const freio = folga({ app: mApp, mac: mMac }, cfg);
-  const { acoes, limite } = decidir({ agora, cfg, legadoAtivo, videos, fila, limite: st.limite, freio });
+  // --ja: a pessoa diz que há conta livre; a janela anunciada deixa de valer.
+  if (JA && janela) st.janelaLiberada = janela.visto;
+  const { acoes, limite, janelaLiberada } = decidir({ agora, cfg, legadoAtivo, videos, fila, limite: st.limite, freio, janela, janelaLiberada: st.janelaLiberada || null });
+  const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const naJanela = Boolean(janela && agora < janela.ate && janelaLiberada !== janela.visto);
+  if (!SECO && !arg('--estado')) {
+    // A janela entra no diário quando abre e quando fecha (pela hora ou porque a sonda achou o Claude respondendo).
+    if (naJanela && st.janelaVista !== janela.visto) { st.janelaVista = janela.visto; log(`conta do Claude no limite até ${hm(janela.ate)}: não mando "continue" nem abro conversa nova; sondo de 10 em 10 min`); }
+    if (!naJanela && st.janelaVista && st.janelaFechada !== st.janelaVista) { st.janelaFechada = st.janelaVista; log(janela && janelaLiberada === janela.visto && agora < janela.ate ? 'o limite liberou antes da hora: retomo as conversas' : 'passou a hora do limite: retomo as conversas'); }
+    st.janelaLiberada = janelaLiberada;
+  }
   const conta = (f) => videos.filter(f).length;
   if (!SECO && !arg('--estado')) {
     gravarMedida({ hora: new Date(agora).toISOString(), vagas: cfg.vagas, trabalhando: conta((x) => x.ocupada), paradas: conta((x) => x.conv && !x.ocupada && !x.pronto && !x.travado), prontos: feitos.size, app_mb: mApp && mApp.mb, app_aperto_mb: mApp && mApp.apertoMb, app_pressao: mApp && mApp.pressao, app_processos: mApp && mApp.processos, mac_cpu_ocioso: mMac.cpuOcioso, mac_mem_livre: mMac.memLivre, mac_carga: mMac.carga, freio: freio ? freio.motivo : '' });
@@ -312,7 +325,7 @@ async function rodada() {
   }
 
   if (arg('--estado') || SECO) {
-    console.log(`conversa antiga: ${st.legado ? (legadoAtivo ? 'trabalhando' : 'encerrada') : 'não há'} · limite: ${limite ? 'sim' : 'não'} · pausado: ${st.pausado ? 'sim' : 'não'} · vagas: ${cfg.vagas}`);
+    console.log(`conversa antiga: ${st.legado ? (legadoAtivo ? 'trabalhando' : 'encerrada') : 'não há'} · limite: ${naJanela ? `sim, até ${hm(janela.ate)}` : limite ? 'sim' : 'não'} · pausado: ${st.pausado ? 'sim' : 'não'} · vagas: ${cfg.vagas}`);
     for (const x of videos) console.log(`  ${x.v}  ${x.pronto ? 'pronto' : x.travado ? 'travado' : !x.conv ? 'sem conversa' : x.ocupada ? 'trabalhando' : `parado (${x.classe})`}  ${x.conv || ''}`);
     console.log(`fila (${fila.length}): ${fila.slice(0, 12).join(' ')}${fila.length > 12 ? ' …' : ''}`);
     console.log(`medida: app ${mApp ? `${mApp.mb} de ${mApp.apertoMb} MB, espera por memória ${mApp.pressao}%, ${mApp.processos} processo(s)` : mApp === null ? 'não respondeu' : 'não medido (--maquina)'} · este computador ${mMac.cpuOcioso}% de processador ocioso, ${mMac.memLivre}% de memória livre · folga: ${freio ? `não (${freio.motivo})` : 'sim'}`);
@@ -370,7 +383,8 @@ async function rodada() {
             await app('ui_digitar', { seletor: '#input', texto: msgContinuar(a.v), enter: true });
           }
         }
-        x.ultimoEnvio = Date.now(); x.envios = (x.envios || 0) + 1; x.recusadaEm = null;
+        // A sonda do limite não conta como tentativa: quem responde a ela, quase sempre, é o modelo de reserva.
+        x.ultimoEnvio = Date.now(); if (!a.sonda) x.envios = (x.envios || 0) + 1; x.recusadaEm = null;
         await pausa(2500);
         const c = ((await app('conversas_listar')).conversas || []).find((k) => k.id === a.conv);
         const r = c && !c.ocupada ? await app('conversa_ler', { id: a.conv, ultimas: 1 }) : null;
