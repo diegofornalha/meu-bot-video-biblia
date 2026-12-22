@@ -3,6 +3,14 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.6.7
+
+- O "Andamento da série" mostra quanto falta ir para o YouTube: três números (postados, prontos para programar e o
+  total que falta programar) e, embaixo, a lista dos vídeos que já estão feitos e ainda não têm data. Vídeo removido do
+  canal volta a contar como "falta programar". Os que ainda estão em produção ou na fila entram só no total.
+- A mesma conta sai pelo terminal: `node video-biblia/serie.mjs faltam` (e no fim do `postados`). É dela que o chat da
+  agenda responde "quanto falta programar".
+
 ## 0.6.6
 
 - Cenário em 3D: os vídeos novos da série podem ter o mundo com volume, luz e sombra de verdade, com os personagens

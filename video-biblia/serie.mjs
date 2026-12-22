@@ -162,8 +162,11 @@ export function lerSerie(dir, deps = {}) {
   // (os removidos esperam data nova: entram antes dos vídeos novos, nos próximos horários livres)
   const yt = itens.filter(i => i.youtube), no = e => yt.filter(i => i.youtube.estado === e), prog = no('programado').sort((a, b) => a.youtube.quando.localeCompare(b.youtube.quando));
   const rem = no('removido').map(i => i.video), vivos = yt.filter(i => i.youtube.estado !== 'removido');
+  // o que ainda falta ir para o YouTube: os sem registro e os removidos; "aProgramar" são os já feitos (dá para programar hoje),
+  // o resto de "faltam" ainda está em produção ou na fila
+  const semData = itens.filter(i => !i.youtube || i.youtube.estado === 'removido'), aProgramar = semData.filter(i => i.estado === 'pronto' || i.estado === 'com-video').map(i => i.video);
   resumo.youtube = { total: no('publicado').length + prog.length, publicados: no('publicado').length, programados: prog.length, removidos: rem, proximo: prog.length ? { video: prog[0].video, quando: prog[0].youtube.quando } : null,
-    ate: vivos.length ? vivos.map(i => i.youtube.quando).sort().pop() : null, livres: horariosLivres(postados, Math.max(2, rem.length), agoraYt) };
+    ate: vivos.length ? vivos.map(i => i.youtube.quando).sort().pop() : null, livres: horariosLivres(postados, Math.max(2, rem.length), agoraYt), faltam: semData.length, aProgramar };
   resumo.ritmo = ritmo(hist.datas, resumo.andamento + resumo.fila, deps.agora || new Date());
   return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')) };
 }
@@ -193,6 +196,7 @@ export function urlDaCopia(repoUrl) {
 //   node video-biblia/serie.mjs postado vN desmarcar                                (apaga o registro, para engano)
 //   node video-biblia/serie.mjs etapa vN <planos|construindo|auditoria|render|conferencias|correcao|revisao|aprovado|limpar> ["nota"]
 //   node video-biblia/serie.mjs postados                                            (a lista, os removidos e os próximos horários livres)
+//   node video-biblia/serie.mjs faltam                                              (quantos faltam programar no YouTube e quais já estão prontos)
 const naLinha = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
 const MOTOR_AQUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (naLinha && process.argv[2] === 'postado') {
@@ -206,11 +210,22 @@ if (naLinha && process.argv[2] === 'etapa') {
   try { const [, , , v, etapa, nota] = process.argv, r = marcarEtapa(MOTOR_AQUI, v, etapa, nota); console.log(r ? `${v}: ${r.etapa} (${ETAPAS[r.etapa]}%)${r.nota ? ` · ${r.nota}` : ''}` : `${v}: etapa tirada`); }
   catch (e) { console.error(e.message); process.exit(2); }
 }
+/** A linha do que falta ir para o YouTube (a mesma conta do painel), ou null se a pasta da série não está nesta máquina. */
+export function linhaDoQueFalta(dir, deps = {}) {
+  const s = lerSerie(dir, deps); if (!s.ok) return null;
+  const y = s.resumo.youtube, resto = y.faltam - y.aProgramar.length;
+  return `faltam programar: ${y.faltam} de ${s.resumo.total} (no YouTube: ${y.total}) · prontos para programar (${y.aProgramar.length}): ${y.aProgramar.join(', ') || 'nenhum'} · ainda em produção ou na fila: ${resto}`;
+}
+if (naLinha && process.argv[2] === 'faltam') {
+  const l = linhaDoQueFalta(process.env.VIDEOS_DIR || path.dirname(MOTOR_AQUI)); if (l === null) { console.error('não achei a pasta da série nesta máquina'); process.exit(1); }
+  console.log(l);
+}
 if (naLinha && process.argv[2] === 'postados') {
   const ps = lerPostados(MOTOR_AQUI), rem = [...ps].filter(([, x]) => x.estado === 'removido').map(([v]) => v);
   for (const [v, x] of ps) console.log(`${v}\t${x.estado}\t${new Date(x.quando).toLocaleString('pt-BR')}${x.historico.length ? `\t(${x.historico.length} antes)` : ''}`);
   console.log(`removidos esperando data nova: ${rem.join(', ') || 'nenhum'}`);
   console.log(`próximos horários livres: ${horariosLivres(ps, Math.max(4, rem.length)).map(t => new Date(t).toLocaleString('pt-BR')).join(' · ')}`);
+  const falta = linhaDoQueFalta(process.env.VIDEOS_DIR || path.dirname(MOTOR_AQUI)); if (falta !== null) console.log(falta);
 }
 if (naLinha && process.argv[2] === 'exportar') {
   const r = exportar(process.argv[3]); if (!r.ok) { console.error(r.erro); process.exit(1); }

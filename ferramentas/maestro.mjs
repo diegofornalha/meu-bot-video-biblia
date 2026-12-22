@@ -24,6 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { CFG, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -347,6 +348,18 @@ async function rodada() {
     if (arg('--estado')) return;
   }
   if (SECO) return;
+
+  // O painel do Estúdio lê a cópia publicada. Quando o registro do YouTube (serie/postados.json) muda, publico o andamento
+  // nesta rodada, sem esperar o chat da agenda terminar a leva: a contagem do que falta programar fica em dia em poucos minutos.
+  try {
+    const assin = createHash('sha1').update(fs.readFileSync(path.join(M, 'serie', 'postados.json'))).digest('hex');
+    if (assin !== st.postadosAssin) {
+      try {
+        execFileSync('sh', [path.join(AQUI, 'andamento.sh')], { cwd: M, stdio: 'ignore', timeout: 120000 });
+        st.postadosAssin = assin; st.andamentoFalhou = false; log('o registro do YouTube mudou: andamento publicado');
+      } catch (_) { if (!st.andamentoFalhou) { st.andamentoFalhou = true; log('o registro do YouTube mudou, mas o andamento não saiu (arquivo em stage ou sem rede); tento na próxima rodada'); } }
+    }
+  } catch (_) { /* sem registro ainda */ }
 
   for (const a of acoes.filter((x) => x.tipo === 'travar')) {
     st.videos[a.v].travado = true; log(`${a.v}: travado (${a.motivo})`); notificar(`${a.v} parou de andar: ${a.motivo}. Olhe a conversa dele.`);

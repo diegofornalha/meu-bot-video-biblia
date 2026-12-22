@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo, marcarPostado, lerPostados, horariosLivres, dataPostagem, marcarEtapa, lerEtapas, etapaDosArquivos, ETAPAS } from '../video-biblia/serie.mjs';
+import { linhaDoQueFalta, lerSerie, prontosDoGit, andamentos, exportar, limpar, urlDaCopia, historicoDoGit, ritmo, marcarPostado, lerPostados, horariosLivres, dataPostagem, marcarEtapa, lerEtapas, etapaDosArquivos, ETAPAS } from '../video-biblia/serie.mjs';
 
 function serieFalsa() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'serie-')), a = path.join(d, 'audio', 'batepapo'), motor = path.join(d, 'motor');
@@ -28,7 +28,7 @@ test('lerSerie: estados, resumo, último pronto e buracos', () => {
   assert.equal(s.itens[2].historia, '012-davi'); assert.match(s.itens[2].handoff, /reprovado/);
   assert.deepEqual(s.resumo, { total: 5, prontos: 2, andamento: 1, comVideo: 2, fila: 0, ultimoPronto: 'v17', buracos: ['v16'],
     feitos: 4, porcento: 80, inicio: '2026-01-01T00:00:00.000Z', ritmo: { ultimos7: 1, porDia: 0.1, diasParaAcabar: 10 },
-    youtube: { total: 0, publicados: 0, programados: 0, removidos: [], proximo: null, ate: null, livres: horariosLivres(new Map(), 2, agora) } });
+    youtube: { total: 0, publicados: 0, programados: 0, removidos: [], proximo: null, ate: null, livres: horariosLivres(new Map(), 2, agora), faltam: 5, aProgramar: ['v14', 'v15', 'v17', 'v18'] } });
   fs.utimesSync(path.join(d, 'video', 'v14', 'x.mp4'), new Date('2025-12-01T00:00:00Z'), new Date('2025-12-01T00:00:00Z'));
   assert.equal(lerSerie(d, { prontos: new Map(), historico, agora }).resumo.inicio, '2025-12-01T00:00:00.000Z', 'o mp4 mais antigo vem antes do 1º commit');
   assert.equal(s.fila, '# fila');
@@ -94,6 +94,10 @@ test('postados: programar, publicar sozinho na data, remover e programar de novo
   marcarPostado(motor, 'v15', null, 'removido', agora);
   r = lerSerie(d, { prontos: new Map(), agora }).resumo.youtube;
   assert.deepEqual(r.removidos, ['v15']); assert.equal(r.total, 2);
+  // falta programar: os sem registro e o removido; prontos para programar são só os feitos (o v16 ainda está em produção)
+  assert.equal(r.faltam, 3); assert.deepEqual(r.aProgramar, ['v15', 'v18']);
+  assert.equal(linhaDoQueFalta(d, { prontos: new Map(), agora }), 'faltam programar: 3 de 5 (no YouTube: 2) · prontos para programar (2): v15, v18 · ainda em produção ou na fila: 1');
+  assert.equal(linhaDoQueFalta(path.join(d, 'nao-existe')), null);
   marcarPostado(motor, 'v15', '2026-01-10 19:00', 'programado', agora);
   const v15 = lerPostados(motor).get('v15');
   assert.equal(v15.estado, 'programado'); assert.deepEqual(v15.historico.map(h => h.estado), ['programado', 'removido']);

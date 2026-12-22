@@ -111,6 +111,11 @@ async function atualizarSerie(agora = false) {
     r.youtube ? el('p', {}, el('b', {}, `No YouTube: ${r.youtube.total} postados`), ` de ${r.feitos} feitos (${r.youtube.publicados} já publicados, ${r.youtube.programados} programados)`,
       r.youtube.proximo ? ` · o próximo a sair é o ${r.youtube.proximo.video}, em ${quando(r.youtube.proximo.quando)}` : '', r.youtube.ate ? ` · agenda até ${quando(r.youtube.ate)}` : '',
       r.youtube.publicados + r.youtube.programados + r.youtube.removidos.length === 0 ? el('span', { class: 'sutil' }, ' (o chat da agenda ainda não marcou nenhum)') : null) : null,
+    // o que falta ir para o YouTube (cópia antiga, sem a conta: não mostra)
+    r.youtube && r.youtube.faltam !== undefined ? el('div', { class: 'nums' }, num(r.youtube.total, 'postados no YouTube', 'pronto'), num(r.youtube.aProgramar.length, 'prontos para programar', 'andamento'), num(r.youtube.faltam, 'faltam programar ao todo', '')) : null,
+    r.youtube && r.youtube.faltam !== undefined ? el('p', {}, el('b', {}, r.youtube.faltam === 0 ? 'Não falta programar nenhum vídeo.' : `Faltam programar ${r.youtube.faltam} de ${r.total}`),
+      r.youtube.faltam === 0 ? '' : r.youtube.aProgramar.length ? ` · já prontos, é só programar (${r.youtube.aProgramar.length}): ${r.youtube.aProgramar.join(', ')}` : ' · nenhum pronto esperando',
+      r.youtube.faltam > r.youtube.aProgramar.length ? ` · ainda em produção ou na fila: ${r.youtube.faltam - r.youtube.aProgramar.length}` : '') : null,
     r.youtube?.removidos.length ? el('p', { class: 'erro' }, `Removidos do canal, esperando data nova: ${r.youtube.removidos.join(', ')}. Próximos horários livres: ${r.youtube.livres.slice(0, r.youtube.removidos.length).map(quando).join(' · ')}`) : null,
     el('p', {}, el('b', {}, `Último pronto: ${r.ultimoPronto || '—'}`), r.buracos.length ? ` · ainda faltam abaixo dele: ${r.buracos.join(', ')}` : ' · sem buracos abaixo dele'),
     grade,
