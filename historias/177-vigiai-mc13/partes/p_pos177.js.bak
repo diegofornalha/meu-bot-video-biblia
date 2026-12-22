@@ -1,0 +1,73 @@
+// ═════════ [177] lugares, adereços e efeitos novos (depois dos de 113/164/171) ═════════
+// ——— a HORA vista pelo vão da porta da casa (a casa de 171, x = −2500): o pano de fora (NOITE_Q de 171) troca de pintura NA palavra — a MEIA-NOITE (o azul de 171,
+//     com as estrelinhas), a MADRUGADA do GALO (céu violeta com a barra rosada embaixo e o GALO em silhueta, cantando em cima de um mourão da cerca) e a MANHÃ
+//     (azul-claro com a barra creme e o morro verde). A troca é um cruzamento curto (0,3 s) entre duas pinturas da MESMA família de cor (nada cinza: regras 23/54);
+//     cada quadro só depende de t (regra 198). Nada de sol nem disco no céu (regra 28) ———
+// [177 r2] as pinturas da HORA na PROPORÇÃO do pano (3,4 × 4,2 m): 680 × 840 px = 2 px por cm (na r1 a pintura 256 × 512 esticava 1,62× na largura e o galo saía achatado).
+//   Desenho em CENTÍMETROS do pano: (cx, cy) = (0, 0) no canto de cima à esquerda; no pano, x local = cx/100 − 1,7 e y local = 2,1 − cy/100 (o pano fica em y = 1,6 m)
+const HORA_W = 680, HORA_H = 840;
+const morro177 = (g, cor) => { g.fillStyle = cor; g.beginPath(); g.moveTo(0, 353); g.quadraticCurveTo(120, 295, 226, 336); g.quadraticCurveTo(292, 361, 340, 328); g.lineTo(340, 420); g.lineTo(0, 420); g.fill(); };
+const estrela177 = (g, x, y, r) => { g.beginPath(); g.moveTo(x, y - r * 2); g.quadraticCurveTo(x + 1, y - 1, x + r * 2, y); g.quadraticCurveTo(x + 1, y + 1, x, y + r * 2); g.quadraticCurveTo(x - 1, y + 1, x - r * 2, y); g.quadraticCurveTo(x - 1, y - 1, x, y - r * 2); g.fill(); };
+const pintura177 = (stops, f) => { const c = canvas(HORA_W, HORA_H), g = c.getContext('2d'); g.scale(2, 2); const gr = g.createLinearGradient(0, 0, 0, 420); for (const [k, cor] of stops) gr.addColorStop(k, cor); g.fillStyle = gr; g.fillRect(0, 0, 340, 420); f(g); return tex(c); };
+const HORA_TX = {};
+// o GALO em silhueta (de perfil, virado para a direita, o bico ABERTO para cima: cantando), em pé num mourão de madeira; crista e barbela vermelhas;
+//   (gx, gy) = os pés em cm do pano, s = escala (o desenho tem 71 × 65 unidades: com s = 1,15 o galo tem ~75 cm de altura e ~82 cm de largura, sem esticar)
+const GALO_P = { x: 160, y: 277, s: 1.15 };
+const GALO_ASP = 71 / 65;   // largura / altura da caixa do desenho (K17c: o galo na tela fica nessa proporção, ±5%)
+function desenhaGalo(g, gx, gy, s) { g.save(); g.translate(gx, gy); g.scale(s, s); const esc = '#241a36';
+  g.fillStyle = '#4a3428'; g.fillRect(-9, 0, 18, 200); g.fillStyle = '#5a4030'; g.fillRect(-9, 0, 18, 4);   // o mourão
+  g.strokeStyle = esc; g.lineWidth = 3; g.lineCap = 'round'; for (const dx of [-5, 5]) { g.beginPath(); g.moveTo(dx, -16); g.lineTo(dx + 1, 0); g.stroke(); }   // as pernas
+  g.fillStyle = esc;
+  for (const [a, b, c] of [[-14, -40, -34], [-18, -48, -26], [-22, -44, -16]]) { g.beginPath(); g.moveTo(-10, -24); g.quadraticCurveTo(a - 16, b, c - 6, b + 2); g.quadraticCurveTo(a - 4, b + 12, -6, -18); g.closePath(); g.fill(); }   // a cauda: penas curvas em leque
+  g.beginPath(); g.ellipse(0, -24, 15, 11, -0.15, 0, 7); g.fill();                                     // o corpo
+  g.beginPath(); g.moveTo(6, -32); g.quadraticCurveTo(10, -44, 14, -52); g.lineTo(22, -48); g.quadraticCurveTo(16, -38, 14, -24); g.closePath(); g.fill();   // o pescoço erguido
+  g.beginPath(); g.arc(18, -53, 6, 0, 7); g.fill();                                                    // a cabeça
+  g.beginPath(); g.moveTo(22, -55); g.lineTo(31, -63); g.lineTo(24, -52); g.closePath(); g.fill();     // o bico de cima (aberto)
+  g.beginPath(); g.moveTo(23, -51); g.lineTo(31, -52); g.lineTo(22, -49); g.closePath(); g.fill();     // o bico de baixo
+  g.fillStyle = '#d83a2a'; for (const [x, y, r] of [[13, -59, 3], [17, -61, 3.4], [21, -60, 3]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }   // a crista
+  g.beginPath(); g.ellipse(22, -46, 2.2, 3.4, 0, 0, 7); g.fill();                                     // a barbela
+  g.restore(); }
+// a MEIA-NOITE (o azul de 171, com as estrelinhas de 4 pontas e o morro escuro)
+HORA_TX.meia = pintura177([[0, '#1c2c6c'], [0.62, '#3a58a8'], [1, '#4a6ab8']], g => { morro177(g, '#24304a'); g.fillStyle = '#fffbe8'; for (const [x, y, r] of [[80, 100, 4], [240, 140, 3.5], [160, 222, 3]]) estrela177(g, x, y, r); });
+// a MADRUGADA DO GALO (violeta, a barra rosada embaixo, a estrela da manhã pequena, o morro escuro e o GALO no mourão)
+HORA_TX.galo = pintura177([[0, '#2a2c72'], [0.5, '#6a4ea6'], [0.78, '#d88aa8'], [1, '#f0b0a0']], g => { g.fillStyle = '#fff6e0'; estrela177(g, 290, 60, 3); morro177(g, '#2a2238'); desenhaGalo(g, GALO_P.x, GALO_P.y, GALO_P.s); });
+// a MANHÃ (azul-claro, a barra creme, nuvenzinhas, o morro VERDE; o mourão continua lá, o galo já desceu)
+HORA_TX.manha = pintura177([[0, '#4a8ad8'], [0.55, '#a8d4f0'], [0.8, '#f2e4bc'], [1, '#f6e8c4']], g => { g.fillStyle = 'rgba(255,255,255,0.85)'; for (const [x, y, a, b] of [[80, 125, 44, 13], [114, 117, 32, 15], [252, 182, 40, 12]]) { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); }
+  morro177(g, '#6a9a4a'); g.fillStyle = '#5a4030'; g.fillRect(GALO_P.x - 9 * GALO_P.s, GALO_P.y, 18 * GALO_P.s, 200); });
+NOITE_Q.material.map = HORA_TX.meia;
+// a camada de cima do cruzamento: um pano igual, 1 cm à frente do de 171, com a pintura seguinte e a opacidade k
+const HORA_Q2 = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.2), new THREE.MeshBasicMaterial({ map: HORA_TX.galo, fog: false, transparent: true, opacity: 0, depthWrite: false }));
+HORA_Q2.position.set(PQ171.x, 1.6, PQ171.z - 1.39); CASA171.add(HORA_Q2);
+const HORAS177 = ['tarde', 'meia', 'galo', 'manha'];
+let _hora177 = null;   // AUDIT K17: { pesos: { meia, galo, manha, tarde } } — o quanto de cada hora está à vista neste quadro
+// fase contínua: 1 = meia-noite, 2 = galo, 3 = manhã (frações = o cruzamento entre as duas)
+function portaHora(fase) { fase = Math.max(1, Math.min(3, fase)); const i = Math.min(2, Math.floor(fase)), k = fase - i, A = HORAS177[i], Bh = HORAS177[i + 1];
+  NOITE_Q.material.map = HORA_TX[A]; HORA_Q2.material.map = HORA_TX[Bh]; HORA_Q2.material.opacity = k; HORA_Q2.visible = k > 0.001;
+  _hora177 = { pesos: { [A]: 1 - k, [Bh]: k } }; }
+// a hora em cada instante do plano 12 (troca ANTES da palavra: a pintura já está inteira no começo de "galo" e de "manhã")
+const faseHora = t => 1 + ease(t, 31.95, 32.25) + ease(t, 32.85, 33.15);
+// ——— os lugares das pessoas [177] ———
+// [177 r2] O PESSOAL: os três discípulos ficam no MESMO lugar do mundo no 01, no 05 e no 18 (na r1 o d5 surgia no 05 e sumia no 18)
+const PESSOAL = { d1: [RX + 0.2, -0.2], d4: [RX + 1.05, -0.05], d5: [RX + 1.9, -0.3] };
+const JQ = [RX - 0.65, 0.0];                                              // Jesus (01, 18 e os closes 03, 07, 14, 17): na frente, à esquerda do pessoal
+const CAMP177 = { al: [RX + 0.625, 1.15, -0.15], y0: -1, y1: 0, d0: 7.6, d1: 7.45, dy: -0.75 };   // a câmera do 01 e do 18 (aberta: os quatro inteiros, cabeças separadas)
+const JES01 = { jesus: JQ, ...PESSOAL };   // 01: Jesus fala com o pessoal (eles à direita dele)
+const PASSA02 = { k: 'isaias', x0: RX - 0.7, x1: RX + 0.7, z: 0.5 };   // 02: quem passa na rua (da ESQUERDA para a DIREITA, 1,03 m/s), o ANDA02 de 171
+const DISC04 = PESSOAL.d4;                                                // 04: o discípulo que OLHA e vigia (d4, o do meio no 01)
+const ORA05 = PESSOAL;   // 05: os três ORAM (os lugares do 01)
+const HOMEM06 = [RX + 0.1, 0.2];                                          // 06: "ok, mas quando?" (o HOMEM04 de 171)
+const SAI08 = { k: 'merc', x0: RX - 1.6, x1: RX + 0.35, z: 0.2 };   // 08: o DONO sai (da ESQUERDA para a DIREITA, 1,95 m em 2,3 s)
+const CASA09 = { merc: [CAX + 0.45, -0.7], servo: [CAX + 1.32, -0.4], d3: [CAX + 2.2, -0.7] };   // 09: o dono e dois servos na sala
+const CASA10 = { am1: [CAX + 0.2, -1.6], merc: [CAX + 1.1, -1.25] };   // 10: o porteiro junto da porta (à esquerda) e o dono
+const VOLTA11 = { k: 'merc', x0: RX + 0.35, x1: RX - 1.6, z: 0.2 };   // 11: o dono VOLTA (da DIREITA para a ESQUERDA) na tarde
+const PORT12 = [CAX + 0.2, -1.6];                                       // 12/13/19: o porteiro de pé junto da porta aberta
+const CATRE15 = V3(CAX + 0.7, 0, 0.0);                                    // 15: o catre de quem dorme
+const CHEGA15 = { k: 'merc', x: PQ171.x, z0: PQ171.z - 0.1, z1: PQ171.z + 0.6 };   // 15: o dono CHEGA: entra pelo vão da porta (do escuro de fora para a sala)
+const ACHA16 = [CAX + 2.0, 0.55];                                         // 16: o dono parado junto do pé do catre, olhando quem dorme
+const JES17 = JES01;   // 17: "pra vocês"
+const TODOS18 = { a1: [RX - 0.89, -0.1], am2: [RX - 0.07, -0.2], a3: [RX + 0.71, -0.1], jesus: [RX + 1.47, 0.2] };   // 19: Jesus à DIREITA, virado para os três da rua (a câmera do outro lado da do 18)   // 18: "todo mundo"
+Object.assign(SEED, { isaias: 31, merc: 73, am1: 19, servo: 41, d3: 43 });
+// [177] a casa à noite um pouco MAIS CLARA que a de 171 (hi 1,35 → 1,85; ki 0,8 → 1,1; o quarto de Paulo à noite, aprovado em 164/171, usa 2,3 / 1,5): os closes de Jesus de manto claro na rua dão brilho ~141–146 e a casa de 171
+//   (~99–107) passava de 30 no corte (regra 15). A lamparina continua a luz quente da sala; a noite se vê pelo vão da porta. Clarear, nunca escurecer a rua.
+Object.assign(AMB, { casa177: { ...AMB.casa171, hi: 1.85, ki: 1.1 } });
+let _ora177 = null, _chega177 = null, _galo177 = false;
