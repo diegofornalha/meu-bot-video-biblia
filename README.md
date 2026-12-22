@@ -30,14 +30,19 @@ links para dentro dela, para quem usa pelo terminal.
 - `ferramentas/olhar.mjs` — corta o vídeo nas imagens que se olha (folhas e uma tira por plano; com `--antes`, só o
   que mudou). `ferramentas/veredito.mjs` — o veredito de cada rodada, que o `pronto.sh commit` exige para o mp4 exato
   da pasta. `ferramentas/medida.mjs` — horas e rodadas por vídeo e vídeos por dia, ao lado da linha de base.
-- `historias/` — o acervo das 84 histórias no formato antigo (um `main.js` por história), como referência.
+- `historias/` — o acervo das histórias da série, uma pasta por história (as primeiras no formato antigo, um `main.js`
+  por história; as mais novas num `cena.js` sobre a `lib/`), como referência.
+- `serie/` — o andamento da série: a cópia que o Estúdio mostra (`andamento.json`), o que foi para o YouTube
+  (`postados.json`), a rodada atual (`rodada.json`) e o retrato das rodadas fechadas (`rodadas/NN.json`).
+- `ferramentas/` — os outros scripts da série: `fila.sh`, `pronto.sh` (fecha um vídeo aprovado), `andamento.sh` (publica
+  a cópia), `rodada.sh` (começa uma rodada nova da série) e o `maestro.mjs` (toca a fila pelas conversas do app).
 - `vendor/` — three.js (licença MIT em `vendor/THREE-LICENSE`).
 
 ## Rodar pelo terminal
 
 ### 1. Clonar
 ```sh
-git clone https://github.com/diegofornalha/cartoon-biblia-motor meu-bot-video-biblia
+git clone https://github.com/diegofornalha/meu-bot-video-biblia
 cd meu-bot-video-biblia
 npm test          # testes de unidade: só precisam do Node 20+
 ```
@@ -93,6 +98,41 @@ qualquer etapa. Os dados ficam em `MODULO_DADOS`, ou `$MEU_BOT_VIDEO_DADOS/bibli
 batem). Num fork, troque os dois para instalar a sua versão ao lado da original. Nenhum caminho do código depende do dono do repositório ou
 da máquina: as pastas vêm de variáveis de ambiente (`LEMO_DIR`, `MEU_BOT_VIDEO_DADOS`, `RENDER_TRAVA`,
 `RENDER_WORKERS`) com padrões que funcionam sem elas.
+
+## A série e as rodadas
+A série é feita em **rodadas**: um lote de narrações que vira um lote de vídeos. O Estúdio mostra o andamento da rodada
+atual (prontos, em andamento, na fila e o que já tem data no YouTube); as rodadas fechadas ficam embaixo, em "Rodadas
+anteriores", com a agenda do YouTube delas, que continua saindo.
+
+A pasta da série (a opção `SERIE_DIR`, padrão `~/Desktop/vídeos`) tem `audio/batepapo/NNN_<nome>.mp3` (com o
+`NNN_<nome>_timestamps.json` ao lado), `video/vN/` com o MP4 de cada vídeo e este repositório em `motor/`. O áudio N vira o
+vídeo v(N+4). Um vídeo está pronto quando o motor tem um commit que começa com `vN:`.
+
+**Começar uma rodada nova.** Quando a rodada está completa (todos os vídeos feitos e com data no YouTube), o Estúdio
+mostra o botão **Começar nova rodada**. Pelo terminal, de dentro do motor da série:
+```sh
+sh ferramentas/rodada.sh          # a rodada atual, o que falta para fechar e qual é a próxima narração
+sh ferramentas/rodada.sh nova     # fecha a rodada, zera o painel e publica (--forcar fecha mesmo incompleta)
+```
+Fechar guarda o retrato da rodada em `serie/rodadas/NN.json`, grava `serie/rodada.json`, esvazia `serie/etapas.json` e
+troca o `ESTADO-FILA.md` da pasta da série por um novo (o antigo vira `ESTADO-FILA-rodada-NN.md`). **Nada é apagado**:
+áudios, vídeos, histórias e o registro do YouTube ficam onde estão. **A numeração não volta ao 1**: a rodada nova começa
+no áudio seguinte ao último (o painel diz qual), porque `vN` é único para sempre nos commits, nas pastas de história e
+no registro do YouTube, e os horários já programados continuam ocupados para a agenda da rodada nova.
+
+Numa máquina que só vê a cópia publicada (o Estúdio instalado pelo app, sem a pasta da série), o botão põe o pedido na
+caixa do chat do app; quem fecha a rodada é o computador da série.
+
+**As histórias da rodada nova**, em ordem:
+1. Ponha as narrações em `audio/batepapo/`, com o número seguinte ao último (`sh ferramentas/rodada.sh` mostra) e o JSON
+   de tempos de cada uma. Elas aparecem no painel como "na fila".
+2. Faça os vídeos pela skill `gerar-videos-biblia` do Claude Code, ou à mão como em "Uma história nova" acima. Cada
+   história nova vai em `historias/<número>-<nome>/`, com o `cena.js` sobre a `lib/` (guia: `video-biblia/CENARIO-3D.md`).
+   O guia em vigor da produção em série, com as regras e as rodadas de revisão, é `ferramentas/guia/brief_comum.md`.
+3. Vídeo aprovado: o revisor registra o veredito (`ferramentas/veredito.mjs`); aí
+   `sh ferramentas/pronto.sh checar vN <pasta-da-história> <rascunho>`, olhe a folha, e
+   `sh ferramentas/pronto.sh commit vN "<título>"`. O commit `vN:` é o que o painel conta como pronto.
+4. Programou no YouTube: `sh ferramentas/pronto.sh postado vN "AAAA-MM-DD HH:MM"`.
 
 ## Fluxo de cada vídeo
 1. Construtor: JSON de tempos → planos presos à palavra → `cena.js` sobre a `lib/` → auditoria zero erros (cada regra

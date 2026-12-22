@@ -8,7 +8,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { criarEstudio, Cortado } from './estudio/estudio.mjs';
 import { argsDoAgente } from './estudio/prompts.mjs';
-import { lerSerie, urlDaCopia } from './serie.mjs';
+import { lerSerie, novaRodada, urlDaCopia } from './serie.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), UI = path.join(AQUI, 'ui');
 const PORTA = Number(process.env.PORTA || 8883);
@@ -137,6 +137,23 @@ async function serie(agora = false) {
   return serieCache.valor;
 }
 
+// A rodada nova (o botão "Começar nova rodada"): só na máquina que tem a pasta da série. Fecha a rodada no disco e publica
+// a cópia pelo ferramentas/andamento.sh do motor da série, se ele existe. Numa máquina que só vê a cópia, a página manda
+// o pedido para a caixa do chat do app (/__meu-bot/acao), e quem fecha é o computador da série.
+function rodadaNova(fecha) {
+  const dir = String(opcao('SERIE_DIR', '~/Desktop/vídeos'));
+  if (!lerSerie(dir).ok) throw Object.assign(new Error('Esta máquina só vê a cópia do andamento. A rodada nova começa no computador da série: sh ferramentas/rodada.sh nova'), { status: 409 });
+  if (!Number.isInteger(fecha)) throw Object.assign(new Error('diga qual rodada fechar (fecha: o número da rodada atual)'), { status: 400 });
+  const r = novaRodada(dir, { fecha }), sh = path.join(casa(dir), 'motor', 'ferramentas', 'andamento.sh');
+  let publicado = false, aviso = 'a cópia publicada não foi atualizada (o motor desta pasta não tem o ferramentas/andamento.sh)';
+  if (fs.existsSync(sh)) {
+    const p = spawnSync('sh', [sh], { encoding: 'utf8', timeout: 90000, env: { ...process.env, PATH, VIDEOS_DIR: casa(dir), ANDAMENTO_MSG: `rodada ${r.rodada.numero} da série: começa (a ${r.fechada.numero} fechou com ${r.fechada.total} vídeos)` } });
+    publicado = p.status === 0; aviso = publicado ? '' : `a rodada começou neste computador, mas a cópia não foi publicada: ${String(p.stdout || p.stderr || p.error?.message || '').trim().split('\n').pop().slice(0, 200)}`;
+  }
+  log(`rodada ${r.fechada.numero} fechada (${r.fechada.total} vídeos); rodada ${r.rodada.numero} começou${publicado ? ' e a cópia foi publicada' : ''}`);
+  return { ok: true, ...r, publicado, aviso };
+}
+
 // ——— HTTP ———
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
@@ -183,6 +200,9 @@ export const servidor = http.createServer(async (req, res) => {
     if (rota === '/api/saude') return json(res, 200, { ok: true, versao: VERSAO });
     if (rota === '/api/estado') return json(res, 200, estado());
     if (rota === '/api/serie') return json(res, 200, await serie(u.searchParams.get('agora') === '1'));
+    if (rota === '/api/rodada/nova' && req.method === 'POST') { const b = await corpo(req); try { const r = rodadaNova(b?.fecha); serieCache = { em: 0, chave: null, valor: null }; return json(res, 201, r); } catch (e) { return erroHttp(res, e); } }
+    // dentro do app, quem atende este endereço é o próprio app (põe o texto na caixa do chat); aqui só chega fora dele
+    if (rota === '/__meu-bot/acao') return json(res, 404, { erro: 'Esta ação só funciona dentro do app meu-bot. Pelo terminal, no motor da série: sh ferramentas/rodada.sh nova' });
     if (rota === '/api/projeto/novo' && req.method === 'POST') { if (!videoNovo()) return json(res, 403, { erro: 'O "Vídeo novo" foi retirado da página: a série é feita pela skill gerar-videos-biblia.' }); const b = await corpo(req); try { return json(res, 201, E.acoes.novo(b || {})); } catch (e) { return erroHttp(res, e); } }
     const m = /^\/api\/projeto\/([\w-]+)(?:\/(audio|tempos|comecar|planos|outros-planos|aprovar|ajustar|continuar|refazer|parar))?$/.exec(rota);
     if (m && idOk(m[1])) {

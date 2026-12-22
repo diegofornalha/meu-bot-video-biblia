@@ -1,7 +1,9 @@
-// O andamento da série de vídeos, lido só do disco (nada é escrito). A pasta da série (opção SERIE_DIR, padrão
+// O andamento da série de vídeos, lido só do disco (ler a série não escreve nada). A pasta da série (opção SERIE_DIR, padrão
 // ~/Desktop/vídeos) tem audio/batepapo/NNN_slug.mp3, video/vN/*.mp4 e o motor (repositório git). O áudio NNN vira o
 // vídeo v(NNN+4). Um vídeo está "pronto" quando o motor tem um commit cuja mensagem começa com "vN:". Está "em andamento"
 // quando alguma história do motor tem um ESTADO-HANDOFF.md que cita o vN. O ESTADO-FILA.md da série vem junto, como texto.
+// A série é feita em RODADAS (um lote de narrações): o andamento mostra só a rodada atual (serie/rodada.json no motor) e as
+// fechadas ficam em serie/rodadas/NN.json. Só "rodada nova" escreve (veja novaRodada).
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -117,8 +119,40 @@ export function etapaDosArquivos({ handoff = '', temMain = false, mainMs = 0, mp
   return 'planos';
 }
 
+// ——— as rodadas da série: serie/rodada.json (a atual) e serie/rodadas/NN.json (o retrato de cada rodada fechada) ———
+//   rodada.json: { "numero": 2, "inicio": ISO, "deAudio": 187 }   (sem o arquivo: rodada 1, desde o áudio 0)
+// Fechar a rodada guarda o retrato dela e o andamento volta ao zero. A numeração NÃO volta: a rodada nova começa no áudio
+// seguinte ao último, porque "vN" é único para sempre (commits "vN:", pastas de história, registro do YouTube, maestro).
+const arqRodada = motor => path.join(motor, 'serie', 'rodada.json');
+const pastaRodadas = motor => path.join(motor, 'serie', 'rodadas');
+const dois = n => String(n).padStart(2, '0');
+export function lerRodada(motor) {
+  try {
+    const j = JSON.parse(fs.readFileSync(arqRodada(motor), 'utf8'));
+    if (Number.isInteger(j.numero) && j.numero >= 1 && Number.isInteger(j.deAudio) && j.deAudio >= 0) return { numero: j.numero, inicio: Number.isNaN(Date.parse(j.inicio)) ? null : new Date(j.inicio).toISOString(), deAudio: j.deAudio };
+  } catch {}
+  return { numero: 1, inicio: null, deAudio: 0 };
+}
+/** Os retratos das rodadas fechadas, da mais antiga para a mais nova (arquivo estragado fica de fora). */
+export function lerRodadasFechadas(motor) {
+  const fora = [];
+  for (const f of lista(pastaRodadas(motor)).filter(f => /^\d+\.json$/.test(f))) {
+    try { const j = JSON.parse(fs.readFileSync(path.join(pastaRodadas(motor), f), 'utf8')); if (Number.isInteger(j.numero) && Array.isArray(j.itens)) fora.push(j); } catch {}
+  }
+  return fora.sort((a, b) => a.numero - b.numero);
+}
+/** O estado de um vídeo no YouTube agora: o programado cuja hora já passou conta como publicado. */
+const noYoutube = (p, agora) => p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agora ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
+/** Uma rodada fechada para o painel: o retrato guardado, com o YouTube de agora (a agenda dela continua saindo). */
+function rodadaFechada(j, postados, agora) {
+  const itens = j.itens.filter(i => i && /^v\d+$/.test(i.video)).map(i => { const y = noYoutube(postados.get(i.video), agora); return { audio: i.audio, video: i.video, slug: String(i.slug ?? ''), titulo: i.titulo ?? null, estado: i.estado, youtube: y ? { quando: y.quando, estado: y.estado } : null }; });
+  const no = e => itens.filter(i => i.youtube?.estado === e), prog = no('programado').sort((a, b) => a.youtube.quando.localeCompare(b.youtube.quando)), vivos = itens.filter(i => i.youtube && i.youtube.estado !== 'removido');
+  return { numero: j.numero, inicio: j.inicio ?? null, fim: j.fim ?? null, total: itens.length, feitos: itens.filter(i => i.estado === 'pronto' || i.estado === 'com-video').length, itens,
+    youtube: { publicados: no('publicado').length, programados: prog.length, removidos: no('removido').map(i => i.video), proximo: prog.length ? { video: prog[0].video, quando: prog[0].youtube.quando } : null, ate: vivos.length ? vivos.map(i => i.youtube.quando).sort().pop() : null } };
+}
+
 /**
- * Lê a série. Devolve { ok, dir, itens, resumo, fila } — ou { ok: false, dir, erro } se a pasta não existe.
+ * Lê a série (a rodada atual). Devolve { ok, dir, itens, resumo, fila, rodada, anteriores } — ou { ok: false, dir, erro } se a pasta não existe.
  * @param {string} dir a pasta da série
  * @param {{ prontos?: Map, andam?: Map }} [deps] para os testes
  */
@@ -128,17 +162,19 @@ export function lerSerie(dir, deps = {}) {
   const etapas = deps.etapas || lerEtapas(motor);
   const postados = deps.postados || lerPostados(motor), agoraYt = deps.agora || new Date();
   const prontos = deps.prontos || prontosDoGit(motor), andam = deps.andam || andamentos(motor), hist = deps.historico || historicoDoGit(motor);
-  const itens = []; let maisVelho = null;
+  const rodada = deps.rodada || lerRodada(motor);
+  const itens = []; let maisVelho = null, maiorAudio = rodada.deAudio - 1;
   for (const f of lista(audios).sort()) {
     const x = /^(\d{1,4})_(.+)\.mp3$/.exec(f); if (!x) continue;
     const n = Number(x[1]), v = `v${n + 4}`;
+    maiorAudio = Math.max(maiorAudio, n); if (n < rodada.deAudio) continue;   // de uma rodada anterior
     const mp4s = lista(path.join(D, 'video', v)).filter(a => a.endsWith('.mp4')), mp4 = mp4s.length > 0;
     for (const a of mp4s) { try { const t = fs.statSync(path.join(D, 'video', v, a)).mtimeMs; if (maisVelho === null || t < maisVelho) maisVelho = t; } catch {} }
     const a = andam.get(v), titulo = prontos.get(v);
     // Postado é feito: depois de ir para o YouTube a pasta do mp4 pode ser movida ou apagada sem o vídeo voltar para a fila.
     const p = postados.get(v);
     const estado = titulo !== undefined ? 'pronto' : a ? 'andamento' : mp4 || p ? 'com-video' : 'fila';
-    const youtube = p ? { quando: p.quando, estado: p.estado === 'programado' && new Date(p.quando) <= agoraYt ? 'publicado' : p.estado, vezes: p.historico.filter(h => h.estado !== 'removido').length + 1, historico: p.historico } : null;
+    const youtube = noYoutube(p, agoraYt);
     let producao = null;
     if (titulo === undefined && (a || etapas.has(v))) {
       const e = etapas.get(v), mt = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
@@ -157,7 +193,7 @@ export function lerSerie(dir, deps = {}) {
   // feitos = prontos + feitos antes do registro; o início é o mais antigo entre o 1º commit do motor e o 1º mp4 da série
   resumo.feitos = resumo.prontos + resumo.comVideo; resumo.porcento = resumo.total ? Math.round((resumo.feitos / resumo.total) * 1000) / 10 : 0;
   const ini = [hist.inicio ? Date.parse(hist.inicio) : null, maisVelho].filter(x => x !== null && !Number.isNaN(x));
-  resumo.inicio = ini.length ? new Date(Math.min(...ini)).toISOString() : null;
+  resumo.inicio = rodada.inicio || (ini.length ? new Date(Math.min(...ini)).toISOString() : null);   // da 2ª rodada em diante, a hora em que ela começou
   // o YouTube: quantos já saíram, quantos esperam a data, o próximo a sair e o último dia já marcado
   // (os removidos esperam data nova: entram antes dos vídeos novos, nos próximos horários livres)
   const yt = itens.filter(i => i.youtube), no = e => yt.filter(i => i.youtube.estado === e), prog = no('programado').sort((a, b) => a.youtube.quando.localeCompare(b.youtube.quando));
@@ -167,8 +203,62 @@ export function lerSerie(dir, deps = {}) {
   const semData = itens.filter(i => !i.youtube || i.youtube.estado === 'removido'), aProgramar = semData.filter(i => i.estado === 'pronto' || i.estado === 'com-video').map(i => i.video);
   resumo.youtube = { total: no('publicado').length + prog.length, publicados: no('publicado').length, programados: prog.length, removidos: rem, proximo: prog.length ? { video: prog[0].video, quando: prog[0].youtube.quando } : null,
     ate: vivos.length ? vivos.map(i => i.youtube.quando).sort().pop() : null, livres: horariosLivres(postados, Math.max(2, rem.length), agoraYt), faltam: semData.length, aProgramar };
-  resumo.ritmo = ritmo(hist.datas, resumo.andamento + resumo.fila, deps.agora || new Date());
-  return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')) };
+  const daRodada = new Set(itens.map(i => i.video));   // o ritmo é o desta rodada: os prontos das anteriores não entram
+  resumo.ritmo = ritmo(new Map([...hist.datas].filter(([v]) => daRodada.has(v))), resumo.andamento + resumo.fila, deps.agora || new Date());
+  // o que falta para a rodada poder fechar (vazio = completa: tudo feito e com data no YouTube)
+  const pendencias = resumo.total === 0 ? ['ainda não tem narrações'] : [resumo.andamento ? `${resumo.andamento} em andamento` : '', resumo.fila ? `${resumo.fila} na fila` : '', resumo.youtube.faltam ? `${resumo.youtube.faltam} sem data no YouTube` : ''].filter(Boolean);
+  return { ok: true, dir: D, itens, resumo, fila: ler(path.join(D, 'ESTADO-FILA.md')),
+    rodada: { numero: rodada.numero, inicio: resumo.inicio, deAudio: rodada.deAudio, proximoAudio: maiorAudio + 1, pendencias },
+    anteriores: (deps.fechadas || lerRodadasFechadas(motor)).map(j => rodadaFechada(j, postados, agoraYt)) };
+}
+
+/**
+ * Fecha a rodada atual e começa a seguinte, do zero. Guarda o retrato em serie/rodadas/NN.json, grava serie/rodada.json
+ * (a rodada nova começa no áudio seguinte ao último da pasta), esvazia serie/etapas.json e troca o ESTADO-FILA.md da série
+ * por um novo (o antigo vira ESTADO-FILA-rodada-NN.md). Não apaga áudio, vídeo, história nem o registro do YouTube.
+ * Recusa rodada sem narrações e, sem `forcar`, rodada com pendências. `fecha` (o número que a página viu) evita fechar duas com dois cliques.
+ */
+export function novaRodada(dir, { forcar = false, fecha = null, ...deps } = {}) {
+  const agora = deps.agora || new Date(), s = lerSerie(dir, { ...deps, agora }); if (!s.ok) throw new Error(s.erro);
+  const motor = path.join(s.dir, 'motor'), r = s.rodada, arq = path.join(pastaRodadas(motor), `${dois(r.numero)}.json`);
+  if (fecha !== null && Number(fecha) !== r.numero) throw new Error(`a rodada atual é a ${r.numero}, não a ${fecha}: atualize a página`);
+  if (s.resumo.total === 0) throw new Error(`a rodada ${r.numero} ainda não tem narrações: não há o que fechar`);
+  if (r.pendencias.length && !forcar) throw new Error(`a rodada ${r.numero} ainda não acabou (${r.pendencias.join('; ')})`);
+  if (fs.existsSync(arq)) throw new Error(`já existe o retrato da rodada ${r.numero} (serie/rodadas/${dois(r.numero)}.json): confira antes de fechar de novo`);
+  const primeiro = s.itens[0], ultimo = s.itens[s.itens.length - 1], { total, prontos, andamento, comVideo, fila, feitos } = s.resumo;
+  const fechada = { numero: r.numero, inicio: s.resumo.inicio, fim: agora.toISOString(), deAudio: primeiro.audio, ateAudio: ultimo.audio, resumo: { total, prontos, comVideo, andamento, fila, feitos },
+    itens: s.itens.map(i => ({ audio: i.audio, video: i.video, slug: i.slug, titulo: i.titulo === null ? null : limpar(i.titulo), estado: i.estado })) };
+  const nova = { numero: r.numero + 1, inicio: agora.toISOString(), deAudio: r.proximoAudio };
+  fs.mkdirSync(pastaRodadas(motor), { recursive: true });
+  fs.writeFileSync(arq, JSON.stringify(fechada, null, 1) + '\n');
+  fs.writeFileSync(arqRodada(motor), JSON.stringify(nova, null, 1) + '\n');
+  fs.writeFileSync(arqEtapas(motor), '{}\n');
+  // a passagem de quem continua: a antiga fica guardada ao lado, a nova diz por onde começar
+  const passagem = path.join(s.dir, 'ESTADO-FILA.md'), guardada = `ESTADO-FILA-rodada-${dois(r.numero)}.md`;
+  if (fs.existsSync(passagem) && !fs.existsSync(path.join(s.dir, guardada))) fs.renameSync(passagem, path.join(s.dir, guardada));
+  fs.writeFileSync(passagem, passagemDaRodada(nova, fechada, guardada));
+  return { fechada: { numero: fechada.numero, total, de: primeiro.video, ate: ultimo.video, arquivo: `serie/rodadas/${dois(r.numero)}.json` }, rodada: nova };
+}
+/** O ESTADO-FILA.md de uma rodada que acabou de começar. */
+export function passagemDaRodada(nova, fechada, guardada) {
+  const a = String(nova.deAudio).padStart(3, '0'), dia = iso => new Date(iso).toLocaleDateString('pt-BR');
+  return `# Estado da fila: rodada ${nova.numero} da série
+
+Começou em ${dia(nova.inicio)}. A rodada ${fechada.numero} fechou com ${fechada.resumo.total} vídeos (${fechada.itens[0].video} a ${fechada.itens[fechada.itens.length - 1].video}): o retrato dela está em
+\`motor/serie/rodadas/${dois(fechada.numero)}.json\` e a passagem antiga em \`${guardada}\`.
+
+## Por onde começar
+- As narrações desta rodada entram em \`audio/batepapo/\` a partir do número ${a}: \`${a}_<nome>.mp3\`, com o \`_timestamps.json\` ao lado.
+- A numeração não volta ao 1: o áudio N vira o vídeo v(N+4), então o primeiro vídeo desta rodada é o v${nova.deAudio + 4}.
+- Os vídeos são feitos pela skill \`gerar-videos-biblia\` (um construtor, um revisor independente, até o APROVADO). O maestro
+  (\`node ferramentas/maestro.mjs --estado\`, no motor) toca a fila sozinho quando está ligado.
+- Fechar um vídeo: o revisor registra o APROVADO (\`ferramentas/veredito.mjs\`); aí \`sh ferramentas/pronto.sh checar vN <pasta-da-história> <rascunho>\` e \`commit vN "<título>"\`.
+- Marcar o que foi para o YouTube: \`sh ferramentas/pronto.sh postado vN "AAAA-MM-DD HH:MM"\`.
+- O guia em vigor da produção está no motor, em \`ferramentas/guia/brief_comum.md\`; as regras do desenho, em \`REGRAS-CURTAS.md\`, \`MANUAL.md\` e \`video-biblia/CENARIO-3D.md\`.
+
+## Em andamento
+Nada ainda.
+`;
 }
 
 // ——— a cópia pública (serie/andamento.json no repositório): para ver o andamento numa máquina sem a pasta da série ———
@@ -197,6 +287,8 @@ export function urlDaCopia(repoUrl) {
 //   node video-biblia/serie.mjs etapa vN <planos|construindo|auditoria|render|conferencias|correcao|revisao|aprovado|limpar> ["nota"]
 //   node video-biblia/serie.mjs postados                                            (a lista, os removidos e os próximos horários livres)
 //   node video-biblia/serie.mjs faltam                                              (quantos faltam programar no YouTube e quais já estão prontos)
+//   node video-biblia/serie.mjs rodada                                              (a rodada atual, o que falta para fechar e as anteriores)
+//   node video-biblia/serie.mjs rodada nova [--forcar]                              (fecha a rodada e começa a seguinte, do zero; não publica: use ferramentas/rodada.sh)
 const naLinha = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
 const MOTOR_AQUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (naLinha && process.argv[2] === 'postado') {
@@ -231,4 +323,22 @@ if (naLinha && process.argv[2] === 'exportar') {
   const r = exportar(process.argv[3]); if (!r.ok) { console.error(r.erro); process.exit(1); }
   fs.mkdirSync(path.dirname(process.argv[4]), { recursive: true }); fs.writeFileSync(process.argv[4], JSON.stringify(r, null, 1) + '\n');
   console.log(`${process.argv[4]}: ${r.resumo.prontos} prontos, ${r.resumo.andamento} em andamento, último ${r.resumo.ultimoPronto}`);
+}
+if (naLinha && process.argv[2] === 'rodada') {
+  const dir = process.env.VIDEOS_DIR || path.dirname(MOTOR_AQUI), real = p => { try { return fs.realpathSync(p); } catch { return p; } };
+  try {
+    if (process.argv[3] === 'nova') {
+      // só o motor da própria pasta da série fecha a rodada (uma cópia de trabalho ao lado mexeria na série de verdade sem querer)
+      if (real(path.join(casa(dir), 'motor')) !== real(MOTOR_AQUI)) throw new Error(`este não é o motor da pasta da série (${path.join(dir, 'motor')}): rode de dentro dele`);
+      const r = novaRodada(dir, { forcar: process.argv.includes('--forcar') });
+      console.log(`rodada ${r.fechada.numero} fechada: ${r.fechada.total} vídeos (${r.fechada.de} a ${r.fechada.ate}), retrato em ${r.fechada.arquivo}`);
+      console.log(`rodada ${r.rodada.numero} começou: as narrações entram a partir do áudio ${String(r.rodada.deAudio).padStart(3, '0')} (vídeo v${r.rodada.deAudio + 4})`);
+    } else if (process.argv[3] === undefined) {
+      const s = lerSerie(dir); if (!s.ok) throw new Error(s.erro);
+      const r = s.rodada, m = s.resumo;
+      console.log(`rodada ${r.numero}: ${m.feitos} de ${m.total} vídeos feitos${r.inicio ? `, desde ${new Date(r.inicio).toLocaleDateString('pt-BR')}` : ''} · ${r.pendencias.length ? `falta para fechar: ${r.pendencias.join('; ')}` : 'completa: pode começar a próxima (rodada nova)'}`);
+      console.log(`próxima narração: áudio ${String(r.proximoAudio).padStart(3, '0')} (vídeo v${r.proximoAudio + 4})`);
+      for (const a of s.anteriores) console.log(`rodada ${a.numero}: ${a.total} vídeos${a.fim ? `, fechada em ${new Date(a.fim).toLocaleDateString('pt-BR')}` : ''} · no YouTube: ${a.youtube.publicados} publicados, ${a.youtube.programados} programados${a.youtube.ate ? `, agenda até ${new Date(a.youtube.ate).toLocaleDateString('pt-BR')}` : ''}`);
+    } else throw new Error('uso: serie.mjs rodada [nova [--forcar]]');
+  } catch (e) { console.error(e.message); process.exit(2); }
 }

@@ -5,6 +5,11 @@ historias/**/*.png
 historias/**/*.jpg
 historias/**/*.jpeg
 st3/
+# rascunhos soltos na raiz (folhas de quadros e pedaços de texto das sessões de trabalho)
+/*.png
+/*.jpg
+/*.jpeg
+/t_chunk_*
 # áudio e vídeo nunca entram no repositório
 *.mp4
 *.mov

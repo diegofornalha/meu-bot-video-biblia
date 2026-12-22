@@ -3,6 +3,22 @@
 Uma seção por versão, a mais nova em cima, em linguagem de quem usa. A versão de cima é a `versao` do módulo no
 `modulos.json` (o `ferramentas/checar.sh` confere).
 
+## 0.7.0
+
+- A série passa a ser feita em **rodadas**. Quando todos os vídeos da rodada estão feitos e com data no YouTube, o
+  "Andamento da série" mostra o botão **Começar nova rodada**: a rodada atual fica guardada em "Rodadas anteriores" e
+  o painel volta ao zero para as próximas histórias. O título do painel diz em que rodada a série está.
+- Nada é apagado ao começar uma rodada: os áudios, os vídeos, as histórias e as datas do YouTube continuam onde estão.
+  A numeração também continua (depois do áudio 186 vem o 187, que vira o vídeo v191), e os horários que a rodada
+  anterior já ocupou no YouTube seguem ocupados para a agenda nova.
+- "Rodadas anteriores" mostra cada rodada fechada com os quadradinhos dela e a agenda do YouTube de agora: quantos já
+  saíram, quantos estão programados e qual é o próximo.
+- Com a rodada no zero, a página diz por onde começar: em que número entram as narrações novas.
+- No app (onde o Estúdio só vê a cópia publicada), o botão põe o pedido pronto na caixa do chat e você envia; quem
+  fecha a rodada é o computador da série. Com o Estúdio rodando na máquina da série, o botão fecha e publica na hora.
+- Pelo terminal, no motor da série: `sh ferramentas/rodada.sh` mostra a rodada e `sh ferramentas/rodada.sh nova` começa
+  a próxima. O `sh ferramentas/fila.sh` passa a listar só os áudios da rodada atual (`fila.sh 0` lista todos).
+
 ## 0.6.9
 
 - Sai das opções do módulo a caixinha "Mostrar o Vídeo novo". Um clique nela trazia de volta o formulário "Vídeo novo"
