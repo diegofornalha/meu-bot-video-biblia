@@ -75,6 +75,7 @@ const DEG = [-1.2, -.35, .5, 1.35, 2.2, 3.05, 3.9];
 const hRua = x => DEG.reduce((s, x0) => s + .15 * sm((x - x0 + .1) / .2), 0);
 { const g = rua, lj = mat('lajes', '#a8906c'), bl = mat('blocos', '#9a8466');
   poe3(g, bloco(40, .2, 4.4, .02), lj, 0, -.2, 0);
+  poe3(g, bloco(40, .2, 9, .02), lj, 0, -.205, 6.6);   // o chão segue até atrás da câmera (sem isso o fundo do céu aparecia embaixo do quadro)
   DEG.forEach((x0, i) => poe3(g, bloco(14 - x0, .15, 4.25, .02), lj, (x0 + 14) / 2, i * .15 + .002 * i, -.125));
   const cs = ['#c0a27c', '#b89670', '#c8ae88', '#b08e68', '#c4a682'];
   let x = -12; for (let i = 0; x < 13; i++) { const w = 3.2 + rnd(i * 3) * 1.6, h = 3.6 + rnd(i * 7) * 2.8; M.casa3(g, x + w / 2, -2.2 - 2, w, h, 4, { y: hRua(x) - .02, cor: cs[i % 5], i: i + 7, acesa: true, cupula: i % 4 === 2, lados: false }); x += w + .06; }
