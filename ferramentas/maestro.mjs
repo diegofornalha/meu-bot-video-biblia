@@ -277,7 +277,7 @@ async function rodada() {
   // Situação de cada vídeo acompanhado.
   const videos = [];
   for (const [v, x] of Object.entries(st.videos)) {
-    if (x.conv && !porId.has(x.conv)) { log(`${v}: a conversa ${x.conv} sumiu da lista; o vídeo volta para a fila`); x.conv = null; }
+    if (x.conv && !porId.has(x.conv)) { if (!feitos.has(v)) log(`${v}: a conversa ${x.conv} sumiu da lista; o vídeo volta para a fila`); x.conv = null; }
     const pronto = feitos.has(v);
     if (pronto && !x.pronto) { x.pronto = true; log(`${v}: pronto (commit feito)`); }
     if (etapas[v] && etapas[v].em !== x.etapaEm) { x.etapaEm = etapas[v].em; x.envios = 0; }
