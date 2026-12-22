@@ -31,6 +31,10 @@ export const CFG = {
  */
 export const cfgDaRodada = ({ vagas, ja = false } = {}, base = CFG) => ({ ...base, vagas: vagas || base.vagas, ...(ja ? { maxAcoes: Math.max(base.maxAcoes, 12), esperaContinuarMs: base.respiroMs } : {}) });
 /** --ja: o erro de limite e o envio sem resposta viram parada comum, retomada já. */
+/** As opções que o maestro conhece. Qualquer outra (`--help`, erro de digitação) é recusada antes de rodar: sem isso, viraria uma rodada de verdade. */
+export const OPCOES = ['--seco', '--estado', '--instalar', '--parar', '--retomar', '--ja', '--destravar', '--vagas', '--maquina', '--metricas', '--mensagem'];
+/** A primeira opção (`--algo`) que o maestro não conhece, ou null. */
+export const opcaoEstranha = (argv) => argv.find((a) => /^-/.test(a) && !OPCOES.includes(a)) || null;
 export const classeComJa = (classe) => (classe === 'limite' || classe === 'falhou' ? 'fim' : classe);
 
 /**

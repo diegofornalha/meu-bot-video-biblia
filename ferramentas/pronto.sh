@@ -4,7 +4,9 @@
 #       decode completo + folha de contato em <scratch>/sheet_vNNN.png (OLHE a folha) + stage só do código
 #       + varredura de segredos no diff.
 #   pronto.sh commit vNNN "<titulo curto>"
-#       commit com autor genérico, push, atualiza a cópia do andamento (serie/andamento.json), abre o mp4.
+#       só passa se o REVISOR registrou APROVADO para o mp4 que está na pasta agora (ferramentas/veredito.mjs: o
+#       mesmo md5); commit com autor genérico e o assunto "vNNN: <titulo> (aprovado na rodada K)", push, atualiza a
+#       cópia do andamento (serie/andamento.json), abre o mp4.
 #   pronto.sh andamento
 #       só publica a cópia do andamento (o que o Estúdio mostra nas máquinas sem a pasta da série), se mudou.
 #   pronto.sh postado vNNN "AAAA-MM-DD HH:MM" [programado|publicado]   |   pronto.sh postado vNNN removido
@@ -13,7 +15,7 @@
 #   pronto.sh etapa vNNN <planos|construindo|auditoria|render|conferencias|correcao|revisao|aprovado> "nota"
 #       marca a etapa do vídeo em produção (o painel mostra a barra; outras sessões não pegam esse vN) e publica.
 # Ex.: pronto.sh checar v135 134-mateus18-irmao "$SCRATCH"
-#      pronto.sh commit v135 "Mateus 18,15-20 aprovado na rodada 3"
+#      pronto.sh commit v135 "Mateus 18,15-20"
 set -e
 M=$(cd "$(dirname "$0")/.." && pwd); V="${VIDEOS_DIR:-$(dirname "$M")}"
 modo="$1"; v="$2"
@@ -41,6 +43,14 @@ commit)
   t="$3"; [ -n "$v" ] && [ -n "$t" ] || { echo "uso: pronto.sh commit vNNN \"titulo\""; exit 2; }
   cd "$M"
   [ -n "$(git diff --cached --name-only)" ] || { echo "nada em stage: rode 'checar' antes"; exit 1; }
+  # O portão: vídeo aprovado é o vídeo do commit. A rodada sai do veredito registrado, não do texto de quem fecha.
+  # (PRONTO_SEM_VEREDITO="motivo" pula o portão: é da pessoa no terminal, para história antiga; nunca de um agente.)
+  if [ -n "${PRONTO_SEM_VEREDITO:-}" ]; then
+    echo "aviso: commit sem veredito registrado ($PRONTO_SEM_VEREDITO)"
+  else
+    K=$(node "$M/ferramentas/veredito.mjs" --confere "$v") || { echo "PARADO: $K"; exit 1; }
+    t="$(printf '%s' "$t" | sed -E 's/[ ,;:(-]*aprovad[oa] na rodada [0-9]+\)?[ .]*$//') (aprovado na rodada $K)"
+  fi
   git -c user.name="meu-""box" -c user.email=noreply@example.com commit -q -m "$v: $t
 
 Co-Authored-By: Claude <noreply@anthropic.com>"

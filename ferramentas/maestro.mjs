@@ -25,7 +25,7 @@ import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { CFG, cfgDaRodada, classeComJa, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
+import { CFG, OPCOES, cfgDaRodada, classeComJa, classificar, decidir, feitosDeSempre, folga, janelaDeLimite, opcaoEstranha, ordenarFila, pede3D, reservasDoLog } from './maestro-core.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const M = path.dirname(AQUI);
@@ -163,11 +163,15 @@ function proximoNumero(st) {
 const lerJson = (p, padrao) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { return padrao; } };
 
 /* ---------- mensagens ---------- */
+// O guia em vigor mora no motor (brief e modelos de prompt): muda aqui e vale na conversa seguinte, sem reimportar a skill.
+const GUIA = til(path.join(M, 'ferramentas', 'guia'));
 const REGRAS = [
-  'Como trabalhar: um ajudante CONSTRUTOR e depois um REVISOR independente (nunca o mesmo), repassando os bloqueantes numerados até o APROVADO.',
+  `Antes de tudo leia ${GUIA}/brief_comum.md inteiro (as regras, como VER as imagens do vídeo e como as rodadas de revisão fecham) e passe esse caminho ao CONSTRUTOR e ao REVISOR. Os modelos de prompt em vigor são ${GUIA}/prompt_construtor.md e ${GUIA}/prompt_revisor.md: valem mais que os da habilidade importada e que qualquer cópia antiga do brief.`,
+  'Como trabalhar: um ajudante CONSTRUTOR e depois um REVISOR independente (nunca o mesmo), repassando os bloqueantes numerados até o APROVADO. O construtor OLHA o vídeo inteiro antes de pedir revisão; o revisor entrega todos os bloqueantes na rodada 1 e, da rodada 2 em diante, olha só o que mudou (`ferramentas/olhar.mjs --antes`). Imagem se vê com `mcp__imagem__ver_imagem`, nunca no Navegador do app.',
   'Chame cada ajudante em PRIMEIRO plano (ferramenta Agent com `run_in_background: false`) e espere o relatório dele dentro da mesma resposta. Nesta conversa não vale o trecho da habilidade que manda lançar "em segundo plano": ajudante em segundo plano é cortado 10 minutos depois que a resposta termina, e o vídeo fica parado. Nunca termine a resposta com "fico aguardando o relatório". O ajudante atualiza o ESTADO-HANDOFF.md a cada etapa.',
   'Marque as etapas com `sh ferramentas/pronto.sh etapa vN <etapa> "maestro"` (de dentro do motor).',
-  'No APROVADO: `pronto.sh checar`, olhe a folha e `pronto.sh commit`. Não precisa me perguntar.',
+  'O REVISOR registra o veredito de cada rodada com `node ferramentas/veredito.mjs vN <rodada> APROVADO|REPROVADO ...`. Se ele terminou sem registrar, registre você exatamente o veredito do parecer dele (nunca um veredito seu).',
+  'No APROVADO: `pronto.sh checar`, olhe a folha e `pronto.sh commit vN "<tema>"` (ele recusa se o mp4 da pasta não é o que o revisor aprovou, e escreve a rodada no commit). Não precisa me perguntar.',
   'Trabalhe só neste vídeo: não toque em outros números nem em outras pastas de história. O render é um por vez (a trava cuida).',
   'Se a resposta for interrompida, chega um "Continue de onde parou": leia de novo o ESTADO-HANDOFF.md e siga.',
 ];
@@ -196,7 +200,7 @@ function msgInicial(v, info, etapa, audio) {
   for (const r of REGRAS) l.push(`- ${r}`);
   return l.join('\n');
 }
-const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) em PRIMEIRO plano (Agent com \`run_in_background: false\`) e siga até o \`pronto.sh commit\`. Não termine a resposta esperando ajudante em segundo plano: ele é cortado 10 minutos depois que a resposta termina. Se retomar um ajudante antigo com SendMessage, fique na mesma resposta até ele reportar. Leia de novo o fim do ~/.cache/videos-biblia-chat/brief_comum.md e repasse aos ajudantes: não se abre imagem no Navegador do app (toma a tela da pessoa; os olhos estão em ~/.cache/videos-biblia-chat/olhos) e, da rodada 3 em diante, vale o fechamento (só bloqueia o que está descrito lá).`;
+const msgContinuar = (v) => `Continue de onde parou o vídeo ${v}. Leia de novo o ESTADO-HANDOFF.md da história e o motor/serie/etapas.json, reabra o ajudante que faltar (construtor ou revisor) em PRIMEIRO plano (Agent com \`run_in_background: false\`) e siga até o \`pronto.sh commit\`. Não termine a resposta esperando ajudante em segundo plano: ele é cortado 10 minutos depois que a resposta termina. Se retomar um ajudante antigo com SendMessage, fique na mesma resposta até ele reportar. O guia em vigor é ${GUIA}/brief_comum.md (releia as seções de ver imagens e das rodadas de revisão e repasse aos ajudantes): imagem se vê com \`mcp__imagem__ver_imagem\`, nunca no Navegador do app; da rodada 2 em diante o revisor olha só o que mudou (\`ferramentas/olhar.mjs --antes\`); da rodada 3 em diante só bloqueia o que o brief lista; e o veredito de cada rodada é registrado com \`ferramentas/veredito.mjs\` (sem ele o \`pronto.sh commit\` recusa).`;
 
 /* ---------- launchd ---------- */
 function instalar() {
@@ -448,7 +452,13 @@ async function rodada() {
   gravar();
 }
 
-if (arg('--instalar')) instalar();
+// A rodada de verdade abre e retoma conversas pelo que o histórico DESTA pasta diz que está pronto. Numa cópia de trabalho
+// (git worktree) o histórico é de outro ramo e ele reabriria vídeo já fechado: ali só se olha (--seco, --estado, --mensagem).
+const copiaDeTrabalho = () => { try { const g = (a) => path.resolve(M, execFileSync('git', ['-C', M, 'rev-parse', a], { encoding: 'utf8' }).trim()); return g('--git-dir') !== g('--git-common-dir'); } catch (_) { return false; } };
+const estranha = opcaoEstranha(process.argv.slice(2));
+if (estranha) { console.log(`não conheço a opção ${estranha}. As que existem: ${OPCOES.join(' ')} (sem opção: uma rodada)`); process.exit(2); }
+else if (!SECO && !arg('--estado') && !arg('--mensagem') && !arg('--metricas') && copiaDeTrabalho()) { console.log(`esta pasta é uma cópia de trabalho do motor (${til(M)}): a rodada de verdade só roda da pasta principal. Aqui use --seco, --estado, --mensagem ou --metricas.`); process.exit(2); }
+else if (arg('--instalar')) instalar();
 else if (arg('--parar')) parar();
 else if (arg('--metricas')) metricas();
 else if (arg('--mensagem')) { // mostra a mensagem inicial de um vídeo, sem enviar

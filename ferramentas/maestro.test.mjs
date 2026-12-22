@@ -289,3 +289,15 @@ test('--ja: limite e falhou viram parada comum, sem os 15 min entre dois "contin
   assert.deepEqual(decidir({ agora: T, cfg, videos: parada }).acoes.map((a) => a.tipo), ['continuar']);
   assert.deepEqual(decidir({ agora: T, videos: [v({ v: 'v175', ultimoEnvio: T - 5 * MIN, envios: 3 })] }).acoes, [], 'sem o --ja, a parada comum espera os 15 min');
 });
+
+test('opção desconhecida é recusada: `--help` não vira uma rodada de verdade', async () => {
+  const { opcaoEstranha, OPCOES } = await import('./maestro-core.mjs');
+  assert.equal(opcaoEstranha(['--help']), '--help');
+  assert.equal(opcaoEstranha(['-h']), '-h');
+  assert.equal(opcaoEstranha(['--vagas', '11', '--ja']), null);
+  assert.equal(opcaoEstranha(['--destravar', 'v163', 'v171']), null);
+  assert.equal(opcaoEstranha(['--mensagem', 'v191']), null);
+  assert.equal(opcaoEstranha([]), null);
+  assert.equal(opcaoEstranha(['--vaga', '11']), '--vaga');
+  for (const o of OPCOES) assert.equal(opcaoEstranha([o]), null);
+});

@@ -19,6 +19,7 @@ node -e "for (const m of require('$RAIZ/modulos.json').modulos) console.log(m.id
 done || ERROS=$((ERROS+1))
 # Os testes: unidade, o contrato do manifesto, o Estúdio sem o Claude, o tema da página e uma instalação de verdade numa pasta temporária.
 # E os do maestro da série (ferramentas/maestro.test.mjs): a decisão de retomar, abrir e travar conversas.
-if node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs tests/tema.test.mjs ferramentas/maestro.test.mjs >/tmp/checar-testes.$$ 2>&1; then echo "ok   testes (node --test)"; else echo "ERRO testes:"; tail -n 40 /tmp/checar-testes.$$; ERROS=$((ERROS+1)); fi
+# E os da revisão: o que mudou entre dois vídeos (olhar), o veredito e o portão do commit (veredito), a medida da produção.
+if node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs tests/tema.test.mjs ferramentas/maestro.test.mjs ferramentas/olhar.test.mjs ferramentas/veredito.test.mjs ferramentas/medida.test.mjs >/tmp/checar-testes.$$ 2>&1; then echo "ok   testes (node --test)"; else echo "ERRO testes:"; tail -n 40 /tmp/checar-testes.$$; ERROS=$((ERROS+1)); fi
 rm -f /tmp/checar-testes.$$
 echo "erros: $ERROS"; [ $ERROS -eq 0 ]

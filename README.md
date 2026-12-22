@@ -25,6 +25,11 @@ links para dentro dela, para quem usa pelo terminal.
 - `audit.mjs`, `render.sh`, `ferramentas/med.mjs` e `ferramentas/audit-teste.mjs` na raiz — as ferramentas ORIGINAIS do
   acervo, iguais às da produção (`node audit.mjs historias/<x> [passo]`, `sh render.sh <x> <áudio> <saída>`, mesma trava e
   respiro). As versões novas, para as cenas sobre a `lib/`, ficam em `tools/`.
+- `ferramentas/guia/` — o guia em vigor da produção em série: `brief_comum.md` (regras, como ver as imagens, como as
+  rodadas de revisão fecham) e os modelos de prompt do construtor e do revisor. O maestro cita esta pasta nas mensagens.
+- `ferramentas/olhar.mjs` — corta o vídeo nas imagens que se olha (folhas e uma tira por plano; com `--antes`, só o
+  que mudou). `ferramentas/veredito.mjs` — o veredito de cada rodada, que o `pronto.sh commit` exige para o mp4 exato
+  da pasta. `ferramentas/medida.mjs` — horas e rodadas por vídeo e vídeos por dia, ao lado da linha de base.
 - `historias/` — o acervo das 84 histórias no formato antigo (um `main.js` por história), como referência.
 - `vendor/` — three.js (licença MIT em `vendor/THREE-LICENSE`).
 
