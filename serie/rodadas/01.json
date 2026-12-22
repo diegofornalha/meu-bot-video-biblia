@@ -1,0 +1,1319 @@
+{
+ "numero": 1,
+ "inicio": "2026-12-13T02:46:00.000Z",
+ "fim": "2026-12-22T22:41:05.745Z",
+ "deAudio": 1,
+ "ateAudio": 186,
+ "resumo": {
+  "total": 186,
+  "prontos": 87,
+  "comVideo": 99,
+  "andamento": 0,
+  "fila": 0,
+  "feitos": 186
+ },
+ "itens": [
+  {
+   "audio": 1,
+   "video": "v5",
+   "slug": "criacao",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 2,
+   "video": "v6",
+   "slug": "adao-eva",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 3,
+   "video": "v7",
+   "slug": "noe-diluvio",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 4,
+   "video": "v8",
+   "slug": "jose-irmaos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 5,
+   "video": "v9",
+   "slug": "moises-exodo",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 6,
+   "video": "v10",
+   "slug": "dez-mandamentos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 7,
+   "video": "v11",
+   "slug": "jerico",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 8,
+   "video": "v12",
+   "slug": "gideao",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 9,
+   "video": "v13",
+   "slug": "davi-golias",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 10,
+   "video": "v14",
+   "slug": "salomao-sabedoria",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 11,
+   "video": "v15",
+   "slug": "elias",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 12,
+   "video": "v16",
+   "slug": "naama",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 13,
+   "video": "v17",
+   "slug": "fornalha-ardente",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 14,
+   "video": "v18",
+   "slug": "cova-leoes",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 15,
+   "video": "v19",
+   "slug": "jonas",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 16,
+   "video": "v20",
+   "slug": "nascimento-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 17,
+   "video": "v21",
+   "slug": "batismo-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 18,
+   "video": "v22",
+   "slug": "sermao-monte",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 19,
+   "video": "v23",
+   "slug": "acalmando-tempestade",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 20,
+   "video": "v24",
+   "slug": "andando-agua",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 21,
+   "video": "v25",
+   "slug": "bom-samaritano",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 22,
+   "video": "v26",
+   "slug": "lazaro",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 23,
+   "video": "v27",
+   "slug": "crucificacao-ressurreicao",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 24,
+   "video": "v28",
+   "slug": "pentecostes",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 25,
+   "video": "v29",
+   "slug": "conversao-paulo",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 26,
+   "video": "v30",
+   "slug": "abraao-e-isaque",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 27,
+   "video": "v31",
+   "slug": "traicao-judas",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 28,
+   "video": "v32",
+   "slug": "domingo-de-ramos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 29,
+   "video": "v33",
+   "slug": "a-ultima-ceia",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 30,
+   "video": "v34",
+   "slug": "jesus-getsemani",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 31,
+   "video": "v35",
+   "slug": "caminho-emaus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 32,
+   "video": "v36",
+   "slug": "pedro-nega-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 33,
+   "video": "v37",
+   "slug": "transfiguracao-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 34,
+   "video": "v38",
+   "slug": "prisao-de-pedro",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 35,
+   "video": "v39",
+   "slug": "jesus-aparece-aos-discipulos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 36,
+   "video": "v40",
+   "slug": "eunuco-etiopico-filipe",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 37,
+   "video": "v41",
+   "slug": "vocacao-samuel",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 38,
+   "video": "v42",
+   "slug": "pedro-e-cornelio",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 39,
+   "video": "v43",
+   "slug": "felipe-e-o-mago-simao",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 40,
+   "video": "v44",
+   "slug": "jesus-bom-pastor",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 41,
+   "video": "v45",
+   "slug": "pedro-pastor-das-ovelhas",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 42,
+   "video": "v46",
+   "slug": "conversao-zaqueu",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 43,
+   "video": "v47",
+   "slug": "conversao-saulo",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 44,
+   "video": "v48",
+   "slug": "atos-6-sete-diaconos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 45,
+   "video": "v49",
+   "slug": "1-pedro-2-pedras-vivas",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 46,
+   "video": "v50",
+   "slug": "joao-14-caminho-verdade-vida",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 47,
+   "video": "v51",
+   "slug": "mulher-pecadora-unge-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 48,
+   "video": "v52",
+   "slug": "multiplicacao-paes-peixes",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 49,
+   "video": "v53",
+   "slug": "ascensao-de-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 50,
+   "video": "v54",
+   "slug": "prisao-libertacao-paulo-silas",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 51,
+   "video": "v55",
+   "slug": "vocacao-primeiros-discipulos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 52,
+   "video": "v56",
+   "slug": "cura-cego-bartimeu",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 53,
+   "video": "v57",
+   "slug": "romanos-8-vida-no-espirito",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 54,
+   "video": "v58",
+   "slug": "joao-20-jesus-sopra-o-espirito",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 55,
+   "video": "v59",
+   "slug": "visao-pedro-jope",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 56,
+   "video": "v60",
+   "slug": "escolha-matias",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 57,
+   "video": "v61",
+   "slug": "proverbios-8-sabedoria",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 58,
+   "video": "v62",
+   "slug": "romanos-5-esperanca",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 59,
+   "video": "v63",
+   "slug": "joao-16-espirito-da-verdade",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 60,
+   "video": "v64",
+   "slug": "elias-profetas-baal",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 61,
+   "video": "v65",
+   "slug": "rute-e-noemi",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 62,
+   "video": "v66",
+   "slug": "genesis-14-melquisedeque",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 63,
+   "video": "v67",
+   "slug": "corintios-11-ceia-do-senhor",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 64,
+   "video": "v68",
+   "slug": "lucas-9-multiplicacao-dos-paes",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 65,
+   "video": "v69",
+   "slug": "torre-de-babel",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 66,
+   "video": "v70",
+   "slug": "chamada-de-eliseu",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 67,
+   "video": "v71",
+   "slug": "samuel-12-davi-arrependido",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 68,
+   "video": "v72",
+   "slug": "galatas-2-justificados",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 69,
+   "video": "v73",
+   "slug": "lucas-7-perdao-da-pecadora",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 70,
+   "video": "v74",
+   "slug": "vocacao-isaias",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 71,
+   "video": "v75",
+   "slug": "cura-paralitico-cafarnaum",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 72,
+   "video": "v76",
+   "slug": "zacarias-12-messias-transpassado",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 73,
+   "video": "v77",
+   "slug": "galatas-3-filhos-de-deus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 74,
+   "video": "v78",
+   "slug": "lucas-9-confissao-e-cruz",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 75,
+   "video": "v79",
+   "slug": "nascimento-joao-batista",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 76,
+   "video": "v80",
+   "slug": "vocacao-jeremias",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 77,
+   "video": "v81",
+   "slug": "reis-19-elias-e-eliseu",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 78,
+   "video": "v82",
+   "slug": "galatas-5-liberdade-espirito",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 79,
+   "video": "v83",
+   "slug": "lucas-9-seguir-jesus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 80,
+   "video": "v84",
+   "slug": "sacrificio-elias-monte-carmelo",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 81,
+   "video": "v85",
+   "slug": "jose-sonhos-farao",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 82,
+   "video": "v86",
+   "slug": "isaias-66-alegria-jerusalem",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 83,
+   "video": "v87",
+   "slug": "galatas-6-gloriar-na-cruz",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 84,
+   "video": "v88",
+   "slug": "lucas-10-envio-dos-disciplos",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 85,
+   "video": "v89",
+   "slug": "o-filho-prodigo",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 86,
+   "video": "v90",
+   "slug": "sonho-de-jacob",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 87,
+   "video": "v91",
+   "slug": "deuteronomio-lei-proxima",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 88,
+   "video": "v92",
+   "slug": "colossenses-cristo-imagem",
+   "titulo": "contraluz depois do cartão (regra 198); regra 198 com a causa real",
+   "estado": "pronto"
+  },
+  {
+   "audio": 89,
+   "video": "v93",
+   "slug": "bom-rico-e-lazaro",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 90,
+   "video": "v94",
+   "slug": "josue-travessia-jordao",
+   "titulo": "Josué e a travessia do Jordão aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 91,
+   "video": "v95",
+   "slug": "genesis-abraao-acolhe",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 92,
+   "video": "v96",
+   "slug": "colossenses-servico-evangelho",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 93,
+   "video": "v97",
+   "slug": "marta-maria",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 94,
+   "video": "v98",
+   "slug": "livro-da-sabedoria-12-13-16-19",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 95,
+   "video": "v99",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-26-27",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 96,
+   "video": "v100",
+   "slug": "mateus-13-24-43",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 97,
+   "video": "v101",
+   "slug": "ester-salva-o-povo-de-deus",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 98,
+   "video": "v102",
+   "slug": "primeiro-livro-dos-reis-3-5-7-12",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 99,
+   "video": "v103",
+   "slug": "os-descendentes-de-jaco-no-egito",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 100,
+   "video": "v104",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-28-30",
+   "titulo": "Romanos 8,28-30 aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 101,
+   "video": "v105",
+   "slug": "mateus-13-44-52",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 102,
+   "video": "v106",
+   "slug": "jesus-centuriao-cafarnaum",
+   "titulo": null,
+   "estado": "com-video"
+  },
+  {
+   "audio": 103,
+   "video": "v107",
+   "slug": "o-jovem-rico",
+   "titulo": "O jovem rico (Mateus 19) aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 104,
+   "video": "v108",
+   "slug": "livro-do-profeta-isaias-55-1-3",
+   "titulo": "Isaías 55,1-3 aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 105,
+   "video": "v109",
+   "slug": "carta-de-sao-paulo-aos-romanos-8-35-37-39",
+   "titulo": "Romanos 8:35-39 aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 106,
+   "video": "v110",
+   "slug": "mateus-14-13-21",
+   "titulo": "V8b mede a barba desenhada sem contar o contorno da mão; testes no limite de 3%",
+   "estado": "pronto"
+  },
+  {
+   "audio": 107,
+   "video": "v111",
+   "slug": "a-mulher-cananeia",
+   "titulo": "A mulher cananeia (Mateus 15,21-28) aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 108,
+   "video": "v112",
+   "slug": "jesus-anda-sobre-as-aguas",
+   "titulo": "Jesus anda sobre as águas (Mt 14:22-33) aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 109,
+   "video": "v113",
+   "slug": "primeiro-livro-dos-reis-19-9a-11-13a",
+   "titulo": "1Rs 19,9a.11-13a Elias e a brisa (112-elias-brisa)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 110,
+   "video": "v114",
+   "slug": "carta-de-sao-paulo-aos-romanos-9-1-5",
+   "titulo": "113-romanos9",
+   "estado": "pronto"
+  },
+  {
+   "audio": 111,
+   "video": "v115",
+   "slug": "mateus-14-22-33",
+   "titulo": "Mateus 14:22-33 (nova narração) aprovado",
+   "estado": "pronto"
+  },
+  {
+   "audio": 112,
+   "video": "v116",
+   "slug": "bom-pastor-ovelha-perdida",
+   "titulo": "corrige margem da moldura (MOLD_IN 0,0445) em 115-bom-pastor",
+   "estado": "pronto"
+  },
+  {
+   "audio": 113,
+   "video": "v117",
+   "slug": "assuncao-de-maria",
+   "titulo": "Assunção de Maria (116-assuncao-maria)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 114,
+   "video": "v118",
+   "slug": "is-56-1-6-7",
+   "titulo": "Is 56,1.6-7 (117-isaias56)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 115,
+   "video": "v119",
+   "slug": "rom-11-13-15-29-32",
+   "titulo": "Romanos 11,13-15.29-32 (118-romanos11)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 116,
+   "video": "v120",
+   "slug": "mt-15-21-28",
+   "titulo": "Mt 15,21-28 mulher cananeia (119-cananeia-mt15)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 117,
+   "video": "v121",
+   "slug": "jovem-samuel-ouve-deus",
+   "titulo": "Jovem Samuel ouve Deus (história 120-samuel-ouve)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 118,
+   "video": "v122",
+   "slug": "maria-e-marta-recebem-jesus",
+   "titulo": "121-marta-maria-lc10",
+   "estado": "pronto"
+  },
+  {
+   "audio": 119,
+   "video": "v123",
+   "slug": "livro-do-profeta-isaias-22-19-23",
+   "titulo": "Isaías 22,19-23 — a chave de Eliacim (122-isaias22-chave)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 120,
+   "video": "v124",
+   "slug": "carta-de-sao-paulo-aos-romanos-11-33-36",
+   "titulo": "Rom 11,33-36 (123-romanos11-33)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 121,
+   "video": "v125",
+   "slug": "mateus-16-13-20",
+   "titulo": "Mateus 16,13-20 — as chaves do Reino (124-mateus16-chaves)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 122,
+   "video": "v126",
+   "slug": "vocacao-de-moises",
+   "titulo": "vocação de Moisés (sarça ardente)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 123,
+   "video": "v127",
+   "slug": "martirio-joao-batista",
+   "titulo": "Martírio de João Batista, Mc 6,17-29 (126-martirio-joao)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 124,
+   "video": "v128",
+   "slug": "livro-do-profeta-jeremias-20-7-9",
+   "titulo": "Jeremias 20,7-9 — fogo nos ossos (127-jeremias20-fogo)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 125,
+   "video": "v129",
+   "slug": "carta-de-sao-paulo-aos-romanos-12-1-2",
+   "titulo": "Romanos 12,1-2 — sacrifício vivo e renovação da mente (128-romanos12)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 126,
+   "video": "v130",
+   "slug": "mateus-16-21-27",
+   "titulo": "Mateus 16,21-27 (história 129-mateus16-cruz)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 127,
+   "video": "v131",
+   "slug": "cura-dez-leprosos",
+   "titulo": "cura dos dez leprosos",
+   "estado": "pronto"
+  },
+  {
+   "audio": 128,
+   "video": "v132",
+   "slug": "jesus-mulher-adultera",
+   "titulo": "Jo 8,1-11 mulher adúltera aprovado na rodada 5",
+   "estado": "pronto"
+  },
+  {
+   "audio": 129,
+   "video": "v133",
+   "slug": "profecia-de-ezequiel-33-7-9",
+   "titulo": "Ezequiel 33,7-9 o atalaia (história 132-ezequiel33-atalaia)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 130,
+   "video": "v134",
+   "slug": "carta-de-sao-paulo-aos-romanos-13-8-10",
+   "titulo": "Romanos 13,8-10 (história 133-romanos13-amor)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 131,
+   "video": "v135",
+   "slug": "mateus-18-15-20",
+   "titulo": "Mateus 18,15-20 (correção fraterna) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 132,
+   "video": "v136",
+   "slug": "filho-viuva-naim",
+   "titulo": "o filho da viúva de Naim aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 133,
+   "video": "v137",
+   "slug": "chamado-de-mateus",
+   "titulo": "chamado de Mateus aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 134,
+   "video": "v138",
+   "slug": "livro-do-eclesiastico-27-33-28-9",
+   "titulo": "Eclesiástico 27,33-28,9 (perdão) aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 135,
+   "video": "v139",
+   "slug": "carta-de-sao-paulo-aos-romanos-14-7-9",
+   "titulo": "Romanos 14,7-9 (história 138-romanos14-senhor)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 136,
+   "video": "v140",
+   "slug": "mateus-18-21-35",
+   "titulo": "Mt 18,21-35 servo sem compaixão",
+   "estado": "pronto"
+  },
+  {
+   "audio": 137,
+   "video": "v141",
+   "slug": "a-fe-da-centuriao",
+   "titulo": "v141: Mateus 8,5-13 / Lucas 7,1-10 A fé do centurião aprovado na rodada 2 (cenário 3D)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 138,
+   "video": "v142",
+   "slug": "o-rico-insensato",
+   "titulo": "o rico insensato aprovado na rodada 5",
+   "estado": "pronto"
+  },
+  {
+   "audio": 139,
+   "video": "v143",
+   "slug": "livro-do-profeta-isaias-55-6-9",
+   "titulo": "Isaías 55,6-9 aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 140,
+   "video": "v144",
+   "slug": "carta-de-sao-paulo-aos-filipenses-1-20c-24-27a",
+   "titulo": "Filipenses 1,20c-24.27a aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 141,
+   "video": "v145",
+   "slug": "mateus-20-1-16a",
+   "titulo": "trabalhadores da vinha (Mt 20) aprovado na rodada 5",
+   "estado": "pronto"
+  },
+  {
+   "audio": 142,
+   "video": "v146",
+   "slug": "conversao-natanael",
+   "titulo": "conversão de Natanael aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 143,
+   "video": "v147",
+   "slug": "profecia-de-ezequiel-18-25-28",
+   "titulo": "Ezequiel 18,25-28 (o caminho) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 144,
+   "video": "v148",
+   "slug": "carta-de-sao-paulo-aos-filipenses-2-1-11",
+   "titulo": "Filipenses 2 (humildade de Cristo) aprovado na rodada 5",
+   "estado": "pronto"
+  },
+  {
+   "audio": 145,
+   "video": "v149",
+   "slug": "mateus-21-28-32",
+   "titulo": "os dois filhos (Mt 21) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 146,
+   "video": "v150",
+   "slug": "pesca-maravilhosa",
+   "titulo": "149-pesca-maravilhosa",
+   "estado": "pronto"
+  },
+  {
+   "audio": 147,
+   "video": "v151",
+   "slug": "bom-ladrao-na-cruz",
+   "titulo": "150-bom-ladrao",
+   "estado": "pronto"
+  },
+  {
+   "audio": 148,
+   "video": "v152",
+   "slug": "tentacao-jesus-deserto",
+   "titulo": "151-tentacao-deserto",
+   "estado": "pronto"
+  },
+  {
+   "audio": 149,
+   "video": "v153",
+   "slug": "jovem-tobias-anjo-rafael",
+   "titulo": "152-tobias-rafael",
+   "estado": "pronto"
+  },
+  {
+   "audio": 150,
+   "video": "v154",
+   "slug": "chamado-de-abraao",
+   "titulo": "153-chamado-abraao",
+   "estado": "pronto"
+  },
+  {
+   "audio": 151,
+   "video": "v155",
+   "slug": "paulo-e-timoteo",
+   "titulo": "154-paulo-timoteo",
+   "estado": "pronto"
+  },
+  {
+   "audio": 152,
+   "video": "v156",
+   "slug": "daniel-banquete-rei",
+   "titulo": "159-daniel-banquete",
+   "estado": "pronto"
+  },
+  {
+   "audio": 153,
+   "video": "v157",
+   "slug": "fariseu-e-publicano",
+   "titulo": "Lucas 18,9-14 o fariseu e o publicano aprovado na rodada 6",
+   "estado": "pronto"
+  },
+  {
+   "audio": 154,
+   "video": "v158",
+   "slug": "livro-do-exodo-22-20-26",
+   "titulo": "Êxodo 22,20-26 (estrangeiro, viúva, órfão, penhor do manto) aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 155,
+   "video": "v159",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-1-5c-10",
+   "titulo": "1 Tessalonicenses 1,5c-10 aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 156,
+   "video": "v160",
+   "slug": "mateus-22-34-40",
+   "titulo": "Mateus 22,34-40 (o maior mandamento) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 157,
+   "video": "v161",
+   "slug": "escolha-dos-doze-apostolos",
+   "titulo": "escolha dos doze apostolos aprovado na rodada 6",
+   "estado": "pronto"
+  },
+  {
+   "audio": 158,
+   "video": "v162",
+   "slug": "cura-homem-mao-seca",
+   "titulo": "cura do homem da mão seca aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 159,
+   "video": "v163",
+   "slug": "encontro-jesus-zaqueu",
+   "titulo": "Jesus e Zaqueu (cenário 3D) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 160,
+   "video": "v164",
+   "slug": "ap-7-2-4-9-14",
+   "titulo": "Apocalipse 7,2-4.9-14 (os selados e a multidão de branco) aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 161,
+   "video": "v165",
+   "slug": "1jo-3-1-3",
+   "titulo": "164-1joao3-filhos",
+   "estado": "pronto"
+  },
+  {
+   "audio": 162,
+   "video": "v166",
+   "slug": "mt-5-1-12a",
+   "titulo": "Bem-aventuranças aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 163,
+   "video": "v167",
+   "slug": "livro-da-sabedoria-6-12-16",
+   "titulo": "Sabedoria 6,12-16 (sentada na tua porta) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 164,
+   "video": "v168",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-4-13-18",
+   "titulo": "1 Tessalonicenses 4 (os mortos ressuscitam) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 165,
+   "video": "v169",
+   "slug": "mateus-25-1-13",
+   "titulo": "Mt 25,1-13 (dez virgens) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 166,
+   "video": "v170",
+   "slug": "viuva-de-sarepta-elias",
+   "titulo": "1 Reis 17 (Elias e a viúva de Sarepta) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 167,
+   "video": "v171",
+   "slug": "fariseu-e-publicano-lucas-18",
+   "titulo": "O fariseu e o publicano (Lucas 18,9-14) em cenário 3D, aprovado na rodada 5",
+   "estado": "pronto"
+  },
+  {
+   "audio": 168,
+   "video": "v172",
+   "slug": "livro-dos-proverbios-31-10-13-19-20-30-31",
+   "titulo": "Provérbios 31 (mulher virtuosa) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 169,
+   "video": "v173",
+   "slug": "primeira-carta-de-sao-paulo-aos-tessalonicenses-5-1-6",
+   "titulo": "1 Tessalonicenses 5 (dia do Senhor como ladrão) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 170,
+   "video": "v174",
+   "slug": "mateus-25-14-30",
+   "titulo": "Mateus 25,14-30 (talentos) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 171,
+   "video": "v175",
+   "slug": "dez-leprosos-lucas-17",
+   "titulo": "Lucas 17,11-19 (dez leprosos) aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 172,
+   "video": "v176",
+   "slug": "bom-pastor-porta-ovelhas",
+   "titulo": "O Bom Pastor e a Porta das Ovelhas (João 10,1-18), cenário 3D",
+   "estado": "pronto"
+  },
+  {
+   "audio": 173,
+   "video": "v177",
+   "slug": "profecia-de-ezequiel-34-11-12-15-17",
+   "titulo": "Ezequiel 34 (o Senhor como pastor) aprovado na rodada 1",
+   "estado": "pronto"
+  },
+  {
+   "audio": 174,
+   "video": "v178",
+   "slug": "mateus-25-31-46",
+   "titulo": "Mateus 25,31-46 aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 175,
+   "video": "v179",
+   "slug": "zaqueu-encontra-jesus",
+   "titulo": "Lucas 19,1-10 (Zaqueu no sicômoro, cenário 3D) aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 176,
+   "video": "v180",
+   "slug": "anunciacao-anjo-maria",
+   "titulo": "Anunciação do anjo a Maria aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 177,
+   "video": "v181",
+   "slug": "livro-do-profeta-isaias-63-16b-17-19b-64-2b-7",
+   "titulo": "Isaías 63,16b-17.19b; 64,2b-7 (Pai nosso, desce)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 178,
+   "video": "v182",
+   "slug": "marcos-13-33-37",
+   "titulo": "Vigiai (Marcos 13,33-37) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 179,
+   "video": "v183",
+   "slug": "ezequiel-ossos-secos",
+   "titulo": "Ezequiel 37 (ossos secos) aprovado na rodada 4",
+   "estado": "pronto"
+  },
+  {
+   "audio": 180,
+   "video": "v184",
+   "slug": "joao-batista-prepara-o-caminho",
+   "titulo": "João Batista prepara o caminho aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 181,
+   "video": "v185",
+   "slug": "joao-batista-batiza-jordao",
+   "titulo": "João Batista batiza no Jordão aprovado na rodada 3",
+   "estado": "pronto"
+  },
+  {
+   "audio": 182,
+   "video": "v186",
+   "slug": "encontro-jesus-nicodemos",
+   "titulo": "chão da rua completo até a câmera (vídeo refeito)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 183,
+   "video": "v187",
+   "slug": "jose-sonho-do-anjo",
+   "titulo": "José e o sonho do anjo (cenário 3D) aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 184,
+   "video": "v188",
+   "slug": "visita-dos-magos",
+   "titulo": "A visita dos magos aprovado na rodada 2",
+   "estado": "pronto"
+  },
+  {
+   "audio": 185,
+   "video": "v189",
+   "slug": "apresentacao-templo-simeao",
+   "titulo": "Apresentação no Templo e Simeão (cenário 3D)",
+   "estado": "pronto"
+  },
+  {
+   "audio": 186,
+   "video": "v190",
+   "slug": "jesus-doze-anos-templo",
+   "titulo": "Lucas 2,41-52 Jesus aos doze anos no templo aprovado na rodada 4 (cenário 3D)",
+   "estado": "pronto"
+  }
+ ]
+}
