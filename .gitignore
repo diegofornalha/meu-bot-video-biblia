@@ -1,8 +1,9 @@
-# renders e fotos geradas (grandes, reconstruíveis)
+# renders e fotos geradas (grandes, reconstruíveis): em qualquer nível da pasta da história (partes/, revisoes/…)
 out/
 stills/
-historias/*/*.png
-historias/*/*.jpg
+historias/**/*.png
+historias/**/*.jpg
+historias/**/*.jpeg
 st3/
 # áudio e vídeo nunca entram no repositório
 *.mp4
