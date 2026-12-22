@@ -1,9 +1,4 @@
 {
- "v5": {
-  "etapa": "construindo",
-  "nota": "maestro",
-  "em": "2026-12-22T15:36:54.507Z"
- },
  "v141": {
   "etapa": "revisao",
   "nota": "maestro",
@@ -33,6 +28,11 @@
   "etapa": "correcao",
   "nota": "reprovado na rodada 1: mão pula em 3 cortes; rosto x fundo em 01/23/25",
   "em": "2026-12-22T14:08:57.237Z"
+ },
+ "v179": {
+  "etapa": "planos",
+  "nota": "maestro",
+  "em": "2026-12-22T15:43:13.187Z"
  },
  "v183": {
   "etapa": "revisao",
