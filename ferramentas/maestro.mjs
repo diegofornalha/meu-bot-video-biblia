@@ -174,7 +174,7 @@ const REGRAS = [
 const REGRAS_3D = [
   `ESTILO OBRIGATÓRIO: cenário em 3D com volume, luz e sombra de verdade, e personagens 2D como sempre. O guia é ${til(path.join(M, 'video-biblia', 'CENARIO-3D.md'))}; o modelo é ${til(path.join(M, 'historias', '182-magos-cenario3d', 'cena.js'))}. Mande o CONSTRUTOR e o REVISOR lerem os dois inteiros, antes do código.`,
   'A história é um `cena.js` com `lib/mundo3d.js` (não copie uma história antiga com `partes/` e `main.js`). Onde a habilidade ou o brief falarem de `montar.py`, `testes.sh`, `dips` e `ceu`, vale a seção "Conferência" do guia.',
-  'O REVISOR reprova também: cenário chapado ou com contorno de tinta, plano sem sombra no chão ou sem profundidade, rosto confundido com o fundo, e os mesmos lugares do modelo copiados sem mudança.',
+  'O REVISOR reprova também: cenário chapado ou com contorno de tinta, plano sem sombra no chão ou sem profundidade, piso que acaba antes da câmera (faixa lisa da cor do céu embaixo do quadro), rosto confundido com o fundo, e os mesmos lugares do modelo copiados sem mudança.',
 ];
 const codigoDe = (pasta) => { try { return fs.readFileSync(path.join(M, 'historias', pasta, 'cena.js'), 'utf8'); } catch { return ''; } };
 function msgInicial(v, info, etapa, audio) {

@@ -54,6 +54,9 @@ dos climas do modelo (noite, pôr do sol, palácio, deserto, casa, amanhecer).
 11. **Deus só como luz**: `facho` ou coluna que vem de fora do quadro; nunca disco, estrela sobre a cabeça ou auréola.
 12. **Peso:** até uns 8 lugares por história, `terreno` com no máximo ~50 mil pontos, peças repetidas com o mesmo `mat`. Só 6
     luzes de ponto e 1 holofote por quadro.
+13. **O chão vai até atrás da câmera.** Piso que termina antes dela deixa uma faixa lisa da cor do céu na parte de baixo do quadro
+    (reprovou o primeiro vídeo da série neste estilo, e a auditoria não vê). Olhe os quatro cantos de cada plano na folha: faixa ou
+    canto de cor chapada, sem textura, é buraco no cenário.
 
 ## Conferência
 O formato antigo (`partes/*.js`, `montar.py`, `testes.sh`, `dips.mjs`, `ceu.mjs`) não se aplica. No lugar:
